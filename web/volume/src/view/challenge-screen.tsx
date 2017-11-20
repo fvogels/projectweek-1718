@@ -3,7 +3,7 @@ import * as Markdown from 'react-markdown';
 import * as Immutable from 'immutable';
 
 import ValidatedInput from './validated-input';
-import { IInput, ISubmission, getChallenge } from './rest';
+import { IInput, ISubmission, getChallenge } from '../rest';
 
 
 interface IProps
