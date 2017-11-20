@@ -16,9 +16,13 @@ CREATE TABLE students (
 );
 
 CREATE TABLE submissions (
-  submission_id  SERIAL,
-  value          TEXT,
+  submission_id  SERIAL NOT NULL,
+  value          TEXT NOT NULL,
   student_id     CHAR(8) REFERENCES students(student_id),
-  challenge_id   INTEGER,
+  challenge_id   INTEGER NOT NULL,
+  timestamp      TIMESTAMP NOT NULL,
   PRIMARY KEY    (submission_id)
 );
+
+
+INSERT INTO students VALUES ('r1234567', 'Boaty', 'McBoatface', 'A', 'A');
