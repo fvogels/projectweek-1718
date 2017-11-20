@@ -84,10 +84,10 @@ module Database
     end
   end
 
-  def self.add_submission(student_id:, challenge_id:, data:, timestamp: DateTime.now)
-    logger.info('Database') { "Adding submission for student #{student_id}, challenge #{challenge_id}, data #{data}" }
+  def self.add_submission(student_id:, challenge_id:, data:, ip_address:, timestamp: DateTime.now)
+    logger.info('Database') { "Adding submission for student #{student_id}, challenge #{challenge_id}, data #{data}, ip #{ip_address}" }
 
-    Submission.create(student_id: student_id, challenge_id: challenge_id, value: data.to_json, timestamp: timestamp)
+    Submission.create(student_id: student_id, challenge_id: challenge_id, value: data.to_json, timestamp: timestamp, ip_address: ip_address)
   end
 
   def self.find_submissions(student_id:, challenge_id:)

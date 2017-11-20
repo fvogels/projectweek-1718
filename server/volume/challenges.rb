@@ -90,7 +90,7 @@ module Challenges
         end
 
         # Default implementation for get
-        def get(student_id)
+        def get(student_id:)
             {
                  description: description,
                  inputs: @inputs.to_hash,
@@ -98,8 +98,8 @@ module Challenges
             }.to_json
         end
 
-        def post(student_id, data)
-            Database.add_submission(student_id: student_id, challenge_id: @id, data: data)
+        def post(student_id:, post_data:, ip_address:)
+            Database.add_submission(student_id: student_id, challenge_id: @id, data: post_data, ip_address: ip_address)
             
             { status: 'ok' }.to_json
         end

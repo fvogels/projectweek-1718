@@ -44,6 +44,10 @@ module MiscHelpers
     def logger
         Settings.server_logger
     end
+
+    def ip_address
+        request.ip
+    end
 end
 
 
@@ -87,7 +91,7 @@ namespace '/api/v1' do
             path = path_string.split('/')
             challenge = Challenges.find_challenge(*path)
 
-            challenge.get(student_id)
+            challenge.get(student_id: student_id)
 
         rescue Challenges::ChallengeNotFoundError
             halt 404
@@ -98,7 +102,7 @@ namespace '/api/v1' do
         begin
             path = path_string.split('/')
             challenge = Challenges.find_challenge(*path)
-            challenge.post(student_id, post_data)
+            challenge.post(student_id: student_id, post_data: post_data, ip_address: ip_address)
 
         rescue Challenges::ChallengeNotFoundError
             halt 404

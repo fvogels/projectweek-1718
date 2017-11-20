@@ -21,6 +21,7 @@ CREATE TABLE submissions (
   student_id     CHAR(8) REFERENCES students(student_id),
   challenge_id   INTEGER NOT NULL,
   timestamp      TIMESTAMP NOT NULL,
+  ip_address     VARCHAR(20) NOT NULL,
   PRIMARY KEY    (submission_id)
 );
 
