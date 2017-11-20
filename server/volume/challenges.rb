@@ -51,7 +51,7 @@ module Challenges
         end
 
         def brainfuck(variable, max_size: 100)
-            validator = Validators::Regex.new('^[-+<>.,\[\]]{1,#{max_size}}$')
+            validator = Validators::Regex.new("^[-+<>.,\\[\\]]{1,#{max_size}}$")
 
             add_input( Input.new(variable, validator) )
         end
