@@ -64,7 +64,7 @@ get '/logout' do
 end
 
 
-get '/challenges/*/' do |path_string|
+get '/challenges/*' do |path_string|
     login 'xyz' # TODO REMOVE!
 
     if not logged_in?
@@ -83,9 +83,7 @@ namespace '/api/v1' do
             logger.info('Server') { "Getting challenge #{path_string} " }
 
             path = path_string.split('/')
-
             challenge = Challenges.find_challenge(*path)
-
             challenge.get(student_id)
 
         rescue Challenges::ChallengeNotFoundError
@@ -97,7 +95,6 @@ namespace '/api/v1' do
         begin
             path = path_string.split('/')
             challenge = Challenges.find_challenge(*path)
-
             challenge.post(student_id, post_data)
 
         rescue Challenges::ChallengeNotFoundError
@@ -112,4 +109,4 @@ end
 #   ActiveRecord::Base.clear_active_connections!
 # end
 
-# set :public_folder, 'public'
+set :public_folder, 'static'

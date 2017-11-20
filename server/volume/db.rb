@@ -80,11 +80,13 @@ module Database
     end
   end
 
-  def self.add_submission(student_id:, value:)
-    Submission.create(student_id: student_id, value: value)
+  def self.add_submission(student_id:, data:)
+    Submission.create(student_id: student_id, value: data)
   end
 
   def self.find_submissions(student_id:, challenge_id:)
+    Submission.where({student_id: student_id, challenge_id: challenge_id})
+  end
 end
 
 

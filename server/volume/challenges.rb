@@ -4,7 +4,7 @@ require 'digest'
 
 require_relative './brainfuck.rb'
 require_relative './validators.rb'
-
+require_relative './db.rb'
 
 module Challenges
     class Input
@@ -89,11 +89,18 @@ module Challenges
             (@directory + 'description.md').read
         end
 
+        # Default implementation for get
         def get(student_id)
             {
                  description: description,
                  inputs: @inputs.to_hash
             }.to_json
+        end
+
+        def post(student_id, data)
+            Database.add_submission(student_id: student_id, data: data)
+            
+            { status: 'ok' }.to_json
         end
 
         def inputs(&block)
