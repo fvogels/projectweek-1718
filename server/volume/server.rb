@@ -1,0 +1,115 @@
+require 'rubygems'
+require 'bundler/setup'
+
+require 'sinatra'
+require 'sinatra/namespace'
+require 'json'
+
+require_relative './challenges.rb'
+require_relative './settings.rb'
+
+set :bind, '0.0.0.0'
+set :server, :thin
+enable :sessions
+
+
+module LoginHelpers
+    def logged_in?
+        session.has_key?(:student_id) and not session[:student_id].nil?
+    end
+
+    def student_id
+        session[:student_id]
+    end
+
+    def login(student_id)
+        session[:student_id] = student_id
+    end
+
+    def logout
+        session[:student_id] = nil
+    end
+end
+
+
+module MiscHelpers
+    def post_data
+        JSON.parse(request.body.read)
+    end
+
+    def logger
+        Settings.server_logger
+    end
+end
+
+
+helpers LoginHelpers, MiscHelpers
+
+
+get '/' do
+    redirect '/challenges/'
+end
+
+get '/login' do
+    "<html>Login page</html>"
+end
+
+get '/login/:id' do |id|
+    login id
+    redirect '/index.html'
+end
+
+get '/logout' do
+    logout
+end
+
+
+get '/challenges/*/' do |path_string|
+    login 'xyz' # TODO REMOVE!
+
+    if not logged_in?
+        redirect '/login'
+    else        
+        send_file 'static/index.html'
+        # "<html>#{path_string}</html>"
+    end
+end
+
+
+# REST API
+namespace '/api/v1' do
+    get '/challenges/*' do |path_string|
+        begin
+            logger.info('Server') { "Getting challenge #{path_string} " }
+
+            path = path_string.split('/')
+
+            challenge = Challenges.find_challenge(*path)
+
+            challenge.get(student_id)
+
+        rescue Challenges::ChallengeNotFoundError
+            halt 404
+        end
+    end
+
+    post '/challenges/*' do |path_string|
+        begin
+            path = path_string.split('/')
+            challenge = Challenges.find_challenge(*path)
+
+            challenge.post(student_id, post_data)
+
+        rescue Challenges::ChallengeNotFoundError
+            halt 404
+        end
+    end
+end
+
+
+
+# after do
+#   ActiveRecord::Base.clear_active_connections!
+# end
+
+# set :public_folder, 'public'
