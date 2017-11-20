@@ -100,6 +100,8 @@ namespace '/api/v1' do
 
     post '/challenges/*' do |path_string|
         begin
+            logger.info('Server') { "Student #{student_id} posts to challenge #{path_string}" }
+
             path = path_string.split('/')
             challenge = Challenges.find_challenge(*path)
 
