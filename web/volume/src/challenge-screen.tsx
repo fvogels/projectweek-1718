@@ -2,9 +2,8 @@ import * as React from 'react';
 import * as Markdown from 'react-markdown';
 import * as Immutable from 'immutable';
 
-import {IValidator} from './validators';
-import * as Validators from './validators';
 import ValidatedInput from './validated-input';
+import { IInput, ISubmission, getChallenge } from './rest';
 
 
 interface IProps
@@ -15,19 +14,9 @@ interface IProps
 interface IState
 {
     description : string | null;
-
     inputs : Immutable.List<IInput>;
+    pastSubmissions : Immutable.List<ISubmission>;
 }
-
-interface IInput
-{
-    readonly variable : string;
-
-    readonly validator : IValidator;
-
-    readonly value : string;
-}
-
 
 export default class ChallengeScreen extends React.Component<IProps, IState>
 {
@@ -35,7 +24,7 @@ export default class ChallengeScreen extends React.Component<IProps, IState>
     {
         super(props);
 
-        this.state = { description: null, inputs: Immutable.List<IInput>() };
+        this.state = { description: null, inputs: Immutable.List<IInput>(), pastSubmissions : Immutable.List<ISubmission>() };
     }
 
     componentDidMount() : void
@@ -43,34 +32,12 @@ export default class ChallengeScreen extends React.Component<IProps, IState>
         this.fetchData(); 
     }
 
-    private constructUrl() : string
-    {
-        return `/api/v1/challenges/${this.props.challengePath.join('/')}`;
-    }
-
-    private parseInput(data : any) : IInput
-    {
-        const { variable, validator: validatorData } = data;
-        const validator = Validators.parse(validatorData);
-        const value = '';
-
-        return { variable, validator, value };
-    }
-
-    private parseInputs(data : any[]) : Immutable.List<IInput>
-    {
-        return Immutable.List( data.map( datum => this.parseInput(datum) ) );
-    }
-
     private async fetchData() : Promise<void>
     {
-        const url = this.constructUrl();
-        const raw = await fetch(url);
-        const parsed = await raw.json();
-        const { description, inputs: inputsData } = parsed;
-        const inputs = this.parseInputs(inputsData);
+        const challenge = await getChallenge(this.props.challengePath);
+        const { description, inputs, pastSubmissions } = challenge;
         
-        this.setState({ description, inputs });
+        this.setState({ description, inputs, pastSubmissions });
     }
 
     render()
@@ -87,15 +54,20 @@ export default class ChallengeScreen extends React.Component<IProps, IState>
                 return <ValidatedInput key={input.variable} placeholder={input.variable} value={input.value} validator={input.validator} onChange={(value) => this.onInputChanged(input, value)} />
             });
 
+            const pastSubmissions = this.state.pastSubmissions.map( (pastSubmission : ISubmission) => {
+                return <p key={pastSubmission.timestamp.toUTCString()}>{pastSubmission.timestamp.toUTCString()}</p>;
+            });
+
             return <div className="challenge-screen">
                      <Markdown className="description" source={description} />
                      <div className="submission">
                         {inputs}
                         <input className="submit" type="button" value="Submit" />
                      </div>
+                     {pastSubmissions}
                    </div>;
         }
-    }
+    }    
 
     private indexOfInput(variable : string) : number
     {
