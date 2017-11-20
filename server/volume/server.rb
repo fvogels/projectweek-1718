@@ -16,10 +16,14 @@ enable :sessions
 module LoginHelpers
     def logged_in?
         session.has_key?(:student_id) and not session[:student_id].nil?
+
+        true # TODO REMOVE!!
     end
 
     def student_id
         session[:student_id]
+
+        'r1234567' # TODO REMOVE!!
     end
 
     def login(student_id)
@@ -65,8 +69,6 @@ end
 
 
 get '/challenges/*' do |path_string|
-    login 'xyz' # TODO REMOVE!
-
     if not logged_in?
         redirect '/login'
     else        
@@ -84,6 +86,7 @@ namespace '/api/v1' do
 
             path = path_string.split('/')
             challenge = Challenges.find_challenge(*path)
+
             challenge.get(student_id)
 
         rescue Challenges::ChallengeNotFoundError

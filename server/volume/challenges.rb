@@ -93,12 +93,13 @@ module Challenges
         def get(student_id)
             {
                  description: description,
-                 inputs: @inputs.to_hash
+                 inputs: @inputs.to_hash,
+                 pastSubmissions: past_submissions(student_id).map(&:to_hash)
             }.to_json
         end
 
         def post(student_id, data)
-            Database.add_submission(student_id: student_id, data: data)
+            Database.add_submission(student_id: student_id, challenge_id: @id, data: data)
             
             { status: 'ok' }.to_json
         end
@@ -107,6 +108,10 @@ module Challenges
             context = InputsContext.new
             context.instance_eval(&block)
             @inputs = context.build
+        end
+
+        def past_submissions(student_id)
+            Database.find_submissions(student_id: student_id, challenge_id: @id)
         end
     end
 

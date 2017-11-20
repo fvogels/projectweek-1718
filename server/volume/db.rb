@@ -28,6 +28,10 @@ module Database
 
   class Submission < ActiveRecord::Base
     belongs_to :student
+
+    def to_hash
+      { data: self.value }
+    end
   end
 
 
@@ -80,87 +84,13 @@ module Database
     end
   end
 
-  def self.add_submission(student_id:, data:)
-    Submission.create(student_id: student_id, value: data)
+  def self.add_submission(student_id:, challenge_id:, data:)
+    logger.info('Database') { "Adding submission for student #{student_id}, challenge #{challenge_id}, data #{data}" }
+
+    Submission.create(student_id: student_id, challenge_id: challenge_id, value: data.to_json)
   end
 
   def self.find_submissions(student_id:, challenge_id:)
     Submission.where({student_id: student_id, challenge_id: challenge_id})
   end
 end
-
-
-
-
-# class UnknownSessionError < StandardError; end
-# class UnknownStudentError < StandardError; end
-# class UnknownPortalError < StandardError; end
-
-# def find_session(session_id)
-#   sessions = Session.where(session_id: session_id)
-  
-#   if sessions.blank?
-#     raise UnknownSessionError
-#   end
-
-#   sessions.first
-# end
-
-# def find_student(student_id)
-#   students = Student.where(student_id: student_id)
-  
-#   if students.blank?
-#     raise UnknownStudentError
-#   end
-
-#   students.first
-# end
-
-# def find_portal(portal_id)
-#   portals = Portal.where(portal_id: portal_id)
-
-#   if portals.blank?
-#     raise UnknownPortalError
-#   end
-
-#   portals.first
-# end
-
-# def create_session(description)
-#   Session.create(description: description)
-# end
-
-# def create_student(student_id:, fname:, lname:)
-#   Student.create(student_id: student_id, fname: fname, lname: lname)
-# end
-
-# def create_portal(portal_id)
-#   now = DateTime.now
-
-#   Portal.create(portal_id: portal_id, birth: now, death: now - 1.seconds)
-# end
-
-# def find_open_portals
-#   now = DateTime.now  
-
-#   Portal.where("? BETWEEN birth AND death", now)
-# end
-
-
-# def quick(portal_id, description)
-#   s = create_session description
-#   p = find_portal portal_id
-#   p.open! s
-# end
-
-# def reopen(portal_id)
-#   p = find_portal portal_id
-
-#   p.reopen!
-# end
-
-# def close(portal_id)
-#   p = find_portal portal_id
-  
-#     p.close!
-# end
