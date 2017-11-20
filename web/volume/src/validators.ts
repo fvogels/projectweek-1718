@@ -1,0 +1,61 @@
+export interface IValidator
+{
+    validate(s : string) : boolean;
+}
+
+class FunctionValidator implements IValidator
+{
+    constructor(private _predicate : (str : string) => boolean)
+    {
+        // NOP
+    }
+
+    validate(s : string) : boolean
+    {
+        return this._predicate(s);
+    }
+}
+
+namespace Factories
+{
+    export function regex(options : { regex : RegExp | string } ) : IValidator
+    {
+        const r = options.regex;
+
+        if ( !(r instanceof RegExp) )
+        {
+            return regex( { regex: new RegExp(r) } );
+        }
+        else
+        {
+            return new FunctionValidator(s => r.exec(s) !== null);
+        }
+    }
+
+    export function length(options : { minimum? : number, maximum? : number } ) : IValidator
+    {
+        const infinity = 1.0 / 0.0;
+        const minimum = options.minimum || 0;
+        const maximum = options.maximum || infinity;
+
+        return new FunctionValidator(s => minimum <= s.length && s.length <= maximum);
+    }
+
+    export function all(options : { validators : IValidator[] }) : IValidator
+    {
+        const { validators } = options;
+
+        return new FunctionValidator( s => {
+            return validators.every( validator => validator.validate(s) );
+        });
+    }
+}
+
+export function parse(s : { type : string, options : any }) : IValidator
+{
+    const { type, options } = s;
+    const factory : ((options : any) => IValidator) = (<any>Factories)[type];
+    const validator = factory(options);
+
+    return validator;
+}

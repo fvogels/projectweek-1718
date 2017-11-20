@@ -1,0 +1,66 @@
+#projectweek-header {
+    background: #DDF;
+    padding: 0.5em;
+}
+
+#projectweek-header .projectweek {
+    font-size: 2em;
+    font-family: 'impact';    
+}
+
+#projectweek-header .student-id {
+    float: right;
+    font-size: bold;
+}
+
+.challenge-screen {
+    max-width: 800px;
+    margin: 0px auto;
+}
+
+.challenge-screen .description {
+    margin: 1em auto;
+    border: 1px solid black;
+    box-shadow: 5px 5px gray;
+}
+
+.challenge-screen .description h1 {
+    background: #AAF;
+    margin: 0px;
+    padding: 0em 0em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.challenge-screen .description p {
+    padding: 0.1em 0.5em;
+    text-align: justify;
+}
+
+.challenge-screen .submission {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    width: 50%;
+    margin: 1em auto;
+}
+
+.challenge-screen .submission .answer {
+    width: 100%;
+    text-align: center;
+    margin: 5px;
+    font-size: 2em;
+}
+
+.challenge-screen .submission .submit {
+    width: 100%;
+    background: #DDD;
+    margin: 5px;
+    padding: 5px;
+}
+
+.challenge-screen .submission .submit:hover {
+    width: 100%;
+    background: #AAA;
+}
