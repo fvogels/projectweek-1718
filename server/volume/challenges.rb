@@ -12,8 +12,7 @@ module Challenges
 
     class ChallengeNotFoundError < StandardError; end
 
-    # Used as context to read in challenges
-    class ChallengeContext
+    class Challenge
         def initialize(directory:, path:)
             @directory = directory
             @path = path
@@ -91,7 +90,7 @@ module Challenges
             raise ChallengeNotFoundError
         else
             code = file_path.read
-            context = ChallengeContext.new(directory: directory, path: path)
+            context = Challenge.new(directory: directory, path: path)
             
             eval code, context.bindings, file_path.to_s
 
