@@ -30,7 +30,7 @@ module Database
     belongs_to :student
 
     def to_hash
-      { data: self.value }
+      { data: self.data, timestamp: self.timestamp }
     end
   end
 
