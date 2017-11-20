@@ -1,0 +1,1 @@
+docker run -d --name projectweek-db projectweek-db
