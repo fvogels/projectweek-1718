@@ -7,6 +7,78 @@ require_relative './validators.rb'
 require_relative './db.rb'
 
 module Challenges
+    module SubmissionRestrictions
+        class Context
+            def count_limit(n)
+                SubmissionCountLimit.new n
+            end
+
+            def seconds_between_submissions(seconds)
+                TimeBetweenSubmissions.new seconds
+            end
+        end
+
+        class Base
+            def &(other)
+                Conjunction.new(self, other)
+            end
+        end
+
+        class Conjunction < Base
+            def initialize(*operands)
+                @operands = operands
+            end
+
+            def verify(past_submissions)
+                @operands.map do |operand|
+                    operand.verify past_submissions
+                end.flatten
+            end
+            
+            def &(other)
+                Conjunction.new( @operands + [other] )
+            end
+        end
+
+        class SubmissionCountLimit < Base
+            def initialize(max)
+                @max = max
+            end
+
+            def verify(past_submissions)
+                if past_submissions.size >= @max
+                    [ "Maximum allowed submissions (#{@max}) has been reached" ]
+                else
+                    []
+                end
+            end
+        end
+
+        class TimeBetweenSubmissions < Base
+            def initialize(seconds)
+                @seconds = seconds
+            end
+
+            def verify(past_submissions)
+                if past_submissions.blank?
+                    []
+                else
+                    last_submission_timestamp = past_submissions.order(timestamp: :desc).first.timestamp.to_datetime
+                    days_since_last_submission = DateTime.now - last_submission_timestamp
+                    seconds_since_last_submission = days_since_last_submission * 24 * 60 * 60
+
+                    if seconds_since_last_submission < @seconds
+                        to_wait = @seconds - seconds_since_last_submission
+
+                        [ "Wait #{to_wait.to_i} seconds before submitting again" ]
+                    else
+                        []
+                    end
+                end
+            end
+        end
+    end
+
     class Input
         def initialize(variable, validator)
             @variable = variable
@@ -62,8 +134,7 @@ module Challenges
     end
 
 
-    class ChallengeNotFoundError < StandardError
-    end
+    class ChallengeNotFoundError < StandardError; end
 
     # Used as context to read in challenges
     class ChallengeContext
@@ -71,6 +142,7 @@ module Challenges
             @directory = directory
             @path = path
             @id = compute_id(path)
+            @submission_restriction = SubmissionRestrictions::TimeBetweenSubmissions.new(60)
         end
 
         def compute_id(path)
@@ -89,13 +161,19 @@ module Challenges
             (@directory + 'description.md').read
         end
 
-        # Default implementation for get
         def get(student_id:)
             {
                  description: description,
                  inputs: @inputs.to_hash,
                  pastSubmissions: past_submissions(student_id).map(&:to_hash)
             }.to_json
+        end
+
+        def post_check(student_id:)
+            past_submissions = self.past_submissions(student_id)
+            restriction = @submission_restriction
+
+            restriction.verify(past_submissions)
         end
 
         def post(student_id:, post_data:, ip_address:)
@@ -108,6 +186,12 @@ module Challenges
             context = InputsContext.new
             context.instance_eval(&block)
             @inputs = context.build
+        end
+
+        def restrictions(&block)
+            context = SubmissionRestrictions::Context.new
+
+            @submission_restriction = context.instance_eval(&block)
         end
 
         def past_submissions(student_id)

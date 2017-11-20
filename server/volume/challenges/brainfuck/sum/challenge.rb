@@ -1,4 +1,7 @@
 inputs do
     brainfuck :code
-    brainfuck :foo
+end
+
+restrictions do
+    count_limit(5) & seconds_between_submissions(5)
 end

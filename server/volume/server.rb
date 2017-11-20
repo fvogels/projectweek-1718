@@ -86,7 +86,7 @@ end
 namespace '/api/v1' do
     get '/challenges/*' do |path_string|
         begin
-            logger.info('Server') { "Getting challenge #{path_string} " }
+            logger.info('Server') { "Student #{student_id} gets challenge #{path_string}" }
 
             path = path_string.split('/')
             challenge = Challenges.find_challenge(*path)
@@ -102,7 +102,14 @@ namespace '/api/v1' do
         begin
             path = path_string.split('/')
             challenge = Challenges.find_challenge(*path)
-            challenge.post(student_id: student_id, post_data: post_data, ip_address: ip_address)
+
+            post_check_messages = challenge.post_check(student_id: student_id)
+
+            if post_check_messages.empty?
+                challenge.post(student_id: student_id, post_data: post_data, ip_address: ip_address)
+            else
+                { status: 'nok', reasons: post_check_messages }.to_json
+            end
 
         rescue Challenges::ChallengeNotFoundError
             halt 404
@@ -112,8 +119,8 @@ end
 
 
 
-# after do
-#   ActiveRecord::Base.clear_active_connections!
-# end
+after do
+  ActiveRecord::Base.clear_active_connections!
+end
 
 set :public_folder, 'static'
