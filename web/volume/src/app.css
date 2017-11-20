@@ -5,7 +5,8 @@
 
 #projectweek-header .projectweek {
     font-size: 2em;
-    font-family: 'impact';    
+    font-family: 'impact';
+    text-shadow: gray 4px 4px;
 }
 
 #projectweek-header .student-id {
@@ -28,7 +29,7 @@
     background: #AAF;
     margin: 0px;
     padding: 0em 0em;
-    text-align: center;
+    text-align: center;    
     text-transform: uppercase;
 }
 
