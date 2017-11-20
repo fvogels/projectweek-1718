@@ -53,6 +53,14 @@
     font-size: 2em;
 }
 
+.challenge-screen .submission input.valid {
+    background: #AFA;
+}
+
+.challenge-screen .submission input.invalid {
+    background: #FAA;
+}
+
 .challenge-screen .submission .submit {
     width: 100%;
     background: #DDD;
