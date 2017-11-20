@@ -1,5 +1,6 @@
 import * as React from 'react';
 import * as Markdown from 'react-markdown';
+import * as Immutable from 'immutable';
 
 import {IValidator} from './validators';
 import * as Validators from './validators';
@@ -14,16 +15,19 @@ interface IProps
 interface IState
 {
     description : string | null;
-    inputs : Input[];
+
+    inputs : Immutable.List<IInput>;
 }
 
-class Input
+interface IInput
 {
-    constructor(public variable : string, public validator : IValidator)
-    {
-        // NOP
-    }
+    readonly variable : string;
+
+    readonly validator : IValidator;
+
+    readonly value : string;
 }
+
 
 export default class ChallengeScreen extends React.Component<IProps, IState>
 {
@@ -31,7 +35,7 @@ export default class ChallengeScreen extends React.Component<IProps, IState>
     {
         super(props);
 
-        this.state = { description: null, inputs: [] };
+        this.state = { description: null, inputs: Immutable.List<IInput>() };
     }
 
     componentDidMount() : void
@@ -44,17 +48,18 @@ export default class ChallengeScreen extends React.Component<IProps, IState>
         return `/api/v1/challenges/${this.props.challengePath.join('/')}`;
     }
 
-    private parseInput(data : any) : Input
+    private parseInput(data : any) : IInput
     {
         const { variable, validator: validatorData } = data;
         const validator = Validators.parse(validatorData);
+        const value = '';
 
-        return new Input(variable, validator);
+        return { variable, validator, value };
     }
 
-    private parseInputs(data : any[]) : Input[]
+    private parseInputs(data : any[]) : Immutable.List<IInput>
     {
-        return data.map( datum => this.parseInput(datum) );
+        return Immutable.List( data.map( datum => this.parseInput(datum) ) );
     }
 
     private async fetchData() : Promise<void>
@@ -78,8 +83,8 @@ export default class ChallengeScreen extends React.Component<IProps, IState>
         }
         else
         {
-            const inputs = this.state.inputs.map( input => {
-                return <ValidatedInput key={input.variable} value='xyz' validator={input.validator} onChange={(value) => this.onInputChanged(input.variable, value)} />
+            const inputs = this.state.inputs.map( (input : IInput) => {
+                return <ValidatedInput key={input.variable} placeholder={input.variable} value={input.value} validator={input.validator} onChange={(value) => this.onInputChanged(input, value)} />
             });
 
             return <div className="challenge-screen">
@@ -92,8 +97,17 @@ export default class ChallengeScreen extends React.Component<IProps, IState>
         }
     }
 
-    private onInputChanged(variable : string, value : string)
+    private indexOfInput(variable : string) : number
     {
+        return this.state.inputs.findIndex((x : IInput) => x.variable === variable);
+    }
 
+    private onInputChanged(input : IInput, value : string) : void
+    {
+        const updatedInput : IInput = { ...input, value };
+        const inputIndex = this.indexOfInput(input.variable);
+        const inputs = this.state.inputs.setIn([inputIndex], updatedInput);
+
+        this.setState({ inputs });
     }
 }

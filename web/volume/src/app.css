@@ -46,7 +46,7 @@
     margin: 1em auto;
 }
 
-.challenge-screen .submission .answer {
+.challenge-screen .submission input {
     width: 100%;
     text-align: center;
     margin: 5px;

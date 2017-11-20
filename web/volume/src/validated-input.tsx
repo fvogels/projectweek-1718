@@ -7,6 +7,7 @@ interface IProps
     value : string;
     onChange : (value : string) => void;
     validator : IValidator;
+    placeholder : string;
 }
 
 export default class ValidatedInput extends React.Component<IProps, any>
@@ -22,7 +23,7 @@ export default class ValidatedInput extends React.Component<IProps, any>
         const valid = validator.validate(value);
         const className = valid ? 'valid' : 'invalid';
 
-        return <input className={className} type="text" value={value} onChange={(e) => this.onChange(e.target.value)} />;
+        return <input className={className} type="text" value={this.props.value} placeholder={this.props.placeholder} onChange={(e) => this.onChange(e.target.value)} />;
     }
 
     private onChange(newValue : string) : void

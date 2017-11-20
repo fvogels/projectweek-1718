@@ -1,5 +1,5 @@
 import * as React from 'react';
-import {BrowserRouter as Router, Route, withRouter}  from 'react-router-dom';
+import {BrowserRouter as Router, Route}  from 'react-router-dom';
 import {render} from 'react-dom';
 
 import ChallengeScreen from './challenge-screen';
