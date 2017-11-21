@@ -100,6 +100,7 @@
     color: white;
     padding: 0.1em;
     cursor: pointer;
+    user-select: none;
 }
 
 .challenge-screen .past-submissions .past-submission .variables {

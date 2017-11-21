@@ -18,7 +18,7 @@ export default class SubmissionView extends React.Component<IProps, IState>
     {
         super(props);
 
-        this.state = { collapsed: true };
+        this.state = { collapsed: false };
     }
 
     render()

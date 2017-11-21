@@ -27,7 +27,8 @@ export default class SubmissionsView extends React.Component<IProps, IState>
     render()
     {
         const { submissions } = this.props;
-        // const { collapsed } = this.state;
+        const { collapsed } = this.state;
+        const containerStyle = collapsed ? { 'display': 'none' } : { };
 
         const pastSubmissions = submissions.map( (pastSubmission : ISubmission) => {
             return <SubmissionView key={pastSubmission.timestamp.toUTCString()} submission={pastSubmission} />
@@ -36,14 +37,16 @@ export default class SubmissionsView extends React.Component<IProps, IState>
 
         return (
             <section className="past-submissions">
-                <header><h1>Vorige Inzendingen</h1></header>
-                {pastSubmissions}
+                <header><h1 onClick={() => this.toggleCollapse()}>Vorige Inzendingen</h1></header>
+                <div style={containerStyle}>
+                    {pastSubmissions}
+                </div>
           </section>
         );
     }
 
-    // private toggleCollapse()
-    // {
-    //     this.setState( { collapsed: !this.state.collapsed } );
-    // }
+    private toggleCollapse()
+    {
+        this.setState( { collapsed: !this.state.collapsed } );
+    }
 }
