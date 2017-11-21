@@ -9,7 +9,7 @@ interface IProps
 
 interface IState
 {
-
+    collapsed : boolean;
 }
 
 export default class SubmissionView extends React.Component<IProps, IState>
@@ -17,12 +17,15 @@ export default class SubmissionView extends React.Component<IProps, IState>
     constructor(props : any)
     {
         super(props);
+
+        this.state = { collapsed: true };
     }
 
     render()
     {
         const { submission } = this.props;
         const { timestamp, data } = submission;
+        const { collapsed } = this.state;
 
         const dataViews = [];
 
@@ -42,8 +45,8 @@ export default class SubmissionView extends React.Component<IProps, IState>
 
         return (
             <div className="past-submission">                
-                <span className="timestamp">{timestamp.toUTCString()}</span>
-                <table className="variables">
+                <span className="header" onClick={() => this.toggleCollapse()}>{timestamp.toUTCString()}</span>
+                <table className={"variables" + (collapsed ? " collapsed" : "")}>
                     <tbody>
                         <tr><th>Variabele</th><th>Waarde</th></tr>
                         {dataViews}
@@ -51,5 +54,10 @@ export default class SubmissionView extends React.Component<IProps, IState>
                 </table>
             </div>
         );
+    }
+
+    private toggleCollapse()
+    {
+        this.setState( { collapsed: !this.state.collapsed } );
     }
 }

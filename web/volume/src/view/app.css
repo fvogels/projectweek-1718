@@ -86,17 +86,22 @@
     box-shadow: gray 5px 5px;
 }
 
-.challenge-screen .past-submissions .past-submission .timestamp {
+.challenge-screen .past-submissions .past-submission .header {
     display: block;
     background: black;
     color: white;
     padding: 0.1em;
+    cursor: pointer;
 }
 
 .challenge-screen .past-submissions .past-submission .variables {
     width: 90%;
     margin: 1em auto;
     border-collapse: collapse;
+}
+
+.challenge-screen .past-submissions .past-submission .variables.collapsed {
+    display: none;
 }
 
 .challenge-screen .past-submissions .past-submission .variables th {
