@@ -65,9 +65,12 @@ export default class ChallengeScreen extends React.Component<IProps, IState>
                         {inputs}
                         <input className="submit" type="button" value="Submit" />
                      </div>
-                     <div className="past-submissions">
+                     <section className="past-submissions">
+                       <header>
+                            <h1>Vorige Inzendingen</h1>
+                        </header>
                        {pastSubmissions}
-                     </div>
+                     </section>
                    </div>;
         }
     }    

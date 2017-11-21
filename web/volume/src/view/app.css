@@ -78,6 +78,14 @@
 .challenge-screen .past-submissions {
     width: 80%;
     margin: 1em auto;
+    border: 1px solid black;
+}
+
+.challenge-screen .past-submissions header h1 {
+    background: black;
+    color: white;
+    margin: 0px;
+    padding: 0.2em 0.5em;
 }
 
 .challenge-screen .past-submissions .past-submission {
