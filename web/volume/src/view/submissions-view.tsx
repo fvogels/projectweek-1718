@@ -28,7 +28,7 @@ export default class SubmissionsView extends React.Component<IProps, IState>
     {
         const { submissions } = this.props;
         const { collapsed } = this.state;
-        const containerStyle = collapsed ? { 'display': 'none' } : { };
+        const containerStyle = collapsed ? { 'display': 'none' } : { };        
 
         const pastSubmissions = submissions.map( (pastSubmission : ISubmission) => {
             return <SubmissionView key={pastSubmission.timestamp.toUTCString()} submission={pastSubmission} />

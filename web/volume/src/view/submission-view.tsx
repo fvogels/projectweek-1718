@@ -26,6 +26,7 @@ export default class SubmissionView extends React.Component<IProps, IState>
         const { submission } = this.props;
         const { timestamp, data } = submission;
         const { collapsed } = this.state;
+        const header = timestamp.toLocaleString();
 
         const dataViews = [];
 
@@ -45,7 +46,7 @@ export default class SubmissionView extends React.Component<IProps, IState>
 
         return (
             <div className="past-submission">                
-                <span className="header" onClick={() => this.toggleCollapse()}>{timestamp.toUTCString()}</span>
+                <span className="header" onClick={() => this.toggleCollapse()}>{header}</span>
                 <table className={"variables" + (collapsed ? " collapsed" : "")}>
                     <tbody>
                         <tr><th>Variabele</th><th>Waarde</th></tr>
