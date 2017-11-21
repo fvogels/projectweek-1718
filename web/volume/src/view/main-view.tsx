@@ -6,8 +6,6 @@ import Header from './header';
 import './app.css';
 
 
-
-
 export default  class MainView extends React.Component<any, any>
 {
     constructor(props : any)

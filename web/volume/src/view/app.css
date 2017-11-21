@@ -17,6 +17,7 @@
 .challenge-screen {
     max-width: 800px;
     margin: 0px auto;
+    font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif;
 }
 
 .challenge-screen .description {
@@ -72,4 +73,42 @@
 .challenge-screen .submission .submit:hover {
     width: 100%;
     background: #AAA;
+}
+
+.challenge-screen .past-submissions {
+    width: 80%;
+    margin: 1em auto;
+}
+
+.challenge-screen .past-submissions .past-submission {
+    margin: 1em;
+    border: 1px solid black;
+    box-shadow: gray 5px 5px;
+}
+
+.challenge-screen .past-submissions .past-submission .timestamp {
+    display: block;
+    background: black;
+    color: white;
+    padding: 0.1em;
+}
+
+.challenge-screen .past-submissions .past-submission .variables {
+    width: 90%;
+    margin: 1em auto;
+    border-collapse: collapse;
+}
+
+.challenge-screen .past-submissions .past-submission .variables th {
+    border-bottom: 2px solid black;
+    background: #AAA;
+}
+
+.challenge-screen .past-submissions .past-submission .variables td {
+    text-align: center;
+    border-bottom: 1px solid black;
+}
+
+.challenge-screen .past-submissions .past-submission .variables .variable {
+    width: 5em;
 }

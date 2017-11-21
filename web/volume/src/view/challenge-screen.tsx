@@ -3,6 +3,7 @@ import * as Markdown from 'react-markdown';
 import * as Immutable from 'immutable';
 
 import ValidatedInput from './validated-input';
+import SubmissionView from './submission-view';
 import { IInput, ISubmission, getChallenge } from '../rest';
 
 
@@ -55,7 +56,7 @@ export default class ChallengeScreen extends React.Component<IProps, IState>
             });
 
             const pastSubmissions = this.state.pastSubmissions.map( (pastSubmission : ISubmission) => {
-                return <p key={pastSubmission.timestamp.toUTCString()}>{pastSubmission.timestamp.toUTCString()}</p>;
+                return <SubmissionView key={pastSubmission.timestamp.toUTCString()} submission={pastSubmission} />
             });
 
             return <div className="challenge-screen">
@@ -64,7 +65,9 @@ export default class ChallengeScreen extends React.Component<IProps, IState>
                         {inputs}
                         <input className="submit" type="button" value="Submit" />
                      </div>
-                     {pastSubmissions}
+                     <div className="past-submissions">
+                       {pastSubmissions}
+                     </div>
                    </div>;
         }
     }    

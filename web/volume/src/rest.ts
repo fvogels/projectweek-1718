@@ -66,8 +66,9 @@ function parseInputs(rawInputs : IRawInput[]) : Immutable.List<IInput>
 
 function parseSubmission(rawSubmission : IRawSubmission) : ISubmission
 {
-    const { data, timestamp: timestampString } = rawSubmission;
+    const { data: dataString, timestamp: timestampString } = rawSubmission;
     const timestamp = new Date(timestampString);
+    const data = JSON.parse(dataString);
     
     return { data, timestamp };
 }
