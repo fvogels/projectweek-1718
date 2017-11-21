@@ -21,7 +21,7 @@ export default class ValidatedInput extends React.Component<IProps, any>
     {
         const { value, validator } = this.props;
         const valid = validator.validate(value);
-        const className = valid ? 'valid' : 'invalid';
+        const className = "variable-value " + (valid ? 'valid' : 'invalid');
 
         return <input className={className} type="text" value={this.props.value} placeholder={this.props.placeholder} onChange={(e) => this.onChange(e.target.value)} />;
     }
