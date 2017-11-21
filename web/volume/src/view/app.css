@@ -86,7 +86,9 @@
     background: black;
     color: white;
     margin: 0px;
-    padding: 0.2em 0.5em;    
+    padding: 0.2em 0.5em;
+    cursor: pointer;
+    user-select: none;
 }
 
 .challenge-screen .past-submissions .past-submission {
