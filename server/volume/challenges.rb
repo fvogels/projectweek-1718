@@ -3,7 +3,6 @@ require 'erb'
 require 'digest'
 
 require_relative './brainfuck.rb'
-require_relative './validators.rb'
 require_relative './db.rb'
 require_relative './challenges-restrictions.rb'
 require_relative './challenges-inputs.rb'

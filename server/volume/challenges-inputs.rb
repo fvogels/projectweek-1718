@@ -1,4 +1,24 @@
 module Challenges
+    module InputTypes
+        class Text
+            def initialize(regex_string: '')
+                @regex_string = regex_string
+                @regex = Regexp.new regex_string
+            end
+    
+            def validate(s)
+                @regex =~ s
+            end
+    
+            def to_hash
+                {
+                    type: 'text',
+                    options: { regex: @regex_string }
+                }
+            end
+        end
+    end
+    
     class Input
         def initialize(variable, validator)
             @variable = variable
@@ -43,13 +63,13 @@ module Challenges
         end
 
         def brainfuck(variable, max_size: 100)
-            validator = Validators::Regex.new("^[-+<>.,\\[\\]]{1,#{max_size}}$")
+            validator = InputTypes::Text.new(regex_string: "^[-+<>.,\\[\\]]{1,#{max_size}}$")
 
             add_input( Input.new(variable, validator) )
         end
 
         def regex(variable, max_size: 20)
-            validator = Validators::Regex.new("^.#{max_size}$")
+            validator = InputTypes::Text.new(regex_string: "^.#{max_size}$")
 
             add_input( Input.new(variable, validator) )
         end
