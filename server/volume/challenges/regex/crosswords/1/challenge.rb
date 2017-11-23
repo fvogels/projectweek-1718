@@ -1,23 +1,7 @@
 inputs do
-    regex :regex
+    text :answer
 end
 
-def judge(regex:)
-    Challenges::RegularExpressions.judge(
-        regex: regex,
-        positive_matches: [ 'a', ' a', 'a ', ' a ', 'xxxaxxx', 'aaaaa' ],
-        negative_matches: [ '', 'x', 'A', 'gggggggg', '12345' ]
-    )
-end
-
-def test
-    unless judge(regex: /a/) == 1
-        raise Failure
-    end
-
-    [ /aa/, /x/ ].each do |regex|
-        unless judge(regex: regex) == 0
-            raise Failure
-        end
-    end
+def judge(answer:)
+    answer.downcase == 'the usual suspects'
 end
