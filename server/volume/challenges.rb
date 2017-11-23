@@ -7,6 +7,7 @@ require_relative './db.rb'
 require_relative './challenges-restrictions.rb'
 require_relative './challenges-inputs.rb'
 require_relative './challenges-regexp.rb'
+require_relative './challenges-description.rb'
 
 
 module Challenges
@@ -36,10 +37,7 @@ module Challenges
 
         # Default implementation reads description from file
         def description
-            { 
-                type: 'markdown',
-                contents: (@directory + 'description.md').read
-            }
+            Description.markdown((@directory + 'description.md').read)
         end
 
         def get(student_id:)
