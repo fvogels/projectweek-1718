@@ -17,6 +17,31 @@ module Challenges
                 }
             end
         end
+
+        class Regex
+            def initialize(max_size: 20)
+                @max_size = max_size
+            end
+    
+            def validate(s)
+                begin
+                    # Check if we can create a regex from s
+                    Regexp.new s
+
+                    s.size <= @max_size
+                rescue SyntaxError
+                    false
+                end
+                
+            end
+    
+            def to_hash
+                {
+                    type: 'regex',
+                    options: { maxSize: @max_size }
+                }
+            end
+        end
     end
     
     class Input
@@ -73,7 +98,9 @@ module Challenges
         end
 
         def regex(variable, max_size: 20)
-            text(variable, regex_string: "^.#{max_size}$")
+            validator = InputTypes::Regex.new(max_size: max_size)
+            
+            add_input( Input.new(variable, validator) )
         end
 
         def build

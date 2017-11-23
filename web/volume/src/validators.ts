@@ -32,6 +32,25 @@ namespace Factories
         }
     }
 
+    export function regex(options : { maxSize : number } ) : IValidator
+    {
+        const { maxSize } = options;
+
+        return new FunctionValidator(s => {
+            try
+            {
+                // Try creating a regex
+                new RegExp(s);
+
+                return s.length <= maxSize;
+            }
+            catch ( e )
+            {
+                return false;
+            }
+        } );
+    }
+
     export function length(options : { minimum? : number, maximum? : number } ) : IValidator
     {
         const infinity = 1.0 / 0.0;
@@ -60,6 +79,7 @@ export function parse(s : { type : string, options : any }) : IValidator
     {
         throw `Error: Unknown {s.type} input validator`;
     }
+    
     const validator = factory(options);
 
     return validator;
