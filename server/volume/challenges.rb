@@ -7,10 +7,13 @@ require_relative './validators.rb'
 require_relative './db.rb'
 require_relative './challenges-restrictions.rb'
 require_relative './challenges-inputs.rb'
+require_relative './challenges-regexp.rb'
+
 
 module Challenges
 
     class ChallengeNotFoundError < StandardError; end
+    class Failure < StandardError; end
 
     class Challenge
         def initialize(directory:, path:)
@@ -32,6 +35,7 @@ module Challenges
             binding
         end
 
+        # Default implementation reads description from file
         def description
             (@directory + 'description.md').read
         end
@@ -71,6 +75,14 @@ module Challenges
 
         def past_submissions(student_id)
             Database.find_submissions(student_id: student_id, challenge_id: @id)
+        end
+
+        def test
+            # NOP
+        end
+
+        def fail
+            raise ChallengeFailure
         end
     end
 
@@ -119,7 +131,7 @@ module Challenges
 
     def self.find_all_challenges
         find_all_challenge_paths do |path|
-            find_challenge(*path)
+            yield find_challenge(*path)
         end
     end
 end

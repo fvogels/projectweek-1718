@@ -48,6 +48,12 @@ module Challenges
             add_input( Input.new(variable, validator) )
         end
 
+        def regex(variable, max_size: 20)
+            validator = Validators::Regex.new("^.#{max_size}$")
+
+            add_input( Input.new(variable, validator) )
+        end
+
         def build
             InputDefinitions.new @inputs
         end
