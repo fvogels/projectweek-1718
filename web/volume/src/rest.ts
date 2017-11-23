@@ -6,27 +6,27 @@ import {IValidator} from './validators';
 
 interface IRawChallenge
 {
-    description : string;
-    inputs : IRawInput[];
-    pastSubmissions : IRawSubmission[];
+    readonly description : any;
+    readonly inputs : IRawInput[];
+    readonly pastSubmissions : IRawSubmission[];
 }
 
 interface IRawInput
 {
-    variable : string;
-    validator : IRawValidator;
+    readonly variable : string;
+    readonly validator : IRawValidator;
 }
 
 interface IRawValidator
 {
-    type : string;
-    options : any;
+    readonly type : string;
+    readonly options : any;
 }
 
 interface IRawSubmission
 {
-    data : any;
-    timestamp : string;
+    readonly data : any;
+    readonly timestamp : string;
 }
 
 
@@ -45,9 +45,9 @@ export interface ISubmission
 
 export interface IChallenge
 {
-    description : string;
-    inputs : Immutable.List<IInput>;
-    pastSubmissions : Immutable.List<ISubmission>;
+    readonly description : any;
+    readonly inputs : Immutable.List<IInput>;
+    readonly pastSubmissions : Immutable.List<ISubmission>;
 }
 
 function parseInput(data : any) : IInput

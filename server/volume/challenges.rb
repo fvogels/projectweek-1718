@@ -36,7 +36,10 @@ module Challenges
 
         # Default implementation reads description from file
         def description
-            (@directory + 'description.md').read
+            { 
+                type: 'markdown',
+                contents: (@directory + 'description.md').read
+            }
         end
 
         def get(student_id:)

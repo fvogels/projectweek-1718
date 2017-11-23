@@ -1,10 +1,10 @@
 import * as React from 'react';
-import * as Markdown from 'react-markdown';
 import * as Immutable from 'immutable';
 
 import ValidatedInput from './validated-input';
 import { IInput, ISubmission, getChallenge } from '../rest';
 import SubmissionsView from './submissions-view';
+import DescriptionView from './description-view';
 
 
 interface IProps
@@ -14,7 +14,7 @@ interface IProps
 
 interface IState
 {
-    description : string | null;
+    description : any;
     inputs : Immutable.List<IInput>;
     pastSubmissions : Immutable.List<ISubmission>;
 }
@@ -58,7 +58,7 @@ export default class ChallengeScreen extends React.Component<IProps, IState>
             const pastSubmissionsView = this.state.pastSubmissions.isEmpty ? '' : <SubmissionsView submissions={this.state.pastSubmissions} />;
 
             return <div className="challenge-screen">
-                     <Markdown className="description" source={description} />
+                     <DescriptionView description={description} />
                      <div className="submission">
                         {inputs}
                         <input className="submit" type="button" value="Submit" />
@@ -66,7 +66,7 @@ export default class ChallengeScreen extends React.Component<IProps, IState>
                      {pastSubmissionsView}
                    </div>;
         }
-    }    
+    }
 
     private indexOfInput(variable : string) : number
     {
