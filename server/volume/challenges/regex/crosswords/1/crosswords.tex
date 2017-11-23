@@ -1,0 +1,24 @@
+\documentclass{standalone}
+\usepackage{tikz}
+\usepackage[T1]{fontenc}
+
+
+\usetikzlibrary{calc,math}
+
+
+
+\begin{document}
+
+\begin{tikzpicture}[header/.style={font=\ttfamily}]
+  \draw (0,0) grid (6,-3);
+
+  \foreach[count=\i,evaluate={-\i+0.5} as \y] \cap in {[ het]*\textbackslash sus,[lua]\{3\} s.,(.)[pqr].{}..\textbackslash 1} {
+    \node[header,anchor=east] at (0,\y) {\cap};
+  }
+
+  \foreach[count=\i,evaluate={\i-0.5} as \x] \cap in {[tus]*,[ahp]*,(e)[owl]\textbackslash 1,..c,.+t,(.)u\textbackslash 1} {
+    \node[header,anchor=south east,rotate=-45] at (\x,0) {\cap};
+  }
+\end{tikzpicture}
+
+\end{document}
