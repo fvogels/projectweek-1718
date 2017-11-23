@@ -18,13 +18,13 @@ class FunctionValidator implements IValidator
 
 namespace Factories
 {
-    export function regex(options : { regex : RegExp | string } ) : IValidator
+    export function text(options : { regex : RegExp | string } ) : IValidator
     {
         const r = options.regex;
 
         if ( !(r instanceof RegExp) )
         {
-            return regex( { regex: new RegExp(r) } );
+            return text( { regex: new RegExp(r) } );
         }
         else
         {
@@ -55,6 +55,11 @@ export function parse(s : { type : string, options : any }) : IValidator
 {
     const { type, options } = s;
     const factory : ((options : any) => IValidator) = (<any>Factories)[type];
+
+    if ( !factory )
+    {
+        throw `Error: Unknown {s.type} input validator`;
+    }
     const validator = factory(options);
 
     return validator;

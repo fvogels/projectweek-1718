@@ -30,8 +30,6 @@ export default class SubmissionView extends React.Component<IProps, IState>
 
         const dataViews = [];
 
-        console.log(data);
-
         for ( let variable in data )
         {
             const value = data[variable];
