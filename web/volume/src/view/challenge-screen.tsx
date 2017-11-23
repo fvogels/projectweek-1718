@@ -55,6 +55,7 @@ export default class ChallengeScreen extends React.Component<IProps, IState>
                 return <ValidatedInput key={input.variable} placeholder={input.variable} value={input.value} validator={input.validator} onChange={(value) => this.onInputChanged(input, value)} />
             });
 
+            const pastSubmissionsView = this.state.pastSubmissions.isEmpty ? '' : <SubmissionsView submissions={this.state.pastSubmissions} />;
 
             return <div className="challenge-screen">
                      <Markdown className="description" source={description} />
@@ -62,7 +63,7 @@ export default class ChallengeScreen extends React.Component<IProps, IState>
                         {inputs}
                         <input className="submit" type="button" value="Submit" />
                      </div>
-                     <SubmissionsView submissions={this.state.pastSubmissions} />
+                     {pastSubmissionsView}
                    </div>;
         }
     }    
