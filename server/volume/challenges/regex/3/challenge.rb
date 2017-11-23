@@ -1,0 +1,23 @@
+inputs do
+    regex :regex
+end
+
+def judge(regex:)
+    Challenges::RegularExpressions.judge(
+        regex: regex,
+        positive_matches: [ 'aa', 'a a', 'axa', 'xaxax', 'qqqaaaa' ],
+        negative_matches: [ '', 'a', 'xx' ]
+    )
+end
+
+def test
+    unless judge(regex: /a.*a/) == 1
+        raise Failure
+    end
+
+    [ /aa/, /a+/ ].each do |regex|
+        unless judge(regex: regex) == 0
+            raise Failure, regex.inspect
+        end
+    end
+end
