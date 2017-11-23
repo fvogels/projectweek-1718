@@ -10,7 +10,12 @@ interface IProps
     placeholder : string;
 }
 
-export default class ValidatedInput extends React.Component<IProps, any>
+interface IState
+{
+
+}
+
+export default class ValidatedInput extends React.Component<IProps, IState>
 {
     constructor(props : any)
     {

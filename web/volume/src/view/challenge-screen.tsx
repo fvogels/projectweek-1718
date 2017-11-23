@@ -5,6 +5,7 @@ import ValidatedInput from './validated-input';
 import { IInput, ISubmission, getChallenge } from '../rest';
 import SubmissionsView from './submissions-view';
 import DescriptionView from './description-view';
+import CrosswordView from './crossword-view';
 
 
 interface IProps
