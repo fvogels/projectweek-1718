@@ -62,16 +62,18 @@ module Challenges
             end
         end
 
-        def brainfuck(variable, max_size: 100)
-            validator = InputTypes::Text.new(regex_string: "^[-+<>.,\\[\\]]{1,#{max_size}}$")
-
+        def text(variable, regex_string: '')
+            validator = InputTypes::Text.new(regex_string: regex_string)
+            
             add_input( Input.new(variable, validator) )
         end
 
-        def regex(variable, max_size: 20)
-            validator = InputTypes::Text.new(regex_string: "^.#{max_size}$")
+        def brainfuck(variable, max_size: 100)
+            text(variable, regex_string: "^[-+<>.,\\[\\]]{1,#{max_size}}$")
+        end
 
-            add_input( Input.new(variable, validator) )
+        def regex(variable, max_size: 20)
+            text(variable, regex_string: "^.#{max_size}$")
         end
 
         def build

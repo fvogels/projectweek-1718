@@ -22,13 +22,12 @@ def verify_id_uniqueness
         if ids.has_key? challenge.id
             other = ids[challenge.id]
 
-            error "ERROR Challenges with same id found: #{challenge.path.join("/")} and #{other.path.join("/")}"
+            error "Challenges with same id found: #{challenge.path.join("/")} and #{other.path.join("/")}"
         else
             ids[challenge.id] = challenge
         end
     end
 end
-
 
 def test_challenges
     log 'Testing challenges'
@@ -37,6 +36,18 @@ def test_challenges
         log "  Testing #{challenge.path.join('/')}"
 
         challenge.test
+    end
+end
+
+def check_inputs
+    log 'Checking inputs'
+
+    $challenges.each do |challenge|
+        log "  Checking #{challenge.path.join('/')}"
+        
+        unless challenge.has_inputs?
+            error "Missing inputs"
+        end
     end
 end
 
@@ -56,4 +67,5 @@ log "Found #{$challenges.size} challenges"
 
 
 verify_id_uniqueness
+check_inputs
 test_challenges

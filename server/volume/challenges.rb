@@ -66,6 +66,10 @@ module Challenges
             @inputs = context.build
         end
 
+        def has_inputs?
+            @inputs
+        end
+
         def restrictions(&block)
             context = SubmissionRestrictions::Context.new
 
