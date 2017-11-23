@@ -1,3 +1,3 @@
 # Regular Expressions
 
-Schrijf een regular expression die nagaat of een gegeven string de letter q bevat.
+Schrijf een regular expression die nagaat of een gegeven string de letter a bevat.
