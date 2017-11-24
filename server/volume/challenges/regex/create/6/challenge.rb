@@ -1,0 +1,23 @@
+inputs do
+    regex :regex
+end
+
+def judge(regex:)
+    Challenges::RegularExpressions.judge(
+        regex: regex,
+        positive_matches: [ '', 'x', ' 4', '1 2 3 4 5' ],
+        negative_matches: [ ' ', '1   ', 'tralala ', "    foo\n", "rudi!!\t" ]
+    )
+end
+
+def test
+    unless judge(regex: /\S$/) == 1
+        raise Failure
+    end
+
+    [ //, /\s/, /\S/ ].each do |regex|
+        unless judge(regex: regex) == 0
+            raise Failure, regex.inspect
+        end
+    end
+end
