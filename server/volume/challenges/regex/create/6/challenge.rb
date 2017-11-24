@@ -5,17 +5,17 @@ end
 def judge(regex:)
     Challenges::RegularExpressions.judge(
         regex: regex,
-        positive_matches: [ '', 'x', ' 4', '1 2 3 4 5' ],
-        negative_matches: [ ' ', '1   ', 'tralala ', "    foo\n", "rudi!!\t" ]
+        positive_matches: [ '12345', '     ', 'popop' ],
+        negative_matches: [ '', ' ', 'a', '1234', '123456', '   4578  ' ]
     )
 end
 
 def test
-    unless judge(regex: /\S$/) == 1
+    unless judge(regex: /\^.{5}$/) == 1
         raise Failure
     end
 
-    [ //, /\s/, /\S/ ].each do |regex|
+    [ //, /.{5}/ ].each do |regex|
         unless judge(regex: regex) == 0
             raise Failure, regex.inspect
         end

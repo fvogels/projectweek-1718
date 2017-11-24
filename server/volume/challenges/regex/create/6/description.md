@@ -1,4 +1,3 @@
 # Regular Expressions
 
-Schrijf een regular expression die nagaat of een gegeven string geen trailing whitespace heeft, m.a.w.
-of de string eindigt op whitespace.
+Schrijf een regular expression die nagaat of de gegeven string exact 5 tekens bevat.
