@@ -34,6 +34,16 @@ export default  class MainView extends React.Component<any, any>
 
     private parseChallengePath(str : string) : string[]
     {
-        return str.split('/').filter((x : string) => x.length > 0);
+        if ( str.endsWith("index.html") )
+        {
+            const parts = str.split('/');
+            parts.pop();
+
+            return parts;
+        }
+        else
+        {
+            throw `Invalid path {str}`;
+        }
     }
 }

@@ -29,7 +29,7 @@ module Challenges
             hash[0..6].to_i(16)
         end
 
-        attr_reader :path, :location, :id
+        attr_reader :path, :directory, :id
 
         def bindings
             binding
@@ -40,6 +40,7 @@ module Challenges
             Description.markdown((@directory + 'description.md').read)
         end
 
+        # Respond to get request
         def get(student_id:)
             {
                  description: description,
@@ -48,6 +49,7 @@ module Challenges
             }.to_json
         end
 
+        # Performed before accepting post request to verify if the restrictions are not violated (e.g. submission limit)
         def post_check(student_id:)
             past_submissions = self.past_submissions(student_id)
             restriction = @submission_restriction
@@ -55,6 +57,7 @@ module Challenges
             restriction.verify(past_submissions)
         end
 
+        # Respond to post request
         def post(student_id:, post_data:, ip_address:)
             Database.add_submission(student_id: student_id, challenge_id: @id, data: post_data, ip_address: ip_address)
             
@@ -115,18 +118,18 @@ module Challenges
     end
 
     def self.find_all_challenge_paths
-        queue = [ { path: [], location: Pathname.new('./challenges') } ]
+        queue = [ { path: [], directory: Pathname.new('./challenges') } ]
 
         while not queue.empty?
             current = queue.shift
-            file_path = current[:location] + 'challenge.rb'
+            file_path = current[:directory] + 'challenge.rb'
 
             if file_path.file?
                 yield current[:path]
             else
-                current[:location].children.each do |pathname|
+                current[:directory].children.each do |pathname|
                     if pathname.directory?
-                        queue << { path: current[:path] + [pathname.basename.to_s], location: pathname }
+                        queue << { path: current[:path] + [pathname.basename.to_s], directory: pathname }
                     end
                 end
             end

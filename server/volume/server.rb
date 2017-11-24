@@ -48,6 +48,14 @@ module MiscHelpers
     def ip_address
         request.ip
     end
+
+    def find_challenge(path:)
+        begin
+            Challenges.find_challenge(*path)
+        rescue Challenges::ChallengeNotFoundError
+            halt 404
+        end
+    end
 end
 
 
@@ -75,9 +83,31 @@ end
 get '/challenges/*' do |path_string|
     if not logged_in?
         redirect '/login'
-    else        
-        send_file 'static/index.html'
-        # "<html>#{path_string}</html>"
+    else
+        path = path_string.split '/'
+        challenge_path = path[0...-1]
+        resource_name = path[-1]
+        challenge = find_challenge(path: challenge_path)
+
+        # Path in challenge directory
+        resource_path = challenge.directory + resource_name
+
+        # Path in shared static directory
+        shared_path = Pathname.new('./static') + resource_name
+
+        p [resource_path, shared_path ]
+
+        # Find first path that leads to existing file
+        to_send = [ resource_path, shared_path ].find(nil) do |p|
+            p.file?
+        end
+
+        if not to_send
+            # File nowhere to be found
+            halt 404
+        else
+            send_file to_send.to_s
+        end
     end
 end
 
@@ -88,9 +118,7 @@ namespace '/api/v1' do
         begin
             logger.info('Server') { "Student #{student_id} gets challenge #{path_string}" }
 
-            path = path_string.split('/')
-            challenge = Challenges.find_challenge(*path)
-
+            challenge = find_challenge(path: path_string.split('/'))
             challenge.get(student_id: student_id)
 
         rescue Challenges::ChallengeNotFoundError
@@ -102,9 +130,7 @@ namespace '/api/v1' do
         begin
             logger.info('Server') { "Student #{student_id} posts to challenge #{path_string}" }
 
-            path = path_string.split('/')
-            challenge = Challenges.find_challenge(*path)
-
+            challenge = find_challenge(path: path_string.split('/'))
             post_check_messages = challenge.post_check(student_id: student_id)
 
             if post_check_messages.empty?
@@ -118,7 +144,6 @@ namespace '/api/v1' do
         end
     end
 end
-
 
 
 after do
