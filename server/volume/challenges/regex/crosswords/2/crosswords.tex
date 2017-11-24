@@ -1,0 +1,24 @@
+\documentclass{standalone}
+\usepackage{tikz}
+\usepackage[T1]{fontenc}
+
+
+\usetikzlibrary{calc,math}
+
+
+
+\begin{document}
+
+\begin{tikzpicture}[header/.style={font=\ttfamily}]
+  \draw (0,0) grid (3,-3);
+
+  \foreach[count=\i,evaluate={-\i+0.5} as \y] \cap in {.+X.+,[FDR]\{2\}[OVR],LTN|RMV} {
+    \node[header,anchor=east] at (0,\y) {\cap};
+  }
+
+  \foreach[count=\i,evaluate={\i-0.5} as \x] \cap in {(FD|ML|QQ).,?[E-H][T-Z],(ZX|ZO).} {
+    \node[header,anchor=south east,rotate=-45] at (\x,0) {\cap};
+  }
+\end{tikzpicture}
+
+\end{document}
