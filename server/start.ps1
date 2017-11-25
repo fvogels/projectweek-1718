@@ -1,1 +1,1 @@
-docker start -it projectweek-server /bin/bash
+docker start projectweek-server
