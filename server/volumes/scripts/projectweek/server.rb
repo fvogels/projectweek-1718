@@ -93,9 +93,7 @@ get '/challenges/*' do |path_string|
         resource_path = challenge.directory + resource_name
 
         # Path in shared static directory
-        shared_path = Pathname.new('./static') + resource_name
-
-        p [resource_path, shared_path ]
+        shared_path = Settings::STATIC_RESOURCES_ROOT + resource_name
 
         # Find first path that leads to existing file
         to_send = [ resource_path, shared_path ].find(nil) do |p|
@@ -150,4 +148,4 @@ after do
   ActiveRecord::Base.clear_active_connections!
 end
 
-set :public_folder, 'static'
+set :public_folder, Settings::STATIC_RESOURCES_ROOT.to_s

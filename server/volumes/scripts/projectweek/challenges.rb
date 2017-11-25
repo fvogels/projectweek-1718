@@ -4,10 +4,10 @@ require 'digest'
 
 require_relative './brainfuck.rb'
 require_relative './db.rb'
-require_relative './challenges-restrictions.rb'
-require_relative './challenges-inputs.rb'
-require_relative './challenges-regexp.rb'
-require_relative './challenges-description.rb'
+require_relative './challenges/restrictions.rb'
+require_relative './challenges/inputs.rb'
+require_relative './challenges/regexp.rb'
+require_relative './challenges/description.rb'
 
 
 module Challenges

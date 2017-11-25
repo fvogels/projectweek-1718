@@ -9,6 +9,9 @@ module Settings
     # Path to challenge root directory
     CHALLENGES_ROOT = Pathname.new ENV['PROJECTWEEK_CHALLENGES']
 
+    # Path to static resources
+    STATIC_RESOURCES_ROOT = Pathname.new ENV['PROJECTWEEK_STATIC']
+
     FileUtils.mkdir_p 'logs'
 
     @@logger = Logger.new('logs/projectweek.log', LOG_GENERATIONS, LOG_MAX_SIZE)
