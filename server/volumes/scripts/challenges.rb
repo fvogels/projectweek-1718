@@ -94,7 +94,7 @@ module Challenges
     end
 
     def self.root_directory
-        Pathname.new './challenges'
+        Settings::CHALLENGES_ROOT
     end
 
     def self.challenge_directory(*path)

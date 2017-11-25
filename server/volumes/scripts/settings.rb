@@ -6,6 +6,9 @@ module Settings
     LOG_GENERATIONS = 10
     LOG_MAX_SIZE = 4 * 1024 ** 2
 
+    # Path to challenge root directory
+    CHALLENGES_ROOT = Pathname.new ENV['PROJECTWEEK_CHALLENGES']
+
     FileUtils.mkdir_p 'logs'
 
     @@logger = Logger.new('logs/projectweek.log', LOG_GENERATIONS, LOG_MAX_SIZE)
