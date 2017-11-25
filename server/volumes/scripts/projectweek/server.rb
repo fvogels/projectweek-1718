@@ -118,7 +118,11 @@ end
 namespace '/api/v1' do
     # Get challenge list
     get '/challenges' do
+        challenges = Challenges.find_all_challenges
 
+        challenges.map do |challenge|
+            challenge.path.join '/'
+        end.to_json
     end
 
     # Get challenge-specific information
