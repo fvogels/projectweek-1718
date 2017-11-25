@@ -7,7 +7,7 @@ require 'with_advisory_lock'
 require 'securerandom'
 require 'digest'
 
-require_relative './log.rb'
+require 'projectweek/log'
 
 
 ActiveRecord::Base.establish_connection(

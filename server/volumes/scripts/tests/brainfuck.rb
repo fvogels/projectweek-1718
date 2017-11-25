@@ -1,4 +1,4 @@
-require 'brainfuck.rb'
+require 'projectweek/brainfuck'
 
 
 class BrainfuckParsingTests < Test::Unit::TestCase

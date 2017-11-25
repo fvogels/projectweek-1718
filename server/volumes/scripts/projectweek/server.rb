@@ -5,9 +5,10 @@ require 'sinatra'
 require 'sinatra/namespace'
 require 'json'
 
-require_relative './challenges.rb'
-require_relative './settings.rb'
-require_relative './log.rb'
+require 'projectweek/challenges'
+require 'projectweek/settings'
+require 'projectweek/log'
+
 
 set :bind, '0.0.0.0'
 set :server, :thin

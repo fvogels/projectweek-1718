@@ -1,3 +1,6 @@
+require 'dynamic'
+
+
 module Debug
     # Debug mode
     DEBUG = Dynamic.create(false)

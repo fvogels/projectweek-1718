@@ -1,5 +1,5 @@
-require_relative './settings.rb'
-require './debugging'
+require 'projectweek/settings'
+require 'debugging'
 
 
 module Log    

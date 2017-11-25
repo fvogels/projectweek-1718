@@ -1,4 +1,4 @@
-require_relative './challenges.rb'
+require 'projectweek/challenges'
 
 
 

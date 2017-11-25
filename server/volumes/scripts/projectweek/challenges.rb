@@ -2,13 +2,13 @@ require 'pathname'
 require 'erb'
 require 'digest'
 
-require_relative './brainfuck.rb'
-require_relative './db.rb'
-require_relative './log.rb'
-require_relative './challenges/restrictions.rb'
-require_relative './challenges/inputs.rb'
-require_relative './challenges/regexp.rb'
-require_relative './challenges/description.rb'
+require 'projectweek/brainfuck'
+require 'projectweek/db'
+require 'projectweek/log'
+require 'projectweek/challenges/restrictions'
+require 'projectweek/challenges/inputs'
+require 'projectweek/challenges/regexp'
+require 'projectweek/challenges/description'
 
 
 module Challenges
