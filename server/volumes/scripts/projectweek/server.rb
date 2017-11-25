@@ -7,6 +7,7 @@ require 'json'
 
 require_relative './challenges.rb'
 require_relative './settings.rb'
+require_relative './log.rb'
 
 set :bind, '0.0.0.0'
 set :server, :thin
@@ -42,7 +43,7 @@ module MiscHelpers
     end
 
     def log_info(message)
-        Settings.server_logger.info('server.rb') { message }
+        Log.server_logger.info('server') { message }
     end
 
     def ip_address
@@ -114,6 +115,12 @@ end
 
 # REST API
 namespace '/api/v1' do
+    # Get challenge list
+    get '/challenges' do
+
+    end
+
+    # Get challenge-specific information
     get '/challenges/*' do |path_string|
         begin
             log_info "GET challenge #{path_string} by #{student_id}"
@@ -126,6 +133,7 @@ namespace '/api/v1' do
         end
     end
 
+    # Challenge submission
     post '/challenges/*' do |path_string|
         begin
             log_info "POST challenge #{path_string} by #{student_id}"

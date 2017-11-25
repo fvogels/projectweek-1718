@@ -4,6 +4,7 @@ require 'digest'
 
 require_relative './brainfuck.rb'
 require_relative './db.rb'
+require_relative './log.rb'
 require_relative './challenges/restrictions.rb'
 require_relative './challenges/inputs.rb'
 require_relative './challenges/regexp.rb'
@@ -30,10 +31,6 @@ module Challenges
         end
 
         attr_reader :path, :directory, :id
-
-        def bindings
-            binding
-        end
 
         # Default implementation reads description from file
         def description
@@ -108,17 +105,28 @@ module Challenges
         if not file_path.exist?
             raise ChallengeNotFoundError
         else
+            # Read code as string
             code = file_path.read
-            context = Challenge.new(directory: directory, path: path)
-            
-            eval code, context.bindings, file_path.to_s
 
-            context
+            # Create new Challenge subclass
+            fresh_class = Class.new(Challenge)
+
+            # Instantiate challenge object
+            challenge = fresh_class.new(directory: directory, path: path)
+
+            # Fetch bindings
+            bindings = challenge.instance_eval { binding }
+            
+            # Evaluate code inside object
+            eval code, bindings, file_path.to_s
+
+            # Return challenge object
+            challenge
         end
     end
 
     def self.find_all_challenge_paths
-        queue = [ { path: [], directory: Pathname.new('./challenges') } ]
+        queue = [ { path: [], directory: root_directory } ]
 
         while not queue.empty?
             current = queue.shift
@@ -137,8 +145,18 @@ module Challenges
     end
 
     def self.find_all_challenges
-        find_all_challenge_paths do |path|
-            yield find_challenge(*path)
+        if block_given?
+            find_all_challenge_paths do |path|
+                yield find_challenge(*path)
+            end
+        else
+            result = []
+
+            find_all_challenge_paths do |path|
+                result << find_challenge(*path)
+            end
+
+            result
         end
     end
 end

@@ -11,7 +11,7 @@ def judge(regex:)
 end
 
 def test
-    unless judge(regex: /\^.{5}$/) == 1
+    unless judge(regex: /^.{5}$/) == 1
         raise Failure
     end
 

@@ -11,7 +11,7 @@ def judge(regex:)
 end
 
 def test
-    unless judge(regex: /\S$/) == 1
+    unless judge(regex: /(\A\z)|(\S\z)/) == 1
         raise Failure
     end
 

@@ -11,11 +11,11 @@ def judge(regex:)
 end
 
 def test
-    unless judge(regex: /\d/) == 1
+    unless judge(regex: /[aeiou]/) == 1
         raise Failure
     end
 
-    [ /\w/, /./ ].each do |regex|
+    [ //, /\w/, /./ ].each do |regex|
         unless judge(regex: regex) == 0
             raise Failure, regex.inspect
         end

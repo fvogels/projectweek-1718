@@ -1,10 +1,10 @@
 require 'logger'
-require 'fileutils'
+require 'pathname'
 
 
 module Settings
-    LOG_GENERATIONS = 10
-    LOG_MAX_SIZE = 4 * 1024 ** 2
+    # Debug mode
+    DEBUG = false
 
     # Path to challenge root directory
     CHALLENGES_ROOT = Pathname.new ENV['PROJECTWEEK_CHALLENGES']
@@ -12,15 +12,8 @@ module Settings
     # Path to static resources
     STATIC_RESOURCES_ROOT = Pathname.new ENV['PROJECTWEEK_STATIC']
 
-    FileUtils.mkdir_p 'logs'
-
-    @@logger = Logger.new('logs/projectweek.log', LOG_GENERATIONS, LOG_MAX_SIZE)
-
-    def self.database_logger
-        @@logger
-    end
-
-    def self.server_logger
-        @@logger
-    end
+    # Log settings
+    LOG_GENERATIONS = 10
+    LOG_MAX_SIZE = 4 * 1024 ** 2
+    LOG_PATH = Pathname.new './logs/projectweek.log'
 end

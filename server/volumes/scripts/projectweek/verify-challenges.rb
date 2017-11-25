@@ -53,16 +53,8 @@ end
 
 
 
-
-$challenges = []
-
 log 'Collecting challenges...'
-
-Challenges.find_all_challenges do |challenge|
-    log "  Found #{challenge.path.join('/')}"
-    $challenges << challenge
-end
-
+$challenges = Challenges.find_all_challenges
 log "Found #{$challenges.size} challenges"
 
 

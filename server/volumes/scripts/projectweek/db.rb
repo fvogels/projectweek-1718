@@ -7,7 +7,7 @@ require 'with_advisory_lock'
 require 'securerandom'
 require 'digest'
 
-require_relative './settings.rb'
+require_relative './log.rb'
 
 
 ActiveRecord::Base.establish_connection(
@@ -46,7 +46,7 @@ module Database
 
 
   def self.logger
-    Settings.database_logger
+    Log.database_logger
   end
   
   def self.hash_password(password, salt)

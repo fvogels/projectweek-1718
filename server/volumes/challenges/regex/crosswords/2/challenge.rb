@@ -3,5 +3,9 @@ inputs do
 end
 
 def judge(answer:)
-    answer.downcase == 'FXZDFOLTN'
+    answer.upcase == 'FXZDFOLTN'
+end
+
+def bbbbbb
+    5
 end
