@@ -41,8 +41,8 @@ module MiscHelpers
         JSON.parse(request.body.read)
     end
 
-    def logger
-        Settings.server_logger
+    def log_info(message)
+        Settings.server_logger.info('server.rb') { message }
     end
 
     def ip_address
@@ -84,6 +84,8 @@ get '/challenges/*' do |path_string|
     if not logged_in?
         redirect '/login'
     else
+        log_info "Challenge resource request #{path_string} by #{student_id}"
+        
         path = path_string.split '/'
         challenge_path = path[0...-1]
         resource_name = path[-1]
@@ -114,7 +116,7 @@ end
 namespace '/api/v1' do
     get '/challenges/*' do |path_string|
         begin
-            logger.info('Server') { "Student #{student_id} gets challenge #{path_string}" }
+            log_info "GET challenge #{path_string} by #{student_id}"
 
             challenge = find_challenge(path: path_string.split('/'))
             challenge.get(student_id: student_id)
@@ -126,7 +128,7 @@ namespace '/api/v1' do
 
     post '/challenges/*' do |path_string|
         begin
-            logger.info('Server') { "Student #{student_id} posts to challenge #{path_string}" }
+            log_info "POST challenge #{path_string} by #{student_id}"
 
             challenge = find_challenge(path: path_string.split('/'))
             post_check_messages = challenge.post_check(student_id: student_id)
