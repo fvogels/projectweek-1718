@@ -1,4 +1,5 @@
 require_relative './settings.rb'
+require './debugging'
 
 
 module Log    
@@ -6,7 +7,7 @@ module Log
     @@logger = Logger.new(Settings::LOG_PATH, Settings::LOG_GENERATIONS, Settings::LOG_MAX_SIZE)
 
     def self.debug(message)
-        if Settings::DEBUG
+        Debug.if_debug do
             STDERR.puts message
         end
     end

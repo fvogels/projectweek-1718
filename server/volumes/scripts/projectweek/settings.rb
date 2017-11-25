@@ -1,11 +1,10 @@
 require 'logger'
 require 'pathname'
 
+require 'dynamic'
+
 
 module Settings
-    # Debug mode
-    DEBUG = false
-
     # Path to challenge root directory
     CHALLENGES_ROOT = Pathname.new ENV['PROJECTWEEK_CHALLENGES']
 
