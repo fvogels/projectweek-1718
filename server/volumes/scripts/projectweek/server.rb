@@ -81,6 +81,9 @@ get '/logout' do
     logout
 end
 
+get '/challenges' do
+    send_file((Settings::STATIC_RESOURCES_ROOT + 'index.html').to_s)
+end
 
 get '/challenges/*' do |path_string|
     if not logged_in?
@@ -120,9 +123,9 @@ namespace '/api/v1' do
     get '/challenges' do
         challenges = Challenges.find_all_challenges
 
-        challenges.map do |challenge|
-            challenge.path.join '/'
-        end.to_json
+        { :challenges => challenges.map do |challenge|
+            { :path => challenge.path.join('/') }
+        end }.to_json
     end
 
     # Get challenge-specific information

@@ -2,6 +2,7 @@ import * as React from 'react';
 import {BrowserRouter as Router, Route}  from 'react-router-dom';
 
 import ChallengeScreen from './challenge-screen';
+import ChallengeOverviewScreen from './challenge-overview-screen';
 import Header from './header';
 import './app.css';
 
@@ -21,6 +22,7 @@ export default  class MainView extends React.Component<any, any>
                     <div>
                         <Header student_id="Jan" />
                         <Route path="/challenges/(.*)" component={this.renderChallenge.bind(this)} />
+                        <Route path="/challenges" component={this.renderChallengeOverview.bind(this)} />
                     </div>
                </Router>;
     }
@@ -30,6 +32,11 @@ export default  class MainView extends React.Component<any, any>
         const challengePath = this.parseChallengePath(args.match.params[0]);
 
         return <ChallengeScreen challengePath={challengePath} />;
+    }
+
+    private renderChallengeOverview(_args : any)
+    {
+        return <ChallengeOverviewScreen />;
     }
 
     private parseChallengePath(str : string) : string[]

@@ -1,7 +1,7 @@
 import * as Immutable from 'immutable';
 
 import * as Validators from './validators';
-import {IValidator} from './validators';
+import { IValidator } from './validators';
 
 
 interface IRawChallenge
@@ -29,6 +29,121 @@ interface IRawSubmission
     readonly timestamp : string;
 }
 
+export namespace ChallengeOverview
+{
+    export interface IRawChallenge
+    {
+        readonly path : string;
+    }
+
+    export interface IRawOverview
+    {
+        readonly challenges : IRawChallenge[];
+    }
+
+    export interface IEntry
+    {
+        isCategory() : this is ICategory;
+    }
+
+    export interface IChallenge extends IEntry
+    {
+        readonly path : Immutable.List<string>;
+    }
+
+    export interface ICategory extends IEntry
+    {
+        readonly children : Immutable.Map<string, IEntry>;
+    }
+
+    abstract class Entry implements IEntry
+    {
+        abstract isCategory() : boolean;
+    }
+
+    class Challenge extends Entry implements IChallenge
+    {
+        public readonly path : Immutable.List<string>;
+
+        constructor(rawChallenge : IRawChallenge)
+        {
+            super();
+
+            this.path = Immutable.List<string>( rawChallenge.path.split('/') );
+        }
+
+        isCategory()
+        {
+            return false;
+        }
+    }
+
+    class Category extends Entry implements ICategory
+    {
+        private _children : Immutable.Map<string, IEntry>;
+
+        constructor()
+        {
+            super();
+
+            this._children = Immutable.Map<string, IEntry>();
+        }
+
+        get children()
+        {
+            return this._children;
+        }
+
+        addChallenge(rawChallenge : IRawChallenge) : void
+        {
+            this.add(rawChallenge.path.split('/'), rawChallenge);
+        }
+
+        private add(path : string[], rawChallenge : IRawChallenge) : void
+        {
+            if ( path.length === 1 )
+            {
+                const challenge = new Challenge(rawChallenge);
+                this._children = this._children.set(path[0], challenge);
+            }
+            else
+            {
+                let r = this._children.get(path[0], null);
+                let category : Category;
+
+                if ( r === null )
+                {
+                    category = new Category();
+                    
+                    this._children = this._children.set(path[0], category);
+                }
+                else
+                {
+                    category = r as Category;
+                }
+
+                category.add(path.slice(1), rawChallenge);
+            }
+        }
+
+        isCategory()
+        {
+            return true;
+        }
+    }
+
+    export function cook(rawChallenges : IRawChallenge[]) : ICategory
+    {
+        const root = new Category();
+
+        for ( let rawChallenge of rawChallenges )
+        {
+            root.addChallenge(rawChallenge);
+        }
+
+        return root;
+    }
+}
 
 export interface IInput
 {
@@ -89,4 +204,13 @@ export async function getChallenge(path : string[]) : Promise<IChallenge>
     const pastSubmissions = parseSubmissions( rawChallenge.pastSubmissions );
 
     return { description, inputs, pastSubmissions };
+}
+
+export async function getChallengeOverview() : Promise<ChallengeOverview.ICategory>
+{
+    const url = `/api/v1/challenges`;
+    const rawChallengeOverviewString = await fetch(url);
+    const rawChallengeOverview : ChallengeOverview.IRawOverview = await rawChallengeOverviewString.json();
+    
+    return ChallengeOverview.cook(rawChallengeOverview.challenges);
 }
