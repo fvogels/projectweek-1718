@@ -14,6 +14,11 @@
     font-size: bold;
 }
 
+.sidebar {
+    width: 200px;
+    background: #DDF;
+}
+
 .challenge-screen {
     max-width: 800px;
     margin: 0px auto;
@@ -144,7 +149,7 @@
 }
 
 .challenge-overview .category {
-    margin: 5px;
+    margin: 5px 2px;
     border: 1px solid #55F;
 }
 
@@ -178,7 +183,11 @@
     text-align: center;
 }
 
-.sidebar {
-    width: 200px;
-    background: #DDF;
+.challenge-overview .challenge-link {
+    text-align: center;
+}
+
+.challenge-overview .challenge-link:hover {
+    font-weight: bold;
+    background: #DDD;
 }

@@ -41,8 +41,6 @@ export default class SubcategoryView extends React.Component<IProps, IState>
             console.log("Error: subsubcategories not supported");
         }
 
-        console.log(Collapse);
-
         return (
             <section className="subcategory">
                 <header onClick={() => this.onToggleCollapse()}>

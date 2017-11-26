@@ -36,7 +36,7 @@ export default class ChallengeTableView extends React.Component<IProps, IState>
 
             return (
                 <tr key={challenge.path.join("/")}>
-                    <td><Link to={url}>{challenge.path.last()}</Link></td>
+                    <td><Link to={url} className="challenge-link">{challenge.path.last()}</Link></td>
                 </tr>
             );
         });
