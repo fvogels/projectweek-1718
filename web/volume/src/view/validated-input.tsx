@@ -1,5 +1,6 @@
 import * as React from 'react';
-import {IValidator} from '../validators';
+
+import {IValidator} from 'validators';
 
 
 interface IProps

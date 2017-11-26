@@ -1,5 +1,6 @@
 import * as React from 'react';
-import { ISubmission } from '../rest';
+
+import { ISubmission } from 'rest';
 
 
 interface IProps

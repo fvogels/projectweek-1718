@@ -1,7 +1,7 @@
 import * as Immutable from 'immutable';
 
-import * as Validators from './validators';
-import { IValidator } from './validators';
+import * as Validators from 'validators';
+import { IValidator } from 'validators';
 
 
 interface IRawChallenge

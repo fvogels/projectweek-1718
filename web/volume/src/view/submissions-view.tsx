@@ -1,8 +1,8 @@
 import * as React from 'react';
 import * as Immutable from 'immutable';
 
-import { ISubmission } from '../rest';
-import SubmissionView from './submission-view';
+import { ISubmission } from 'rest';
+import SubmissionView from 'view/submission-view';
 
 
 interface IProps

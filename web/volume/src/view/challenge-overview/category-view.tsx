@@ -1,10 +1,10 @@
 import * as React from 'react';
 import * as Immutable from 'immutable';
-
-import * as Rest from '../../rest';
-import SubcategoryView from './subcategory-view';
-import ChallengeTableView from './challenge-table-view';
 import { Collapse } from 'react-collapse';
+
+import * as Rest from 'rest';
+import SubcategoryView from 'view/challenge-overview/subcategory-view';
+import ChallengeTableView from 'view/challenge-overview/challenge-table-view';
 
 type IEntry = Rest.ChallengeOverview.IEntry;
 type IChallenge = Rest.ChallengeOverview.IChallenge;

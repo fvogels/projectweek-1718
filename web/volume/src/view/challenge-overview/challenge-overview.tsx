@@ -1,9 +1,9 @@
 import * as React from 'react';
 import { Collapse } from 'react-collapse';
 
-import { getChallengeOverview } from '../../rest';
-import * as Rest from '../../rest';
-import CategoryView from './category-view';
+import { getChallengeOverview } from 'rest';
+import * as Rest from 'rest';
+import CategoryView from 'view/challenge-overview/category-view';
 
 type ICategory = Rest.ChallengeOverview.ICategory;
 

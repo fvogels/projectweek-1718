@@ -2,9 +2,9 @@ import * as React from 'react';
 import * as Immutable from 'immutable';
 
 import ValidatedInput from './validated-input';
-import { IInput, ISubmission, getChallenge } from '../rest';
-import SubmissionsView from './submissions-view';
-import DescriptionView from './description-view';
+import { IInput, ISubmission, getChallenge } from 'rest';
+import SubmissionsView from 'view/submissions-view';
+import DescriptionView from 'view/description-view';
 
 interface IProps
 {

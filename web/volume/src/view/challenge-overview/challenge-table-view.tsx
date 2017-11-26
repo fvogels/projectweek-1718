@@ -2,7 +2,7 @@ import * as React from 'react';
 import {Link} from 'react-router-dom';
 import * as Immutable from 'immutable';
 
-import * as Rest from '../../rest';
+import * as Rest from 'rest';
 
 // type IEntry = Rest.ChallengeOverview.IEntry;
 type IChallenge = Rest.ChallengeOverview.IChallenge;
