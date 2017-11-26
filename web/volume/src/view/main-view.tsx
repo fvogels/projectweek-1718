@@ -1,9 +1,10 @@
 import * as React from 'react';
 import {BrowserRouter as Router, Route}  from 'react-router-dom';
-import Sidebar from 'react-sidebar';
+import ReactSidebar from 'react-sidebar';
 
+
+import Sidebar from './sidebar';
 import ChallengeScreen from './challenge-screen';
-import ChallengeOverviewScreen from './challenge-overview/challenge-overview';
 import './app.css';
 
 
@@ -30,16 +31,16 @@ export default  class MainView extends React.Component<IProps, IState>
     render()
     {
         const sidebar = (
-            <ChallengeOverviewScreen />
+            <Sidebar />
         );
 
         return (
             <Router>
-                <Sidebar sidebar={sidebar} docked={true} open={this.state.isSidebarOpen} touch={false} transitions={false} sidebarClassName='sidebar'>
+                <ReactSidebar sidebar={sidebar} docked={true} open={this.state.isSidebarOpen} touch={false} transitions={false} sidebarClassName='sidebar'>
                     <div>
                         <Route path="/challenges/(.*)" component={this.renderChallenge.bind(this)} />
                     </div>
-                </Sidebar>
+                </ReactSidebar>
             </Router>
         );
     }
