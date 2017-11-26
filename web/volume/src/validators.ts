@@ -42,7 +42,7 @@ namespace Factories
                 // Try creating a regex
                 new RegExp(s);
 
-                return s.length <= maxSize;
+                return 0 < s.length && s.length <= maxSize;
             }
             catch ( e )
             {
