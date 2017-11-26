@@ -2,6 +2,7 @@
     background: #55F;
     padding: 0.5em;
     text-align: center;
+    user-select: none;
 }
 
 #projectweek-header .projectweek {
@@ -28,7 +29,7 @@
 }
 
 .challenge-screen .description {
-    margin: 1em auto;
+    margin: 1em 1em;
     border: 1px solid black;
     box-shadow: 5px 5px gray;
 }

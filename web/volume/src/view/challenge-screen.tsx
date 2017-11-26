@@ -47,8 +47,6 @@ export default class ChallengeScreen extends React.Component<IProps, IState>
 
     render()
     {
-        console.log(`rendering ${this.props.challengePath.join("/")}`);
-
         const description = this.state.description;
 
         if ( description === null )

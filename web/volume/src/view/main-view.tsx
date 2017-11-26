@@ -15,17 +15,29 @@ interface IProps
 
 interface IState
 {
-    isSidebarOpen : boolean;
+    limitedSpace : boolean;
 }
 
 
-export default  class MainView extends React.Component<IProps, IState>
+export default class MainView extends React.Component<IProps, IState>
 {
+    private readonly matchMedia : MediaQueryList;
+
     constructor(props : any)
     {
         super(props);
 
-        this.state = { isSidebarOpen: true };
+        this.matchMedia = window.matchMedia("(min-width: 800px");
+        this.matchMedia.addListener(this.onWindowResized.bind(this));
+
+        this.state = { limitedSpace: !this.matchMedia.matches };
+    }
+
+    private onWindowResized()
+    {
+        const limitedSpace = !this.matchMedia.matches;
+
+        this.setState( { limitedSpace } );
     }
 
     render()
@@ -36,7 +48,7 @@ export default  class MainView extends React.Component<IProps, IState>
 
         return (
             <Router>
-                <ReactSidebar sidebar={sidebar} docked={true} open={this.state.isSidebarOpen} touch={false} transitions={false} sidebarClassName='sidebar'>
+                <ReactSidebar sidebar={sidebar} docked={!this.state.limitedSpace} open={false} touch={false} transitions={true} sidebarClassName='sidebar'>
                     <div>
                         <Route path="/challenges/(.*)" component={this.renderChallenge.bind(this)} />
                     </div>
