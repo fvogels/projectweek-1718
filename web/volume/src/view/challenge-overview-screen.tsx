@@ -44,8 +44,6 @@ export default class ChallengeOverviewScreen extends React.Component<IProps, ISt
     {
         const overview = this.state.overview;
 
-        console.log(overview);
-
         if ( !overview )
         {
             return <p>Loading</p>;
@@ -59,7 +57,7 @@ export default class ChallengeOverviewScreen extends React.Component<IProps, ISt
     private renderOverview(overview : ICategory) : JSX.Element
     {
         const children = overview.children.toArray().map( ([name, child]) => {
-            return <CategoryView name={name} category={child as ICategory} />
+            return <CategoryView key={name} name={name} category={child as ICategory} />
         });
 
         return <div className="challenge-overview-screen">{children}</div>;

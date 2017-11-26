@@ -193,9 +193,9 @@ function parseSubmissions(rawSubmissions : IRawSubmission[]) : Immutable.List<IS
     return Immutable.List( rawSubmissions.map( parseSubmission ) );
 }
 
-export async function getChallenge(path : string[]) : Promise<IChallenge>
+export async function getChallenge(path : string[]) : Promise<IChallenge> // TODO: change path's type to List<string>
 {
-    const url = `/api/v1/challenges/${path.join('/')}`;
+    const url = getRestChallengeUrl(Immutable.List<string>(path));
     const rawChallengeString = await fetch(url);
     const rawChallenge : IRawChallenge = await rawChallengeString.json();
 
@@ -213,4 +213,14 @@ export async function getChallengeOverview() : Promise<ChallengeOverview.ICatego
     const rawChallengeOverview : ChallengeOverview.IRawOverview = await rawChallengeOverviewString.json();
     
     return ChallengeOverview.cook(rawChallengeOverview.challenges);
+}
+
+export function getHtmlChallengeUrl(path : Immutable.List<string>) : string
+{
+    return `/challenges/${path.join('/')}/index.html`;
+}
+
+export function getRestChallengeUrl(path : Immutable.List<string>) : string
+{
+    return `/api/v1/challenges/${path.join('/')}`;
 }

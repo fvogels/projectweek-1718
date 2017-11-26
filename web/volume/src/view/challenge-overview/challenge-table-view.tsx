@@ -31,9 +31,11 @@ export default class ChallengeTableView extends React.Component<IProps, IState>
     render() : JSX.Element
     {
         const challengeRows = this.props.challenges.map( (challenge) => {
+            const url = Rest.getHtmlChallengeUrl(challenge.path);
+
             return (
                 <tr key={challenge.path.join("/")}>
-                    <td>{challenge.path.join("/")}</td>
+                    <td><a href={url}>{challenge.path.last()}</a></td>
                 </tr>
             );
         });
