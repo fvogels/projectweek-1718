@@ -48,16 +48,18 @@ export default class ChallengeOverview extends React.Component<IProps, IState>
         }
         else
         {
-            return this.renderOverview(overview);
+            const children = overview.children.toArray().map( ([name, child]) => {
+                return <CategoryView key={name} name={name} category={child as ICategory} />
+            });
+    
+            return (
+                <section className="challenge-overview">
+                    <header>
+                        <h1>Challenges</h1>
+                    </header>
+                    {children}
+                </section>
+            );
         }
-    }
-
-    private renderOverview(overview : ICategory) : JSX.Element
-    {
-        const children = overview.children.toArray().map( ([name, child]) => {
-            return <CategoryView key={name} name={name} category={child as ICategory} />
-        });
-
-        return <div className="challenge-overview">{children}</div>;
     }
 }

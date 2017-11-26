@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-import ChallengeOverviewScreen from './challenge-overview/challenge-overview';
+import ChallengeOverview from './challenge-overview/challenge-overview';
 import Header from './header';
 
 
@@ -27,7 +27,7 @@ export default class Sidebar extends React.Component<IProps, IState>
         return (
             <div>
                 <Header />
-                <ChallengeOverviewScreen />
+                <ChallengeOverview />
             </div>
         );
     }

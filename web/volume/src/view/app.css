@@ -150,6 +150,19 @@
     user-select: none;
 }
 
+.challenge-overview > header {
+    text-align: center;
+    background: black;
+    color: white;
+}
+
+.challenge-overview > header h1 {
+    margin: 5px;
+    text-transform: uppercase;
+    font-weight: bold;
+    padding: 0.5em;
+}
+
 .challenge-overview .category {
     margin: 5px 2px;
     border: 1px solid #55F;
