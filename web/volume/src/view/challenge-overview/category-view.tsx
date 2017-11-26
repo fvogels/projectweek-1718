@@ -4,6 +4,7 @@ import * as Immutable from 'immutable';
 import * as Rest from '../../rest';
 import SubcategoryView from './subcategory-view';
 import ChallengeTableView from './challenge-table-view';
+import { Collapse } from 'react-collapse';
 
 type IEntry = Rest.ChallengeOverview.IEntry;
 type IChallenge = Rest.ChallengeOverview.IChallenge;
@@ -18,7 +19,7 @@ interface IProps
 
 interface IState
 {
-
+    collapsed : boolean;
 }
 
 
@@ -28,7 +29,7 @@ export default class CategoryView extends React.Component<IProps, IState>
     {
         super(props);
 
-        this.state = { };
+        this.state = { collapsed: false };
     }
 
     render() : JSX.Element
@@ -41,15 +42,17 @@ export default class CategoryView extends React.Component<IProps, IState>
             );
         });
 
-        const challengeTable = <ChallengeTableView challenges={Immutable.List(challenges.values())} />;
+        const challengeTable = <ChallengeTableView key='challenge-table' challenges={Immutable.List(challenges.values())} />;
 
         return (
             <section className="category">
-                <header>
+                <header onClick={() => this.toggleCollapse()}>
                     <h1>{this.props.name}</h1>
                 </header>
-                {subcategoryViews}
-                {challengeTable}
+                <Collapse isOpened={!this.state.collapsed}>
+                    {subcategoryViews}
+                    {challengeTable}
+                </Collapse>
             </section>
         );
     }
@@ -60,5 +63,12 @@ export default class CategoryView extends React.Component<IProps, IState>
         const challenges = entries.filter( (entry) => !entry.isCategory() ).map( (entry) => entry as IChallenge );
 
         return { categories, challenges };
+    }
+
+    private toggleCollapse() : void
+    {
+        const collapsed = !this.state.collapsed;
+
+        this.setState( {collapsed} );
     }
 }

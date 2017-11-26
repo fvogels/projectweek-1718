@@ -140,17 +140,23 @@
     flex-direction: column;
     justify-content: flex-start;
     align-content: stretch;
+    user-select: none;
 }
 
 .challenge-overview .category {
-    margin: 0px;
+    margin: 5px;
+    border: 1px solid #55F;
 }
 
 .challenge-overview .category > header {
     background: #44F;
     color: white;
     font-size: 1em;
-    font-variant: small-caps;
+    font-variant: small-caps;    
+}
+
+.challenge-overview .category > header:hover {
+    background: #22F;
 }
 
 .challenge-overview .category > header h1 {
@@ -160,7 +166,7 @@
 }
 
 .challenge-overview .subcategory > header {
-    background: #88F;
+    background: #66F;
     color: white;
     font-size: 0.75em;
     font-variant: small-caps;
@@ -170,4 +176,9 @@
     margin: 0px;
     padding: 0px;
     text-align: center;
+}
+
+.sidebar {
+    width: 200px;
+    background: #DDF;
 }

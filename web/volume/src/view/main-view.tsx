@@ -35,7 +35,7 @@ export default  class MainView extends React.Component<IProps, IState>
 
         return (
             <Router>
-                <Sidebar sidebar={sidebar} docked={true} open={this.state.isSidebarOpen} touch={false} transitions={false} styles={ {sidebar: {width: '200px'} } }>
+                <Sidebar sidebar={sidebar} docked={true} open={this.state.isSidebarOpen} touch={false} transitions={false} sidebarClassName='sidebar'>
                     <div>
                         <Route path="/challenges/(.*)" component={this.renderChallenge.bind(this)} />
                     </div>

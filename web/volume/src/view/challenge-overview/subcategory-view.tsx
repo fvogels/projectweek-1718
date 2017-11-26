@@ -3,6 +3,8 @@ import * as Immutable from 'immutable';
 
 import * as Rest from '../../rest';
 import ChallengeTableView from './challenge-table-view';
+import { Collapse } from 'react-collapse';
+
 
 type IEntry = Rest.ChallengeOverview.IEntry;
 type IChallenge = Rest.ChallengeOverview.IChallenge;
@@ -17,7 +19,7 @@ interface IProps
 
 interface IState
 {
-
+    collapsed : boolean;
 }
 
 
@@ -27,7 +29,7 @@ export default class SubcategoryView extends React.Component<IProps, IState>
     {
         super(props);
 
-        this.state = { };
+        this.state = { collapsed: false };
     }
 
     render() : JSX.Element
@@ -39,14 +41,25 @@ export default class SubcategoryView extends React.Component<IProps, IState>
             console.log("Error: subsubcategories not supported");
         }
 
+        console.log(Collapse);
+
         return (
             <section className="subcategory">
-                <header>
+                <header onClick={() => this.onToggleCollapse()}>
                     <h1>{this.props.name}</h1>
                 </header>
-                <ChallengeTableView challenges={Immutable.List(challenges.values())} />
+                <Collapse isOpened={!this.state.collapsed}>
+                    <ChallengeTableView challenges={Immutable.List(challenges.values())} />
+                </Collapse>
             </section>
         );
+    }
+
+    private onToggleCollapse() : void
+    {
+        const collapsed = !this.state.collapsed;
+
+        this.setState( { collapsed } );
     }
 
     private separateCategoriesFromChallenges(entries : Immutable.Map<string, IEntry>) : { categories : Immutable.Map<string, ICategory>, challenges : Immutable.Map<string, IChallenge> }
