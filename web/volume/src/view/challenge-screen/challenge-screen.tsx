@@ -3,8 +3,8 @@ import * as Immutable from 'immutable';
 
 import ValidatedInput from './validated-input';
 import { IInput, ISubmission, getChallenge } from 'rest';
-import SubmissionsView from 'view/submissions-view';
-import DescriptionView from 'view/description-view';
+import SubmissionsView from 'view/challenge-screen/submissions-view';
+import DescriptionView from 'view/challenge-screen/description-view';
 
 interface IProps
 {

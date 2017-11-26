@@ -1,7 +1,7 @@
 import * as React from 'react';
 
 import ChallengeOverview from 'view/challenge-overview/challenge-overview';
-import Header from 'view/header';
+import Header from 'view/sidebar/header';
 
 
 interface IProps

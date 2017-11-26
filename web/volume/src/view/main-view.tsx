@@ -3,8 +3,8 @@ import {BrowserRouter as Router, Route}  from 'react-router-dom';
 import ReactSidebar from 'react-sidebar';
 
 
-import Sidebar from 'view/sidebar';
-import ChallengeScreen from 'view/challenge-screen';
+import Sidebar from 'view/sidebar/sidebar';
+import ChallengeScreen from 'view/challenge-screen/challenge-screen';
 import 'view/app.css';
 
 
