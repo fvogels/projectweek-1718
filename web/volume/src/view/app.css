@@ -134,3 +134,34 @@
     width: 80%;
     margin: 1em auto;
 }
+
+.challenge-overview-screen {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-content: flex-start;
+    flex-wrap: wrap;
+    max-width: 800px;
+    margin: 1em auto;
+}
+
+.challenge-overview-screen .category {
+    border: 1px solid black;
+    box-shadow: gray 5px 5px;
+    background: #BBF;
+    min-width: 200px;
+    margin: 1em;
+}
+
+.challenge-overview-screen .category header {
+    background: #44F;
+    color: white;
+    font-size: 0.75em;
+    font-variant: small-caps;
+}
+
+.challenge-overview-screen .category header h1 {
+    margin: 0px;
+    padding: 0px;
+    text-align: center;
+}

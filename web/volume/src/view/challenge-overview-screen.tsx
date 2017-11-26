@@ -2,11 +2,11 @@ import * as React from 'react';
 
 import { getChallengeOverview } from '../rest';
 import * as Rest from '../rest';
+import CategoryView from './challenge-overview/category-view';
 
-
-type IEntry = Rest.ChallengeOverview.IEntry;
+// type IEntry = Rest.ChallengeOverview.IEntry;
+// type IChallenge = Rest.ChallengeOverview.IChallenge;
 type ICategory = Rest.ChallengeOverview.ICategory;
-type IChallenge = Rest.ChallengeOverview.IChallenge;
 
 
 interface IProps
@@ -52,35 +52,16 @@ export default class ChallengeOverviewScreen extends React.Component<IProps, ISt
         }
         else
         {
-            return <ul>{this.renderCategory(overview)}</ul>;
+            return this.renderOverview(overview);
         }
     }
 
-    private renderCategory(category : ICategory) : JSX.Element
+    private renderOverview(overview : ICategory) : JSX.Element
     {
-        console.log(category.children.toArray());
+        const children = overview.children.toArray().map( ([name, child]) => {
+            return <CategoryView name={name} category={child as ICategory} />
+        });
 
-        const children = category.children.toArray().map( ([_name, child]) => {
-            return this.renderEntry(child);
-        } );
-        
-        return <li><ul>{children}</ul></li>;
-    }
-
-    private renderChallenge(challenge : IChallenge) : JSX.Element
-    {
-        return <li key={challenge.path.join('/')}>{challenge.path.join('/')}</li>;
-    }
-
-    private renderEntry(entry : IEntry) : JSX.Element
-    {
-        if ( entry.isCategory() )
-        {
-            return this.renderCategory(entry);
-        }
-        else
-        {
-            return this.renderChallenge(entry as IChallenge);
-        }
+        return <div className="challenge-overview-screen">{children}</div>;
     }
 }
