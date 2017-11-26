@@ -2,7 +2,7 @@ import * as React from 'react';
 import {BrowserRouter as Router, Route}  from 'react-router-dom';
 
 import ChallengeScreen from './challenge-screen';
-import ChallengeOverviewScreen from './challenge-overview-screen';
+import ChallengeOverviewScreen from './challenge-overview/challenge-overview-screen';
 import Header from './header';
 import './app.css';
 

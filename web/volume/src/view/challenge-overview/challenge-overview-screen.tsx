@@ -1,11 +1,9 @@
 import * as React from 'react';
 
-import { getChallengeOverview } from '../rest';
-import * as Rest from '../rest';
-import CategoryView from './challenge-overview/category-view';
+import { getChallengeOverview } from '../../rest';
+import * as Rest from '../../rest';
+import CategoryView from './category-view';
 
-// type IEntry = Rest.ChallengeOverview.IEntry;
-// type IChallenge = Rest.ChallengeOverview.IChallenge;
 type ICategory = Rest.ChallengeOverview.ICategory;
 
 
