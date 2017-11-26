@@ -6,7 +6,6 @@ import { IInput, ISubmission, getChallenge } from '../rest';
 import SubmissionsView from './submissions-view';
 import DescriptionView from './description-view';
 
-
 interface IProps
 {
     challengePath : string[];
@@ -30,12 +29,17 @@ export default class ChallengeScreen extends React.Component<IProps, IState>
 
     componentDidMount() : void
     {
-        this.fetchData(); 
+        this.fetchData( this.props.challengePath ); 
     }
 
-    private async fetchData() : Promise<void>
+    componentWillReceiveProps(nextProps : Readonly<IProps>)
     {
-        const challenge = await getChallenge(this.props.challengePath);
+        this.fetchData( nextProps.challengePath );
+    }
+
+    private async fetchData(path : string[]) : Promise<void>
+    {
+        const challenge = await getChallenge(path);
         const { description, inputs, pastSubmissions } = challenge;
         
         this.setState({ description, inputs, pastSubmissions });
@@ -43,6 +47,8 @@ export default class ChallengeScreen extends React.Component<IProps, IState>
 
     render()
     {
+        console.log(`rendering ${this.props.challengePath.join("/")}`);
+
         const description = this.state.description;
 
         if ( description === null )
@@ -57,14 +63,16 @@ export default class ChallengeScreen extends React.Component<IProps, IState>
 
             const pastSubmissionsView = this.state.pastSubmissions.isEmpty ? '' : <SubmissionsView submissions={this.state.pastSubmissions} />;
 
-            return <div className="challenge-screen">
-                     <DescriptionView description={description} />
-                     <div className="submission">
+            return (
+                <div className="challenge-screen">
+                    <DescriptionView description={description} />
+                    <div className="submission">
                         {inputs}
                         <input className="submit" type="button" value="Submit" />
-                     </div>
-                     {pastSubmissionsView}
-                   </div>;
+                    </div>
+                    {pastSubmissionsView}
+                </div>
+            );
         }
     }
 

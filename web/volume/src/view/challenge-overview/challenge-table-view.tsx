@@ -1,4 +1,5 @@
 import * as React from 'react';
+import {Link} from 'react-router-dom';
 import * as Immutable from 'immutable';
 
 import * as Rest from '../../rest';
@@ -35,7 +36,7 @@ export default class ChallengeTableView extends React.Component<IProps, IState>
 
             return (
                 <tr key={challenge.path.join("/")}>
-                    <td><a href={url}>{challenge.path.last()}</a></td>
+                    <td><Link to={url}>{challenge.path.last()}</Link></td>
                 </tr>
             );
         });

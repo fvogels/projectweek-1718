@@ -1,30 +1,47 @@
 import * as React from 'react';
 import {BrowserRouter as Router, Route}  from 'react-router-dom';
+import Sidebar from 'react-sidebar';
 
 import ChallengeScreen from './challenge-screen';
-import ChallengeOverviewScreen from './challenge-overview/challenge-overview-screen';
-import Header from './header';
+import ChallengeOverviewScreen from './challenge-overview/challenge-overview';
 import './app.css';
 
 
-export default  class MainView extends React.Component<any, any>
+interface IProps
+{
+
+}
+
+interface IState
+{
+    isSidebarOpen : boolean;
+}
+
+
+export default  class MainView extends React.Component<IProps, IState>
 {
     constructor(props : any)
     {
         super(props);
 
-        this.state = { studentId: null, sessionId: null };
+        this.state = { isSidebarOpen: true };
     }
 
     render()
     {
-        return <Router>
+        const sidebar = (
+            <ChallengeOverviewScreen />
+        );
+
+        return (
+            <Router>
+                <Sidebar sidebar={sidebar} docked={true} open={this.state.isSidebarOpen} touch={false} transitions={false} styles={ {sidebar: {width: '200px'} } }>
                     <div>
-                        <Header student_id="Jan" />
                         <Route path="/challenges/(.*)" component={this.renderChallenge.bind(this)} />
-                        <Route path="/challenges" component={this.renderChallengeOverview.bind(this)} />
                     </div>
-               </Router>;
+                </Sidebar>
+            </Router>
+        );
     }
 
     private renderChallenge(args : any)
@@ -32,11 +49,6 @@ export default  class MainView extends React.Component<any, any>
         const challengePath = this.parseChallengePath(args.match.params[0]);
 
         return <ChallengeScreen challengePath={challengePath} />;
-    }
-
-    private renderChallengeOverview(_args : any)
-    {
-        return <ChallengeOverviewScreen />;
     }
 
     private parseChallengePath(str : string) : string[]

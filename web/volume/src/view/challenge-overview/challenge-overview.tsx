@@ -17,7 +17,7 @@ interface IState
 }
 
 
-export default class ChallengeOverviewScreen extends React.Component<IProps, IState>
+export default class ChallengeOverview extends React.Component<IProps, IState>
 {
     constructor(props : any)
     {
@@ -58,6 +58,6 @@ export default class ChallengeOverviewScreen extends React.Component<IProps, ISt
             return <CategoryView key={name} name={name} category={child as ICategory} />
         });
 
-        return <div className="challenge-overview-screen">{children}</div>;
+        return <div className="challenge-overview">{children}</div>;
     }
 }

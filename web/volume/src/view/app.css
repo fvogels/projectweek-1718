@@ -135,45 +135,38 @@
     margin: 1em auto;
 }
 
-.challenge-overview-screen {
+.challenge-overview {
     display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-content: flex-start;
-    flex-wrap: wrap;
-    max-width: 1000px;
-    margin: 1em auto;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-content: stretch;
 }
 
-.challenge-overview-screen .category {
-    border: 1px solid black;
-    box-shadow: gray 5px 5px;
-    background: #BBF;
-    min-width: 250px;
-    margin: 1em;
+.challenge-overview .category {
+    margin: 0px;
 }
 
-.challenge-overview-screen .category > header {
+.challenge-overview .category > header {
     background: #44F;
     color: white;
     font-size: 1em;
     font-variant: small-caps;
 }
 
-.challenge-overview-screen .category > header h1 {
+.challenge-overview .category > header h1 {
     margin: 0px;
     padding: 0px;
     text-align: center;
 }
 
-.challenge-overview-screen .subcategory > header {
+.challenge-overview .subcategory > header {
     background: #88F;
     color: white;
-    font-size: 1em;
+    font-size: 0.75em;
     font-variant: small-caps;
 }
 
-.challenge-overview-screen .subcategory > header h1 {
+.challenge-overview .subcategory > header h1 {
     margin: 0px;
     padding: 0px;
     text-align: center;
