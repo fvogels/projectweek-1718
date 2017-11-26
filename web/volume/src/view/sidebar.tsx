@@ -1,6 +1,7 @@
 import * as React from 'react';
 
 import ChallengeOverviewScreen from './challenge-overview/challenge-overview';
+import Header from './header';
 
 
 interface IProps
@@ -23,6 +24,11 @@ export default class Sidebar extends React.Component<IProps, IState>
 
     render() : JSX.Element
     {
-        return <ChallengeOverviewScreen />;
+        return (
+            <div>
+                <Header />
+                <ChallengeOverviewScreen />
+            </div>
+        );
     }
 }

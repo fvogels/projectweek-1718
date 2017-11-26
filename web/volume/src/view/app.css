@@ -1,12 +1,14 @@
 #projectweek-header {
-    background: #DDF;
+    background: #55F;
     padding: 0.5em;
+    text-align: center;
 }
 
 #projectweek-header .projectweek {
     font-size: 2em;
     font-family: 'impact';
-    text-shadow: gray 4px 4px;
+    text-shadow: black 4px 4px;
+    color: white;
 }
 
 #projectweek-header .student-id {
@@ -15,7 +17,7 @@
 }
 
 .sidebar {
-    width: 200px;
+    width: 300px;
     background: #DDF;
 }
 

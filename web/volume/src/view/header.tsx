@@ -14,9 +14,11 @@ export default class Header extends React.Component<IProps, any>
 
     render()
     {
-        return <header id="projectweek-header">
-                 <span className="projectweek">Projectweek 2017</span>
-                 <span className="student-id">{this.props.student_id}</span>
-               </header>;
+        return (
+            <div id="projectweek-header">
+                <span className="projectweek">Projectweek 2017</span>
+                <span className="student-id">{this.props.student_id}</span>
+            </div>
+        );
     }
 }
