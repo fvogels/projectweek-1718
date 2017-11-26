@@ -55,8 +55,15 @@ export default class ChallengeScreen extends React.Component<IProps, IState>
         }
         else
         {
+            let allValid = true;
+
             const inputs = this.state.inputs.map( (input : IInput) => {
-                return <ValidatedInput key={input.variable} placeholder={input.variable} value={input.value} validator={input.validator} onChange={(value) => this.onInputChanged(input, value)} />
+                const { value, validator, variable: placeholder } = input;
+                const valid = validator.validate(value);
+
+                allValid = allValid && valid;
+
+                return <ValidatedInput key={input.variable} {...{placeholder, value, valid}} onChange={(value) => this.onInputChanged(input, value)} />
             });
 
             const pastSubmissionsView = this.state.pastSubmissions.isEmpty ? '' : <SubmissionsView submissions={this.state.pastSubmissions} />;
@@ -66,7 +73,7 @@ export default class ChallengeScreen extends React.Component<IProps, IState>
                     <DescriptionView description={description} />
                     <div className="submission">
                         {inputs}
-                        <input className="submit" type="button" value="Submit" />
+                        <input className="submit" type="button" value="Submit" onClick={() => this.onSubmit()} disabled={!allValid} />
                     </div>
                     {pastSubmissionsView}
                 </div>
@@ -86,5 +93,13 @@ export default class ChallengeScreen extends React.Component<IProps, IState>
         const inputs = this.state.inputs.setIn([inputIndex], updatedInput);
 
         this.setState({ inputs });
+    }
+
+    /**
+     * Executed when user clicks the submit button
+     */
+    private onSubmit()
+    {
+
     }
 }
