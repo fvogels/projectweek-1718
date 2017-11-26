@@ -177,17 +177,31 @@
     font-variant: small-caps;
 }
 
+.challenge-overview .subcategory > header:hover {
+    background: #22F;
+}
+
 .challenge-overview .subcategory > header h1 {
     margin: 0px;
     padding: 0px;
     text-align: center;
 }
 
-.challenge-overview .challenge-link {
+.challenge-overview .challenges {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.challenge-overview .challenges tr {
     text-align: center;
 }
 
-.challenge-overview .challenge-link:hover {
-    font-weight: bold;
-    background: #DDD;
+.challenge-overview .challenges .challenge-link {
+    display: block;
+    text-decoration: none;
+}
+
+.challenge-overview .challenges .challenge-link:hover {
+    background: #22F;
+    color: white;
 }
