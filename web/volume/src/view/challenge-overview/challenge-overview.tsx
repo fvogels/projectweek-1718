@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { Collapse } from 'react-collapse';
 
 import { getChallengeOverview } from '../../rest';
 import * as Rest from '../../rest';
@@ -14,6 +15,7 @@ interface IProps
 interface IState
 {
     overview : ICategory | null;
+    collapsed : boolean;
 }
 
 
@@ -23,7 +25,7 @@ export default class ChallengeOverview extends React.Component<IProps, IState>
     {
         super(props);
 
-        this.state = { overview: null };
+        this.state = { overview: null, collapsed: false };
     }
 
     componentDidMount() : void
@@ -54,12 +56,21 @@ export default class ChallengeOverview extends React.Component<IProps, IState>
     
             return (
                 <section className="challenge-overview">
-                    <header>
+                    <header onClick={() => this.toggleCollapsed()}>
                         <h1>Challenges</h1>
                     </header>
-                    {children}
+                    <Collapse isOpened={!this.state.collapsed}>
+                        {children}
+                    </Collapse>
                 </section>
             );
         }
+    }
+
+    private toggleCollapsed() : void
+    {
+        const collapsed = !this.state.collapsed;
+        
+        this.setState( {collapsed} );
     }
 }
