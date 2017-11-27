@@ -31,7 +31,7 @@ export default class ChallengeTableView extends React.Component<IProps, IState>
 
     render() : JSX.Element
     {
-        const challengeRows = this.props.challenges.map( (challenge) => {
+        const challengeRows = this.props.challenges.toArray().sort( (c1, c2) => c1.path.last().localeCompare(c2.path.last())).map( (challenge) => {
             const url = Rest.getHtmlChallengeUrl(challenge.path);
 
             return (

@@ -36,7 +36,7 @@ export default class CategoryView extends React.Component<IProps, IState>
     {
         const { categories: subcategories, challenges } = this.separateCategoriesFromChallenges(this.props.category.children);
 
-        const subcategoryViews = subcategories.toArray().map( ([ name, subcategory ]) => {
+        const subcategoryViews =  subcategories.toArray().sort( ( [n1, _c1], [n2, _c2]) => n1.localeCompare(n2) ).map( ([ name, subcategory ]) => {
             return (
                 <SubcategoryView key={name} name={name} category={subcategory as ICategory} />
             );
