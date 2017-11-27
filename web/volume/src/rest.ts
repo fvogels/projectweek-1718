@@ -206,6 +206,24 @@ export async function getChallenge(path : string[]) : Promise<IChallenge> // TOD
     return { description, inputs, pastSubmissions };
 }
 
+export async function postChallenge(path : string[], inputs : any) : Promise<boolean> // TODO: change path's type to List<string>
+{
+    const url = getRestChallengeUrl(Immutable.List<string>(path));
+    const method = 'POST';
+    const body = JSON.stringify(inputs);
+
+    const headers = new Headers();
+    headers.set('Accept', 'application/json');
+    headers.set('Content-Type', 'application/json');
+    
+    const rawResponse = await fetch(url, { headers, method, body });
+    const response = await rawResponse.json();
+ 
+    console.log(response);
+    
+    return response.status === 'ok';
+}
+
 export async function getChallengeOverview() : Promise<ChallengeOverview.ICategory>
 {
     const url = `/api/v1/challenges`;

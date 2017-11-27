@@ -1,8 +1,8 @@
 import * as React from 'react';
 import * as Immutable from 'immutable';
 
-import ValidatedInput from './validated-input';
-import { IInput, ISubmission, getChallenge } from 'rest';
+import ValidatedInput from 'view/challenge-screen/validated-input';
+import { IInput, ISubmission, getChallenge, postChallenge } from 'rest';
 import SubmissionsView from 'view/challenge-screen/submissions-view';
 import DescriptionView from 'view/challenge-screen/description-view';
 
@@ -96,10 +96,26 @@ export default class ChallengeScreen extends React.Component<IProps, IState>
     }
 
     /**
-     * Executed when user clicks the submit button
+     * Executed when user clicks the submit button. Can assume inputs are valid (because button is disabled if that is not the case.)
      */
-    private onSubmit()
+    private async onSubmit() : Promise<void>
     {
+        const inputs : any = {};
 
+        for ( let input of this.state.inputs )
+        {
+            inputs[input.variable] = input.value;
+        }
+
+        const result = await postChallenge(this.props.challengePath, inputs);
+
+        if ( result )
+        {
+            alert("ok");
+        }
+        else
+        {
+            alert("nok");
+        }
     }
 }
