@@ -67,10 +67,11 @@ export default class ChallengeScreen extends React.Component<IProps, IState>
             });
 
             const pastSubmissionsView = this.state.pastSubmissions.isEmpty ? '' : <SubmissionsView submissions={this.state.pastSubmissions} />;
+            const key = this.props.challengePath.join('/');
 
             return (
                 <div className="challenge-screen">
-                    <DescriptionView description={description} />
+                    <DescriptionView description={description} key={key} />
                     <div className="submission">
                         {inputs}
                         <input className="submit" type="button" value="Submit" onClick={() => this.onSubmit()} disabled={!allValid} />

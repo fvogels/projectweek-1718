@@ -91,13 +91,15 @@ get '/challenges/*' do |path_string|
     else
         log_info "Challenge resource request #{path_string} by #{student_id}"
         
+        cache_control :no_cache
+
         path = path_string.split '/'
         challenge_path = path[0...-1]
         resource_name = path[-1]
         challenge = find_challenge(path: challenge_path)
 
         # Path in challenge directory
-        resource_path = challenge.directory + resource_name
+        resource_path = challenge.directory + 'resources' + resource_name
 
         # Path in shared static directory
         shared_path = Settings::STATIC_RESOURCES_ROOT + resource_name
