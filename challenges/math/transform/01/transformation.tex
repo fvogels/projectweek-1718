@@ -11,8 +11,8 @@
 
 \begin{document}
 
-\begin{tikzpicture}[original/.style={opacity=0.75,fill=red,thick},
-                    transformed/.style={fill=blue,opacity=0.75,thick}]
+\begin{tikzpicture}[original/.style={opacity=0.75,fill=red},
+                    transformed/.style={fill=blue,opacity=0.75}]
   \tikzmath{
     real \x;
     real \y;
@@ -20,17 +20,17 @@
     \y=\imageheight / 2;
   }
 
+  \begin{scope}
+    \path[original] (-1,1) -- (-1,-1) -- (1,-1) -- (1,2) -- (0,2) -- (0,1) -- cycle;
+  \end{scope}
+
+  \begin{scope}[rotate=45]
+    \path[transformed] (-1,1) -- (-1,-1) -- (1,-1) -- (1,2) -- (0,2) -- (0,1) -- cycle;
+  \end{scope}
+
   \draw[help lines] (-\x,-\y) grid (\x,\y);
   \draw[-latex] (-\x,0) -- (\x,0);
   \draw[-latex] (0,-\y) -- (0,\y);
-
-  \begin{scope}
-    \draw[original] (-1,-2) rectangle (1,2);
-  \end{scope}
-
-  \begin{scope}[rotate=45,yscale=0.5]
-    \draw[transformed] (-1,-2) rectangle (1,2);
-  \end{scope}
 \end{tikzpicture}
 
 
