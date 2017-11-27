@@ -1,6 +1,6 @@
-$CURRENT_PATH = pwd
+CURRENT_PATH=`pwd`
 
-docker run
+docker run \
        -it \
        --name projectweek-server \
        --link=projectweek-db:db \
