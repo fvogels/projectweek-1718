@@ -12,11 +12,11 @@
 \begin{tikzpicture}[header/.style={font=\ttfamily}]
   \draw (0,0) grid (6,-5);
 
-  \foreach[count=\i,evaluate={-\i+0.5} as \y] \cap in {[GOER]+,[MAYOR ]+,[RANDY ]+,[MOND ]+,[TRAIN ]+} {
+  \foreach[count=\i,evaluate={-\i+0.5} as \y] \cap in {[ROGER]+,[MORAY ]+,[CRIND ]+,[HOMARD ]+,[TRAIN ]+} {
     \node[header,anchor=east] at (0,\y) {\cap};
   }
 
-  \foreach[count=\i,evaluate={\i-0.5} as \x] \cap in {[ING]\{2\}[AMP]+,[EA](RD|DR)[ORL]+,(OA|GLN)(OT| NT),([\^{}E-O])[S-Z]\textbackslash1[\^{}ROMANT ]+,[GM]+(OR|A N|T),[EO]+[MY]+\textbackslash s+} {
+  \foreach[count=\i,evaluate={\i-0.5} as \x] \cap in {[GNH ]+[AD],(ERD|AR|O)(RAR|AR),O? M?A? ?R?T?L?,(.)Y+\textbackslash1[DI]+,[G-M]+ [LN]+,[EO]+(MIET|CM )} {
     \node[header,anchor=south east,rotate=-45] at (\x,0) {\cap};
   }
 \end{tikzpicture}

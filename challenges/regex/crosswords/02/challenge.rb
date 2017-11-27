@@ -3,6 +3,6 @@ inputs do
 end
 
 def judge(answer:)
-    answer.upcase == 'FXZDFOLTN'
+    answer.upcase.strip == 'GEORGE RAYMOND RICHARD MARTIN'
 end
 
