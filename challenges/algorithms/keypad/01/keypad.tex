@@ -1,0 +1,27 @@
+\documentclass{standalone}
+\usepackage{tikz}
+\usepackage[T1]{fontenc}
+
+\usetikzlibrary{calc,math}
+
+
+\newcommand{\imagewidth}{6}
+\newcommand{\imageheight}{6}
+
+
+\begin{document}
+
+\begin{tikzpicture}[key/.style={draw,minimum width=2cm,minimum height=1cm}]
+  \node[key] at (0,0) {1};
+  \node[key] at (2,0) {2 abc};
+  \node[key] at (4,0) {3 def};
+  \node[key] at (0,-1) {4 ghi};
+  \node[key] at (2,-1) {5 jkl};
+  \node[key] at (4,-1) {6 mno};
+  \node[key] at (0,-2) {7 pqrs};
+  \node[key] at (2,-2) {8 tuv};
+  \node[key] at (4,-2) {9 wxyz};
+\end{tikzpicture}
+
+
+\end{document}
