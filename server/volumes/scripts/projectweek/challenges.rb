@@ -2,7 +2,7 @@ require 'pathname'
 require 'erb'
 require 'digest'
 
-require 'projectweek/brainfuck'
+require 'brainfuck'
 require 'projectweek/db'
 require 'projectweek/log'
 require 'projectweek/challenges/restrictions'
@@ -114,7 +114,7 @@ module Challenges
         file_path = directory + 'challenge.rb'
 
         if not file_path.exist?
-            raise ChallengeNotFoundError
+            raise ChallengeNotFoundError, path.join('/')
         else
             # Read code as string
             code = file_path.read
@@ -171,6 +171,3 @@ module Challenges
         end
     end
 end
-
-
-$c = Challenges.find_challenge(* %w(regex crosswords 1))

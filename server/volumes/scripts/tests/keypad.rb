@@ -1,0 +1,56 @@
+require 'keypad'
+
+
+class KeypadTests < Test::Unit::TestCase
+    def check(str, nums)
+        assert_equal(nums, Keypad.to_digits(str))
+        assert_equal(str, Keypad.to_string(nums))
+    end
+
+    def test_letters
+        check 'a', '2'
+        check 'b', '22'
+        check 'c', '222'
+        check 'd', '3'
+        check 'e', '33'
+        check 'f', '333'
+        check 'g', '4'
+        check 'h', '44'
+        check 'i', '444'
+        check 'j', '5'
+        check 'k', '55'
+        check 'l', '555'
+        check 'm', '6'
+        check 'n', '66'
+        check 'o', '666'
+        check 'p', '7'
+        check 'q', '77'
+        check 'r', '777'
+        check 's', '7777'
+        check 't', '8'
+        check 'u', '88'
+        check 'v', '888'
+        check 'w', '9'
+        check 'x', '99'
+        check 'y', '999'
+        check 'z', '9999'
+    end
+
+    def test_strings
+        check 'aa', '2 2'
+        check 'abc', '2 22 222'
+        check 'an', '266'
+        check 'adgj', '2345'
+    end
+
+    def test_cyclic
+        assert_equal('a', Keypad.to_string('2'))
+        assert_equal('a', Keypad.to_string('2222'))
+        assert_equal('a', Keypad.to_string('2222222'))
+        assert_equal('b', Keypad.to_string('22'))
+        assert_equal('b', Keypad.to_string('22222'))
+        assert_equal('z', Keypad.to_string('9999'))
+        assert_equal('z', Keypad.to_string('99999999'))
+        assert_equal('az', Keypad.to_string('222299999999'))
+    end
+end

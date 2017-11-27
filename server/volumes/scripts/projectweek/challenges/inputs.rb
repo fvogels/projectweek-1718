@@ -18,6 +18,24 @@ module Challenges
             end
         end
 
+        class Integer
+            def initialize
+                @regex_string = '-?\d+'
+                @regex = Regexp.new @regex_string
+            end
+    
+            def validate(s)
+                @regex =~ s
+            end
+    
+            def to_hash
+                {
+                    type: 'text',
+                    options: { regex: @regex_string }
+                }
+            end
+        end
+
         class Regex
             def initialize(max_size: 20)
                 @max_size = max_size
@@ -45,15 +63,15 @@ module Challenges
     end
     
     class Input
-        def initialize(variable, validator)
+        def initialize(variable, input_type)
             @variable = variable
-            @validator = validator
+            @input_type = input_type
         end
 
         def to_hash
             {
                 variable: @variable,
-                validator: @validator.to_hash
+                validator: @input_type.to_hash
             }
         end
 
@@ -88,9 +106,15 @@ module Challenges
         end
 
         def text(variable, regex_string: '')
-            validator = InputTypes::Text.new(regex_string: regex_string)
+            input_type = InputTypes::Text.new(regex_string: regex_string)
             
-            add_input( Input.new(variable, validator) )
+            add_input( Input.new(variable, input_type) )
+        end
+
+        def integer(variable)
+            input_type = InputTypes::Integer.new
+
+            add_input( Input.new(variable, input_type) )
         end
 
         def brainfuck(variable, max_size: 100)

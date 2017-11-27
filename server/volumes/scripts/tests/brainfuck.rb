@@ -1,4 +1,4 @@
-require 'projectweek/brainfuck'
+require 'brainfuck'
 
 
 class BrainfuckParsingTests < Test::Unit::TestCase
