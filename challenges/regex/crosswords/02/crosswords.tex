@@ -10,13 +10,13 @@
 \begin{document}
 
 \begin{tikzpicture}[header/.style={font=\ttfamily}]
-  \draw (0,0) grid (3,-3);
+  \draw (0,0) grid (6,-5);
 
-  \foreach[count=\i,evaluate={-\i+0.5} as \y] \cap in {.+X.+,[FDR]\{2\}[OVR],LTN|RMV} {
+  \foreach[count=\i,evaluate={-\i+0.5} as \y] \cap in {[GOER]+,[MAYOR ]+,[RANDY ]+,[MOND ]+,[TRAIN ]+} {
     \node[header,anchor=east] at (0,\y) {\cap};
   }
 
-  \foreach[count=\i,evaluate={\i-0.5} as \x] \cap in {(FD|ML|QQ).,?[E-H][T-Z],(ZX|ZO).} {
+  \foreach[count=\i,evaluate={\i-0.5} as \x] \cap in {[ING]\{2\}[AMP]+,[EA](RD|DR)[ORL]+,(OA|GLN)(OT| NT),([\^{}E-O])[S-Z]\textbackslash1[\^{}ROMANT ]+,[GM]+(OR|A N|T),[EO]+[MY]+\textbackslash s+} {
     \node[header,anchor=south east,rotate=-45] at (\x,0) {\cap};
   }
 \end{tikzpicture}
