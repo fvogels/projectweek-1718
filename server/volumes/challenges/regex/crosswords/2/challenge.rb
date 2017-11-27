@@ -6,6 +6,3 @@ def judge(answer:)
     answer.upcase == 'FXZDFOLTN'
 end
 
-def bbbbbb
-    5
-end

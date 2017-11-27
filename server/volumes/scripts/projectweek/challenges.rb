@@ -9,6 +9,7 @@ require 'projectweek/challenges/restrictions'
 require 'projectweek/challenges/inputs'
 require 'projectweek/challenges/regexp'
 require 'projectweek/challenges/description'
+require 'projectweek/challenges/build'
 
 
 module Challenges
@@ -85,8 +86,18 @@ module Challenges
             # NOP
         end
 
+        def build
+            # NOP
+        end
+
         def fail
             raise ChallengeFailure
+        end
+
+        def in_challenge_directory
+            Dir.chdir @directory.to_s do
+                yield
+            end
         end
     end
 
@@ -160,3 +171,6 @@ module Challenges
         end
     end
 end
+
+
+$c = Challenges.find_challenge(* %w(regex crosswords 1))

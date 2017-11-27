@@ -91,8 +91,6 @@ get '/challenges/*' do |path_string|
     else
         log_info "Challenge resource request #{path_string} by #{student_id}"
         
-        cache_control :no_cache
-
         path = path_string.split '/'
         challenge_path = path[0...-1]
         resource_name = path[-1]
