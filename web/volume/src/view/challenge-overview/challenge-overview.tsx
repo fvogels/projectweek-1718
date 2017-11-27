@@ -50,7 +50,7 @@ export default class ChallengeOverview extends React.Component<IProps, IState>
         }
         else
         {
-            const children = overview.children.toArray().map( ([name, child]) => {
+            const children = overview.children.toArray().sort( ( [n1, _c1], [n2, _c2]) => n1.localeCompare(n2) ).map( ([name, child]) => {
                 return <CategoryView key={name} name={name} category={child as ICategory} />
             });
     
