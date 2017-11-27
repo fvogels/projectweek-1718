@@ -4,7 +4,7 @@ require 'pathname'
 
 SERVER      = 'leone.ucll.be'
 PORT        = 22345
-LOCAL_ROOT  = Pathname.pwd.expand_path
+LOCAL_ROOT  = Pathname.pwd.expand_path + 'challenges'
 REMOTE_ROOT = Pathname.new "/www/projectweek/challenges"
 
 def default_settings
