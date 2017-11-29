@@ -1,3 +1,3 @@
 # Geogebra
 
-TODO
+TODO Los Geogebra-gerelateerd probleem op.
