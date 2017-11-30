@@ -65,7 +65,7 @@ helpers LoginHelpers, MiscHelpers
 
 
 get '/' do
-    redirect '/challenges/'
+    redirect '/challenges'
 end
 
 get '/login' do
