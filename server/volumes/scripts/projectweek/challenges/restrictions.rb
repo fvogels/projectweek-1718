@@ -60,9 +60,9 @@ module Challenges
                     seconds_since_last_submission = days_since_last_submission * 24 * 60 * 60
 
                     if seconds_since_last_submission < @seconds
-                        to_wait = @seconds - seconds_since_last_submission
-
-                        [ "Wait #{to_wait.to_i + 1} second(s) before submitting again" ]
+                        to_wait = (@seconds - seconds_since_last_submission).to_i + 1
+                                                
+                        [ "Wacht #{to_wait} seconde#{if to_wait > 1 then 'n' else '' end} eer je nogmaals probeert." ]
                     else
                         []
                     end

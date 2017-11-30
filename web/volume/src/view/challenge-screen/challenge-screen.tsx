@@ -25,7 +25,12 @@ export default class ChallengeScreen extends React.Component<IProps, IState>
     {
         super(props);
 
-        this.state = {
+        this.state = this.initialState();
+    }
+
+    private initialState() : IState
+    {
+        return {
             description: null,
             inputs: Immutable.List<IInput>(),
             pastSubmissions : Immutable.List<ISubmission>(),
@@ -40,6 +45,7 @@ export default class ChallengeScreen extends React.Component<IProps, IState>
 
     componentWillReceiveProps(nextProps : Readonly<IProps>)
     {
+        this.setState( this.initialState() );
         this.fetchData( nextProps.challengePath );
     }
 
@@ -74,12 +80,12 @@ export default class ChallengeScreen extends React.Component<IProps, IState>
 
             const feedback = this.renderFeedback();
 
-            const pastSubmissionsView = this.state.pastSubmissions.isEmpty ? '' : <SubmissionsView submissions={this.state.pastSubmissions} />;
+            const pastSubmissionsView = this.state.pastSubmissions.isEmpty() ? '' : <SubmissionsView submissions={this.state.pastSubmissions} />;
             const key = this.props.challengePath.join('/');
 
             return (
-                <div className="challenge-screen">
-                    <DescriptionView description={description} key={key} />
+                <div className="challenge-screen" key={key}>
+                    <DescriptionView description={description} />
                     <div className="submission">
                         {inputs}
                         <input className="submit" type="button" value="Submit" onClick={() => this.onSubmit()} disabled={!allValid} />

@@ -151,6 +151,8 @@ namespace '/api/v1' do
 
             if post_check_messages.empty?
                 challenge.post(student_id: student_id, post_data: post_data, ip_address: ip_address)
+
+                { status: 'ok', messages: [ 'Goed ontvangen. Je inzending zal binnenkort beoordeeld worden.' ] }.to_json
             else
                 { status: 'nok', messages: post_check_messages }.to_json
             end

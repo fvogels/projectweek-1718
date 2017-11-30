@@ -86,10 +86,6 @@ module Challenges
             # NOP
         end
 
-        def build
-            # NOP
-        end
-
         def fail
             raise ChallengeFailure
         end

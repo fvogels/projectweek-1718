@@ -199,6 +199,8 @@ export async function getChallenge(path : string[]) : Promise<IChallenge> // TOD
     const rawChallengeString = await fetch(url);
     const rawChallenge : IRawChallenge = await rawChallengeString.json();
 
+    console.log(rawChallenge);
+
     const description = rawChallenge.description;
     const inputs = parseInputs( rawChallenge.inputs );
     const pastSubmissions = parseSubmissions( rawChallenge.pastSubmissions );
@@ -210,7 +212,7 @@ export async function getChallenge(path : string[]) : Promise<IChallenge> // TOD
 interface IRawPostChallengeResponse
 {
     status: "ok" | "nok";
-    messages? : string[];
+    messages : string[];
 }
 
 export async function postChallenge(path : string[], inputs : any) : Promise<Immutable.List<string>> // TODO: change path's type to List<string>
@@ -226,14 +228,7 @@ export async function postChallenge(path : string[], inputs : any) : Promise<Imm
     const rawResponse = await fetch(url, { headers, method, body });
     const response : IRawPostChallengeResponse = await rawResponse.json();
  
-    if ( response.status === 'ok' )
-    {
-        return Immutable.List<string>([]);
-    }
-    else
-    {
-        return Immutable.List<string>(response.messages);
-    }
+    return Immutable.List<string>(response.messages);
 }
 
 export async function getChallengeOverview() : Promise<ChallengeOverview.ICategory>
