@@ -4,3 +4,5 @@ resources/
 *.aux
 *.class
 *.png
+/index.html
+/bundle.js
