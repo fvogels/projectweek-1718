@@ -1,9 +1,5 @@
 # Keypad
 
-TODO: link naar keypad uitleg
-
-![Keypad](keypad.png)
-
 Letters worden cyclisch afgegaan worden indien men "te vaak" op dezelfde toets drukt. Bijvoorbeeld:
 
 * `2` geeft a
