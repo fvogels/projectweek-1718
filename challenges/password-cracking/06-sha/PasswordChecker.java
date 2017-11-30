@@ -1,9 +1,9 @@
-import java.security.MessageDigest;
+import java.security.*;
 
 // P1f7
 public class PasswordChecker
 {
-    public boolean check(String password)
+    public boolean check(String password) throws Exception
     {
         return password.length() == 4 && hash(password).equals("9B5D186C636452258E2E2C4D39470F3BF00A503B");
     }
