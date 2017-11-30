@@ -1,0 +1,6 @@
+resources/
+*.pdf
+*.log
+*.aux
+*.class
+*.png
