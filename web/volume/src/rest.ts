@@ -206,7 +206,14 @@ export async function getChallenge(path : string[]) : Promise<IChallenge> // TOD
     return { description, inputs, pastSubmissions };
 }
 
-export async function postChallenge(path : string[], inputs : any) : Promise<boolean> // TODO: change path's type to List<string>
+
+interface IRawPostChallengeResponse
+{
+    status: "ok" | "nok";
+    messages? : string[];
+}
+
+export async function postChallenge(path : string[], inputs : any) : Promise<Immutable.List<string>> // TODO: change path's type to List<string>
 {
     const url = getRestChallengeUrl(Immutable.List<string>(path));
     const method = 'POST';
@@ -217,11 +224,16 @@ export async function postChallenge(path : string[], inputs : any) : Promise<boo
     headers.set('Content-Type', 'application/json');
     
     const rawResponse = await fetch(url, { headers, method, body });
-    const response = await rawResponse.json();
+    const response : IRawPostChallengeResponse = await rawResponse.json();
  
-    console.log(response);
-    
-    return response.status === 'ok';
+    if ( response.status === 'ok' )
+    {
+        return Immutable.List<string>([]);
+    }
+    else
+    {
+        return Immutable.List<string>(response.messages);
+    }
 }
 
 export async function getChallengeOverview() : Promise<ChallengeOverview.ICategory>

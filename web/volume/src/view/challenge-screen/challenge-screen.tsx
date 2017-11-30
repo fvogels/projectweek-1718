@@ -16,6 +16,7 @@ interface IState
     description : any;
     inputs : Immutable.List<IInput>;
     pastSubmissions : Immutable.List<ISubmission>;
+    feedback: Immutable.List<string>;
 }
 
 export default class ChallengeScreen extends React.Component<IProps, IState>
@@ -24,7 +25,12 @@ export default class ChallengeScreen extends React.Component<IProps, IState>
     {
         super(props);
 
-        this.state = { description: null, inputs: Immutable.List<IInput>(), pastSubmissions : Immutable.List<ISubmission>() };
+        this.state = {
+            description: null,
+            inputs: Immutable.List<IInput>(),
+            pastSubmissions : Immutable.List<ISubmission>(),
+            feedback: Immutable.List<string>()
+        };
     }
 
     componentDidMount() : void
@@ -66,6 +72,8 @@ export default class ChallengeScreen extends React.Component<IProps, IState>
                 return <ValidatedInput key={input.variable} {...{placeholder, value, valid}} onChange={(value) => this.onInputChanged(input, value)} />
             });
 
+            const feedback = this.renderFeedback();
+
             const pastSubmissionsView = this.state.pastSubmissions.isEmpty ? '' : <SubmissionsView submissions={this.state.pastSubmissions} />;
             const key = this.props.challengePath.join('/');
 
@@ -76,10 +84,24 @@ export default class ChallengeScreen extends React.Component<IProps, IState>
                         {inputs}
                         <input className="submit" type="button" value="Submit" onClick={() => this.onSubmit()} disabled={!allValid} />
                     </div>
+                    {feedback}
                     {pastSubmissionsView}
                 </div>
             );
         }
+    }
+
+    private renderFeedback() : JSX.Element
+    {
+        const messageRenderings = this.state.feedback.map( (str : string) => {
+            return <p key="str">{str}</p>;
+        } );
+
+        return (
+            <div className="feedback">
+                {messageRenderings}
+            </div>
+        );
     }
 
     private indexOfInput(variable : string) : number
@@ -108,15 +130,7 @@ export default class ChallengeScreen extends React.Component<IProps, IState>
             inputs[input.variable] = input.value;
         }
 
-        const result = await postChallenge(this.props.challengePath, inputs);
-
-        if ( result )
-        {
-            alert("ok");
-        }
-        else
-        {
-            alert("nok");
-        }
+        const feedback = await postChallenge(this.props.challengePath, inputs);
+        this.setState( { feedback } );
     }
 }

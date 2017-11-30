@@ -143,6 +143,12 @@
     margin: 1em auto;
 }
 
+.challenge-screen .feedback {
+    text-align: center;
+    color: red;
+    font-weight: bold;
+}
+
 .challenge-overview {
     display: flex;
     flex-direction: column;
