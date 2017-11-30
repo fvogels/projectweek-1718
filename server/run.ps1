@@ -6,6 +6,6 @@ docker run -it `
            -p 8000:4567 `
            -v "$CURRENT_PATH/volumes/scripts:/volumes/scripts" `
            -v "$CURRENT_PATH/../challenges:/volumes/challenges" `
-           -v "$CURRENT_PATH/volumes/static:/volumes/static" `
+           -v "$CURRENT_PATH/../static:/volumes/static" `
            projectweek-server `
            /bin/bash
