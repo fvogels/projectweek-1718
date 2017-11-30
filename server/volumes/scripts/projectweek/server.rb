@@ -152,7 +152,7 @@ namespace '/api/v1' do
             if post_check_messages.empty?
                 challenge.post(student_id: student_id, post_data: post_data, ip_address: ip_address)
             else
-                { status: 'nok', reasons: post_check_messages }.to_json
+                { status: 'nok', messages: post_check_messages }.to_json
             end
 
         rescue Challenges::ChallengeNotFoundError
