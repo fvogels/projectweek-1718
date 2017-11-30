@@ -1,3 +1,4 @@
-for dir in `find challenges -name "build.sh" | xargs -I{} dirname {}`; do 
+for dir in `find -name "build.sh" | xargs -I{} dirname {}`; do
+    echo $dir;
     ( cd $dir; ./build.sh );
 done
