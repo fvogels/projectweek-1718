@@ -21,17 +21,18 @@ module Challenges
         def initialize(directory:, path:)
             @directory = directory
             @path = path
-            @id = compute_id(path)
             @submission_restriction = SubmissionRestrictions::TimeBetweenSubmissions.new(60)
         end
 
-        def compute_id(path)
-            hash = Digest::SHA2.hexdigest(path.join('/'))
-    
-            hash[0..6].to_i(16)
+        def hash(x)
+            Digest::SHA2.hexdigest(x.to_s)[0..6].to_i(16)
         end
 
-        attr_reader :path, :directory, :id
+        attr_reader :path, :directory
+
+        def id(x = nil)
+            @id = @id || hash(x)
+        end
 
         # Default implementation reads description from file
         def description

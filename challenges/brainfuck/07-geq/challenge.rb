@@ -1,3 +1,5 @@
+id 'geq'
+
 inputs do
     brainfuck :code
 end

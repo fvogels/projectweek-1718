@@ -1,3 +1,5 @@
+id 'echo'
+
 inputs do
     brainfuck :code
 end

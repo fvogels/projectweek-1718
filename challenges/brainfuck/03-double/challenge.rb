@@ -1,3 +1,5 @@
+id 'double'
+
 inputs do
     brainfuck :code
 end

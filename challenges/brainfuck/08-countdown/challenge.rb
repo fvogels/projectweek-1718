@@ -1,3 +1,5 @@
+id 'countdown'
+
 inputs do
     brainfuck :code
 end

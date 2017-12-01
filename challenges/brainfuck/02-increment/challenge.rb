@@ -1,3 +1,5 @@
+id 'increment'
+
 inputs do
     brainfuck :code
 end

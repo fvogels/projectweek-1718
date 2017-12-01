@@ -1,3 +1,5 @@
+id 'sum'
+
 inputs do
     brainfuck :code
 end

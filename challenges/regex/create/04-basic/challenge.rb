@@ -1,3 +1,5 @@
+id 'regex4'
+
 inputs do
     regex :regex
 end

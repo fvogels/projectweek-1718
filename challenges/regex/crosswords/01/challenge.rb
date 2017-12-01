@@ -1,3 +1,5 @@
+id 'regex-crosswords1'
+
 inputs do
     text :answer
 end

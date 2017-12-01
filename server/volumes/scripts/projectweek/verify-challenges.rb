@@ -13,6 +13,16 @@ def error(message)
     abort
 end
 
+def verify_id_existence
+    log 'Verifying id existence'
+    
+    $challenges.each do |challenge|
+        unless challenge.id
+            error "Challenge #{challenge.path.join('/')} has no id"
+        end
+    end
+end
+
 def verify_id_uniqueness
     log 'Verifying id uniqueness'
 
@@ -58,6 +68,7 @@ $challenges = Challenges.find_all_challenges
 log "Found #{$challenges.size} challenges"
 
 
+verify_id_existence
 verify_id_uniqueness
 check_inputs
 test_challenges
