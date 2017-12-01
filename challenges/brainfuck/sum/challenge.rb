@@ -1,3 +1,18 @@
 inputs do
     brainfuck :code
 end
+
+def judge(code:)
+    Challenges::Judging.brainfuck(code: code) do
+        testcase [0, 0], [0]
+        testcase [0, 1], [1]
+        testcase [1, 0], [1]
+        testcase [1, 1], [2]
+        testcase [10, 15], [25]
+    end
+end
+
+def test
+    raise Failure unless judge(code: ',>,<[>+<-]>.') == 1
+    raise Failure unless judge(code: '++++') == 0
+end

@@ -33,9 +33,14 @@ module Challenges
 
             def testcase(input, expected_output, max_steps: 100)
                 if @success
-                    actual = Brainfuck.interpret(@code, input, max_steps: max_steps, memory_size: @memory_size)
+                    begin
+                        actual = Brainfuck.interpret(@code, input, max_steps: max_steps, memory_size: @memory_size)
 
-                    @success = (actual == expected_output)
+                        @success = (actual == expected_output)
+
+                    rescue Brainfuck::NoDataLeftError
+                        @success = false
+                    end
                 end
             end
         end

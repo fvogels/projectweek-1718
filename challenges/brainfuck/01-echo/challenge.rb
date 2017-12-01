@@ -14,4 +14,5 @@ def test
     raise Failure unless judge(code: ',..') == 1
     raise Failure unless judge(code: ',.') == 0
     raise Failure unless judge(code: ',...') == 0
+    raise Failure unless judge(code: ',,,,,') == 0
 end
