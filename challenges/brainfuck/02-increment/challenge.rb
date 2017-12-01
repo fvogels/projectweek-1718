@@ -4,9 +4,9 @@ end
 
 def judge(code:)
     Challenges::Judging.brainfuck(code: code) do
-        testcase [0], [1]
-        testcase [1], [2]
-        testcase [200], [201]
+        testcase [0], [1], max_steps: 3
+        testcase [1], [2], max_steps: 3
+        testcase [200], [201], max_steps: 3
     end
 end
 

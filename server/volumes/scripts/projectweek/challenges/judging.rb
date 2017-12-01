@@ -40,6 +40,9 @@ module Challenges
 
                     rescue Brainfuck::NoDataLeftError
                         @success = false
+
+                    rescue Brainfuck::MaxStepsExceededError
+                        @success = false
                     end
                 end
             end
