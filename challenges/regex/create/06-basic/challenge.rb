@@ -3,7 +3,7 @@ inputs do
 end
 
 def judge(regex:)
-    Challenges::RegularExpressions.judge(
+    Challenges::Judging.regex(
         regex: regex,
         positive_matches: [ '12345', '     ', 'popop' ],
         negative_matches: [ '', ' ', 'a', '1234', '123456', '   4578  ' ]

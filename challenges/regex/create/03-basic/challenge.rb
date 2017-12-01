@@ -3,7 +3,7 @@ inputs do
 end
 
 def judge(regex:)
-    Challenges::RegularExpressions.judge(
+    Challenges::Judging.regex(
         regex: regex,
         positive_matches: [ 'aa', 'a a', 'axa', 'xaxax', 'qqqaaaa' ],
         negative_matches: [ '', 'a', 'xx' ]
