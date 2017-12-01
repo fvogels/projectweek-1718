@@ -23,26 +23,25 @@ module Challenges
 
 
         class BrainfuckContext
-            def initialize(code:, memory_size:, max_steps:)
+            def initialize(code:, memory_size:)
                 @code = code
                 @memory_size = memory_size
-                @max_steps = max_steps
                 @success = true
             end
 
             attr_reader :success
 
-            def testcase(input, expected_output)
+            def testcase(input, expected_output, max_steps: 100)
                 if @success
-                    actual = Brainfuck.interpret(@code, input, max_steps: @max_steps, memory_size: @memory_size)
+                    actual = Brainfuck.interpret(@code, input, max_steps: max_steps, memory_size: @memory_size)
 
                     @success = (actual == expected_output)
                 end
             end
         end
 
-        def self.brainfuck(code:, memory_size: 30000, max_steps: 100, success: 1, failure: 0, &block)
-            context = BrainfuckContext.new(code: code, memory_size: memory_size, max_steps: max_steps)
+        def self.brainfuck(code:, memory_size: 30000, success: 1, failure: 0, &block)
+            context = BrainfuckContext.new(code: code, memory_size: memory_size)
             context.instance_eval(&block)
 
             if context.success
