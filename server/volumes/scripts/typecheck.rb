@@ -1,17 +1,7 @@
 require 'pathname'
 
 
-module Contracts
-  class ContractError < StandardError
-  end
-
-  class AssertionError < StandardError
-  end
-
-  class TypeError < ContractError
-
-  end
-
+module TypeChecking
   class Type
     def ===(value)
       abort 'Not implemented'
@@ -162,7 +152,7 @@ module Contracts
     end
 
     def predicate(&block)
-      Contracts::PredicateType.new(&block)
+      TypeeChecking::PredicateType.new(&block)
     end
 
     def of_class(class_object)
@@ -399,19 +389,10 @@ END
         end
       end
     end
-
-    def demand(condition, message)
-      if not condition
-      then
-        puts "ERROR"
-        puts message
-        raise AssertionError.new
-      end
-    end
   end
 end
 
 def typecheck(&block)
   context = block.binding
-  Contracts::TypeCheckerContext.new(context).instance_eval(&block)
+  TypeChecking::TypeCheckerContext.new(context).instance_eval(&block)
 end

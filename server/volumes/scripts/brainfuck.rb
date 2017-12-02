@@ -1,5 +1,7 @@
-module Brainfuck
+require 'typecheck'
 
+
+module Brainfuck
     class BrainfuckError < StandardError; end
     class ExecutionError < BrainfuckError; end    
     class EndReachedError < ExecutionError; end
