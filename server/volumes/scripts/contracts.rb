@@ -409,12 +409,9 @@ END
       end
     end
   end
+end
 
-  # Module to be included
-  module TypeChecking
-    def typecheck(context = nil, &block)
-      context = context || block.binding
-      TypeCheckerContext.new(context).instance_eval(&block)
-    end
-  end
+def typecheck(&block)
+  context = block.binding
+  Contracts::TypeCheckerContext.new(context).instance_eval(&block)
 end

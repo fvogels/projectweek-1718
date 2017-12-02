@@ -9,7 +9,6 @@ require 'projectweek/challenges/restrictions'
 require 'projectweek/challenges/inputs'
 require 'projectweek/challenges/judging'
 require 'projectweek/challenges/description'
-require 'projectweek/challenges/build'
 
 
 module Challenges
