@@ -32,6 +32,16 @@ module Database
     def to_hash
       { data: self.data, timestamp: self.timestamp }
     end
+
+    def judge(judgment)
+      self.judgment = judgment
+      self.save!
+    end
+
+    def unjudge
+      self.judgment = nil
+      self.save!
+    end
   end
 
 
@@ -92,5 +102,9 @@ module Database
 
   def self.find_submissions(student_id:, challenge_id:)
     Submission.where({student_id: student_id, challenge_id: challenge_id})
+  end
+
+  def self.find_unjudged_submissions
+    Submission.where(judgment: nil).order(:timestamp)
   end
 end

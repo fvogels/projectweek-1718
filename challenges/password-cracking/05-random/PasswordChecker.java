@@ -1,6 +1,5 @@
 import java.util.Random;
 
-// E8tMukNUhp93HTIV
 public class PasswordChecker
 {
     public boolean check(String password)

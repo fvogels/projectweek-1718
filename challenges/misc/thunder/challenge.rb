@@ -1,7 +1,13 @@
 id 'thunder'
 
 inputs do
-    text :code
+    text :locatie
 end
 
-# Aldi
+def judge(locatie:)
+    if locatie.downcase == 'aldi'
+        1
+    else
+        0
+    end
+end

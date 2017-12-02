@@ -132,6 +132,12 @@ module Challenges
         end
     end
 
+    def self.find_challenge_by_id(challenge_id)
+        find_all_challenges.find do |challenge|
+            challenge.id == challenge_id
+        end
+    end
+
     def self.find_all_challenge_paths
         queue = [ { path: [], directory: root_directory } ]
 

@@ -23,6 +23,16 @@ def verify_id_existence
     end
 end
 
+def verify_judge_existence
+    log 'Verifying judge existence'
+
+    $challenges.each do |challenge|
+        unless challenge.respond_to? :judge
+            error "Challenge #{challenge.path.join('/')} has no judge"
+        end
+    end
+end
+
 def verify_id_uniqueness
     log 'Verifying id uniqueness'
 
@@ -70,5 +80,6 @@ log "Found #{$challenges.size} challenges"
 
 verify_id_existence
 verify_id_uniqueness
+verify_judge_existence
 check_inputs
 test_challenges
