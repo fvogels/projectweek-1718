@@ -12,6 +12,10 @@ module Brainfuck
 
     class VirtualMachine
         def initialize(instructions:, memory_size:, input:, output:)
+            typecheck do
+                assert memory_size: positive_integer(zero: false)
+            end
+            
             @instructions = instructions
             @instruction_index = 0
             @memory_index = 0
@@ -224,6 +228,10 @@ module Brainfuck
     end
 
     def self.interpret(code, input_values, max_steps: 100, memory_size: 30000)
+        typecheck do
+            assert code: string, input_values: array(integer & in_range(0, 255)), max_steps: positive_integer(zero: false), memory_size: positive_integer(zero: false)
+        end
+
         instructions = parse code
         input = ArrayInput.new input_values
         output = ArrayOutput.new

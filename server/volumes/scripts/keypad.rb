@@ -1,3 +1,6 @@
+require 'typecheck'
+
+
 module Keypad
     KEYPAD = {
         2 => 'abc'.chars,
@@ -7,7 +10,8 @@ module Keypad
         6 => 'mno'.chars,
         7 => 'pqrs'.chars,
         8 => 'tuv'.chars,
-        9 => 'wxyz'.chars
+        9 => 'wxyz'.chars,
+        0 => ' '.chars
     }
 
     def self.inverse_keypad
@@ -25,6 +29,10 @@ module Keypad
     INVERSE_KEYPAD = inverse_keypad
 
     def self.to_digits(str)
+        typecheck do
+            assert str: satisfies_regex(/^[a-z ]+$/)
+        end
+
         str.chars.map do |char|
             INVERSE_KEYPAD[char]
         end.inject('') do |acc, x|
@@ -35,6 +43,10 @@ module Keypad
     end
 
     def self.to_string(digits)
+        typecheck do
+            assert digits: satisfies_regex(/^[0-9 ]+$/)
+        end
+
         digits.scan(/((.)\2*)/).select do |str, _|
             str[0] != ' '
         end.map do |str, _|

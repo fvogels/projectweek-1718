@@ -152,7 +152,7 @@ module TypeChecking
     end
 
     def predicate(&block)
-      TypeeChecking::PredicateType.new(&block)
+      TypeChecking::PredicateType.new(&block)
     end
 
     def of_class(class_object)
@@ -231,16 +231,24 @@ module TypeChecking
       of_class(Integer)
     end
 
-    def positive
-      predicate do        
+    def positive(zero: true)
+      predicate do
         check do |x|
-          x >= 0
+          if zero
+            x >= 0
+          else
+            x > 0
+          end
         end
 
         feedback do |x|
           "is not positive"
         end
       end
+    end
+
+    def positive_integer(zero: true)
+      integer & positive(zero: zero)
     end
 
     def in_range(x, y)
