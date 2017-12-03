@@ -6,6 +6,18 @@ require 'json'
 
 $c = Challenges.find_challenge 'regex', 'create', '01-basic'
 
+Database::add_student(id: 'r0000000', fname: 'Jef', lname: 'K', password: '', silent: true)
+Database::add_student(id: 'r0000001', fname: 'Bert', lname: 'V', password: '', silent: true)
+Database::add_student(id: 'r0000002', fname: 'Tom', lname: 'P', password: '', silent: true)
+
 Database::Submission.destroy_all
-$s = Database.add_submission(student_id: 'r1234567', challenge_id: $c.id, data: { 'regex': 'a' }, ip_address: '127.0.0.1' )
-$j = Database.find_judgment(student_id: 'r1234567', challenge_id: $c.id)
+$s1 = Database.add_submission(student_id: 'r1234567', challenge_id: $c.id, data: { 'regex': 'a' }, ip_address: '127.0.0.1' )
+$s2 = Database.add_submission(student_id: 'r0000000', challenge_id: $c.id, data: { 'regex': 'a' }, ip_address: '127.0.0.1' )
+$s3 = Database.add_submission(student_id: 'r0000001', challenge_id: $c.id, data: { 'regex': 'b' }, ip_address: '127.0.0.1' )
+
+def judge(s)
+    Judge.judge(s)
+end
+
+Judge.judge_all
+

@@ -4,36 +4,7 @@ require 'typecheck'
 
 module Challenges
     module Judging
-        # module Types
-        #     class Integer
-        #         def parse(str)
-        #             typecheck do
-        #                 assert str: string
-        #             end
-
-        #             str.to_i
-        #         end
-
-        #         def stringify(n)
-        #             typecheck do
-        #                 assert n: integer
-        #             end
-
-        #             n.to_s
-        #         end
-
-        #         def compare(x, y)
-        #             x <=> y
-        #         end
-        #     end
-
-        #     class Context
-        #         def integer
-        #             Integer.new
-        #         end
-        #     end
-        # end
-
+        # Mixin
         module IntegerJudgment
             def better?(x, y)
                 x > y

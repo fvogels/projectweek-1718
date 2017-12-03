@@ -13,6 +13,10 @@ module Judge
     end
 
     def self.judge(submission)
+        typecheck do
+            assert submission: of_class(Database::Submission)
+        end
+
         log_info "Judging submission #{submission.submission_id} (challenge #{submission.challenge_id}, student #{submission.student_id})"
         already_judged = false
         rescore = false
@@ -64,7 +68,7 @@ module Judge
                 end
 
                 if rescore
-                    challenge.recompute_scores
+                    Database::Judgment.where(challenge_id: challenge_id).update_all(:score => nil)
                 end
 
                 submission.judged!

@@ -147,7 +147,7 @@ namespace '/api/v1' do
             log_info "POST challenge #{path_string} by #{student_id}"
 
             challenge = find_challenge(path: path_string.split('/'))
-            submitted_data = post_data
+            submitted_data = JSON.parse post_data
             post_check_messages = challenge.post_check(student_id: student_id, data: submitted_data)
 
             if post_check_messages.empty?
@@ -160,6 +160,9 @@ namespace '/api/v1' do
 
         rescue Challenges::ChallengeNotFoundError
             halt 404
+
+        rescue JSON::ParserError
+            halt 400
         end
     end
 end

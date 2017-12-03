@@ -50,6 +50,10 @@ module Challenges
 
         # Performed before accepting post request to verify if the restrictions are not violated (e.g. submission limit)
         def post_check(student_id:, data:)
+            typecheck do
+                assert student_id: string, data: hash
+            end
+
             messages = []
 
             unless @inputs.validate data
@@ -66,7 +70,7 @@ module Challenges
         # Respond to post request; called after post_check verified input
         def post(student_id:, post_data:, ip_address:)
             typecheck do
-                assert student_id: string, post_data: string, ip_address: string
+                assert student_id: string, post_data: hash, ip_address: string
             end
 
             Database.add_submission(student_id: student_id, challenge_id: @id, data: post_data, ip_address: ip_address)

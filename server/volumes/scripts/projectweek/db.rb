@@ -113,8 +113,4 @@ module Database
             Judgment.where(student_id: student_id, challenge_id: challenge_id).first
         end
     end
-
-    def self.find_judgments(challenge_id:)
-        Judgment.where(challenge_id: challenge_id)
-    end
 end

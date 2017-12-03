@@ -2,6 +2,8 @@ require 'pathname'
 
 
 module TypeChecking
+  class TypeError < StandardError; end
+
   class Type
     def ===(value)
       abort 'Not implemented'
@@ -401,7 +403,7 @@ inspect: #{value.inspect}
 
 #{caller_locations.join("\n")}
 END
-          abort
+          raise TypeError
         end
       end
     end
