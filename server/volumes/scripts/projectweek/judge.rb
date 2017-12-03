@@ -9,8 +9,11 @@ module Judge
         submission.transaction do
             submission.lock!
 
-            if submission.judged
+            if submission.judged?
                 already_judged = true
+            else
+                submission.judging!
+                submission.save!
             end
         end
 
@@ -62,7 +65,7 @@ module Judge
                 end
             end
 
-            submission.judged = true
+            submission.judged!
             submission.save!
         end
     end

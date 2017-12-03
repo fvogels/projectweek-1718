@@ -5,6 +5,7 @@ CREATE DATABASE projectweek;
 \c projectweek;
 
 
+CREATE TYPE submission_status AS ENUM('unjudged', 'judging', 'judged');
 
 CREATE TABLE students (
   student_id     CHAR(8) NOT NULL,
@@ -18,7 +19,7 @@ CREATE TABLE students (
 CREATE TABLE submissions (
   submission_id  SERIAL NOT NULL,
   data           TEXT NOT NULL,
-  judged         BOOLEAN NOT NULL,
+  status         submission_status NOT NULL,
   student_id     CHAR(8) REFERENCES students(student_id),
   challenge_id   INTEGER NOT NULL,
   timestamp      TIMESTAMP NOT NULL,

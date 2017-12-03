@@ -28,6 +28,7 @@ module Database
 
   class Submission < ActiveRecord::Base
     belongs_to :student
+    enum status: { unjudged: 'unjudged', judging: 'judging', judged: 'judged' }
 
     def to_hash
       { data: self.data, timestamp: self.timestamp }
@@ -36,6 +37,7 @@ module Database
 
   class Judgment < ActiveRecord::Base
     belongs_to :student
+
   end
 
   #
@@ -94,7 +96,7 @@ module Database
     
     logger.info('Database') { "Adding submission for student #{student_id}, challenge #{challenge_id}, data #{data}, ip #{ip_address}" }
 
-    Submission.create(student_id: student_id, challenge_id: challenge_id, data: data.to_json, timestamp: timestamp, ip_address: ip_address, judged: false)
+    Submission.create(student_id: student_id, challenge_id: challenge_id, data: data.to_json, timestamp: timestamp, ip_address: ip_address, status: :unjudged)
   end
 
   def self.find_submissions(student_id:, challenge_id:)
@@ -102,7 +104,7 @@ module Database
   end
 
   def self.find_unjudged_submissions
-    Submission.where(judged: false).order(:timestamp)
+    Submission.where(status: :unjudged).order(:timestamp)
   end
 
   def self.find_judgment(student_id:, challenge_id:)
