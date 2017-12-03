@@ -15,6 +15,7 @@ module Judge
     def self.judge(submission)
         log_info "Judging submission #{submission.submission_id} (challenge #{submission.challenge_id}, student #{submission.student_id})"
         already_judged = false
+        rescore = false
 
         submission.transaction do
             submission.lock!
@@ -65,15 +66,12 @@ module Judge
                             old_judgment.save!
 
                             rescore = true
-                        else
-                            # Current judgment is worse than old one; ignore it
-                            rescore = false
                         end
                     end
-                    
-                    if rescore
-                        # recompute score
-                    end
+                end
+
+                if rescore
+                    challenge.recompute_scores
                 end
 
                 submission.judged!

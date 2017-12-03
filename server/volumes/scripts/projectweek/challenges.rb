@@ -9,6 +9,7 @@ require 'projectweek/challenges/restrictions'
 require 'projectweek/challenges/inputs'
 require 'projectweek/challenges/judging'
 require 'projectweek/challenges/description'
+require 'projectweek/challenges/scoring'
 
 
 module Challenges
@@ -17,6 +18,9 @@ module Challenges
     class Failure < StandardError; end
 
     class Challenge
+        include Challenges::Scoring::Split
+        include Challenges::Description::Markdown
+
         def initialize(directory:, path:)
             @directory = directory
             @path = path
@@ -33,12 +37,6 @@ module Challenges
         # Gets/sets id
         def id(x = nil)
             @id = @id || hash(x)
-        end
-
-        # Returns description of challenge
-        def description
-            # Default implementation reads description from file
-            Description.markdown((@directory + 'description.md').read)
         end
 
         # Respond to get request
@@ -110,7 +108,7 @@ module Challenges
         end
 
         def test
-            # NOP
+            # Empty by default
         end
 
         def fail
