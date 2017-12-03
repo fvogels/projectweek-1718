@@ -4,7 +4,8 @@ ENV PROJECTWEEK_ROOT /volumes
 ENV PROJECTWEEK_SCRIPTS ${PROJECTWEEK_ROOT}/scripts
 ENV PROJECTWEEK_CHALLENGES ${PROJECTWEEK_ROOT}/challenges
 ENV PROJECTWEEK_STATIC ${PROJECTWEEK_ROOT}/static
+ENV PROJECTWEEK_LOGS ${PROJECTWEEK_ROOT}/logs
 
-VOLUME [ "/volumes/scripts", "/volumes/challenges", "/volumes/static" ]
+VOLUME [ "/volumes/scripts", "/volumes/challenges", "/volumes/static", "/volumes/logs" ]
 EXPOSE 4567
 ENV RUBYLIB ${PROJECTWEEK_SCRIPTS}:${RUBYLIB}
