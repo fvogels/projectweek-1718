@@ -34,35 +34,28 @@ module Judge
                 challenge_id = submission.challenge_id
                 challenge = Challenges.find_challenge_by_id challenge_id
 
-                # Get type of judgments
-                judgment_type = challenge.judgment_type
-
                 # Judge submission
                 challenge_inputs = challenge.inputs
                 inputs_hash = challenge_inputs.parse submission.data
-                current_judgment = challenge.judge(**inputs_hash)
+                current_judgment_json = challenge.judge(**inputs_hash)
 
                 # Fetch old judgment from database
                 old_judgment = Database.find_judgment(student_id: submission.student_id, challenge_id: submission.challenge_id)
-                old_judgment_data = old_judgment.data
                 
                 old_judgment.transaction do
                     old_judgment.lock!
 
-                    if not old_judgment_data
+                    if not old_judgment.data
                         # No old judgment data
-                        old_judgment.data = judgment_type.stringify current_judgment
+                        old_judgment.data = current_judgment_json
                         old_judgment.save!
                         rescore = true
                     else
-                        # Parse old judgment
-                        parsed_old = judgment_type.parse(old_judgment.data)
-
                         # Compare old with current
-                        if judgment_type.compare(current_judgment, parsed_old) > 0
+                        if challenge.better?(current_judgment_json, old_judgment.data)
                             # Current judgment is better than the old one
                             # Overwrite old with current
-                            old_judgment.data = judgment_type.stringify current_judgment
+                            old_judgment.data = current_judgment_json
                             old_judgment.save!
 
                             rescore = true

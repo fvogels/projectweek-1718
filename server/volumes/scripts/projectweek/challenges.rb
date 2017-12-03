@@ -20,12 +20,12 @@ module Challenges
     class Challenge
         include Challenges::Scoring::Split
         include Challenges::Description::Markdown
+        include Challenges::Judging::IntegerJudgment
 
         def initialize(directory:, path:)
             @directory = directory
             @path = path
             @submission_restriction = SubmissionRestrictions::TimeBetweenSubmissions.new(60)
-            @judgment_type = Challenges::Judging::Types::Integer.new
         end
 
         def hash(x)

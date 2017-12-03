@@ -71,8 +71,8 @@ class ChallengeInputDefinitionTests < Test::Unit::TestCase
 
         inputs = context.build
 
-        assert(inputs.validate('{"x": "5"}'))
-        assert(!inputs.validate('{"x": "f"}'))
+        assert(inputs.validate( {'x' => '5'} ))
+        assert(!inputs.validate( {'x' => 'f'} ))
     end
 
     def test_missing_variables
@@ -85,8 +85,8 @@ class ChallengeInputDefinitionTests < Test::Unit::TestCase
 
         inputs = context.build
 
-        assert(!inputs.validate('{ "x": "1" }'))
-        assert(!inputs.validate('{ "y": "1" }'))
+        assert(!inputs.validate({ "x" => "1" }))
+        assert(!inputs.validate({ "y" => "1" }))
     end
 
     def test_superfluous_variables
@@ -99,20 +99,7 @@ class ChallengeInputDefinitionTests < Test::Unit::TestCase
 
         inputs = context.build
 
-        assert(!inputs.validate('{ "x": "1", "y": "2", "z": "3" }'))
-    end
-
-    def test_invalid_json
-        context = Challenges::InputsContext.new
-        
-        context.instance_eval do
-            text :x
-            text :y
-        end
-
-        inputs = context.build
-
-        assert(!inputs.validate('xyz'))
+        assert(!inputs.validate({ "x" => "1", "y" => "2", "z" => "3" }))
     end
 
     def test_parsing
@@ -126,7 +113,7 @@ class ChallengeInputDefinitionTests < Test::Unit::TestCase
 
         inputs = context.build
 
-        data = '{ "a": "1", "b": "xyz", "c": ".+" }'
+        data = { "a" => "1", "b" => "xyz", "c" => ".+" }
         hash = inputs.parse data
 
         assert(Hash === hash)

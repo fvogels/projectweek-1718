@@ -18,7 +18,7 @@ CREATE TABLE students (
 
 CREATE TABLE submissions (
   submission_id  SERIAL NOT NULL,
-  data           TEXT NOT NULL,
+  data           JSON NOT NULL,
   status         submission_status NOT NULL,
   student_id     CHAR(8) REFERENCES students(student_id),
   challenge_id   INTEGER NOT NULL,
@@ -31,7 +31,7 @@ CREATE TABLE judgments (
   judgment_id    SERIAL NOT NULL,
   student_id     CHAR(8) REFERENCES students(student_id),
   challenge_id   INTEGER NOT NULL,
-  data           TEXT,
+  data           JSON,
   score          INTEGER,
   PRIMARY KEY    (judgment_id),
   CONSTRAINT unique_judgment UNIQUE(student_id, challenge_id)

@@ -1,4 +1,3 @@
-require 'json'
 require 'set'
 
 
@@ -137,17 +136,14 @@ module Challenges
             inputs = @inputs.values.map { |input| input.to_hash }
         end
 
-        def validate(str)
+        def validate(json)
             typecheck do
-                assert str: string
+                assert json: hash
             end
 
             begin
-                # Parse string
-                hash = JSON.parse str
-
                 # Check if all inputs are given
-                actual_variables = Set.new(hash.keys)
+                actual_variables = Set.new(json.keys)
                 expected_variables = Set.new(@inputs.keys)
 
                 if actual_variables != expected_variables
@@ -155,7 +151,7 @@ module Challenges
                 else
                     # Check if all inputs are valid according to their corresponding types
                     actual_variables.all? do |variable|
-                        @inputs[variable].type.validate(hash[variable])
+                        @inputs[variable].type.validate(json[variable])
                     end
                 end
 
@@ -164,13 +160,13 @@ module Challenges
             end
         end
 
-        def parse(str)
+        def parse(json)
             typecheck do
-                assert str: string
+                assert json: hash
             end
 
             Hash[
-                JSON.parse(str).map do |variable, value_string|
+                json.map do |variable, value_string|
                     [variable.to_sym, @inputs[variable].type.parse(value_string)]
                 end
             ]
