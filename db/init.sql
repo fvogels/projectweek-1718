@@ -18,7 +18,7 @@ CREATE TABLE students (
 CREATE TABLE submissions (
   submission_id  SERIAL NOT NULL,
   data           TEXT NOT NULL,
-  judgment       TEXT,
+  judged         BOOLEAN NOT NULL,
   student_id     CHAR(8) REFERENCES students(student_id),
   challenge_id   INTEGER NOT NULL,
   timestamp      TIMESTAMP NOT NULL,
@@ -26,5 +26,14 @@ CREATE TABLE submissions (
   PRIMARY KEY    (submission_id)
 );
 
+CREATE TABLE judgments (
+  judgment_id    SERIAL NOT NULL,
+  student_id     CHAR(8) REFERENCES students(student_id),
+  challenge_id   INTEGER NOT NULL,
+  data           TEXT,
+  score          INTEGER,
+  PRIMARY KEY    (judgment_id),
+  CONSTRAINT unique_judgment UNIQUE(student_id, challenge_id)
+);
 
 INSERT INTO students VALUES ('r1234567', 'Boaty', 'McBoatface', 'A', 'A');

@@ -40,7 +40,7 @@ end
 
 module MiscHelpers
     def post_data
-        JSON.parse(request.body.read)
+        request.body.read
     end
 
     def log_info(message)
@@ -147,10 +147,11 @@ namespace '/api/v1' do
             log_info "POST challenge #{path_string} by #{student_id}"
 
             challenge = find_challenge(path: path_string.split('/'))
-            post_check_messages = challenge.post_check(student_id: student_id)
+            submitted_data = post_data
+            post_check_messages = challenge.post_check(student_id: student_id, data: submitted_data)
 
             if post_check_messages.empty?
-                challenge.post(student_id: student_id, post_data: post_data, ip_address: ip_address)
+                challenge.post(student_id: student_id, post_data: submitted_data, ip_address: ip_address)
 
                 { status: 'ok', messages: [ 'Goed ontvangen. Je inzending zal binnenkort beoordeeld worden.' ] }.to_json
             else

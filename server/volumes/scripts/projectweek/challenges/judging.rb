@@ -1,9 +1,44 @@
 require 'brainfuck'
+require 'typecheck'
 
 
 module Challenges
     module Judging
+        module Types
+            class Integer
+                def parse(str)
+                    typecheck do
+                        assert str: string
+                    end
+
+                    str.to_i
+                end
+
+                def stringify(n)
+                    typecheck do
+                        assert n: integer
+                    end
+
+                    n.to_s
+                end
+
+                def compare(x, y)
+                    x <=> y
+                end
+            end
+
+            class Context
+                def integer
+                    Integer.new
+                end
+            end
+        end
+
         def self.regex(regex:, positive_matches:, negative_matches:, success: 1, failure: 0)
+            typecheck do
+                assert regex: regular_expression, positive_matches: array(string), negative_matches: array(string)
+            end
+
             positive_matches.each do |positive_match|
                 if regex !~ positive_match
                     Log.debug "#{regex.inspect} should match '#{positive_match}'"

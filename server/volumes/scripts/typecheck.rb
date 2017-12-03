@@ -227,6 +227,10 @@ module TypeChecking
       end
     end
 
+    def regular_expression
+      of_class(Regexp)
+    end
+
     def integer
       of_class(Integer)
     end
@@ -289,6 +293,10 @@ module TypeChecking
 
     def bool
       value(true) | value(false)
+    end
+
+    def hash
+      of_class Hash
     end
       
     def pathname

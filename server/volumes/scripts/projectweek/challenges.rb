@@ -21,6 +21,7 @@ module Challenges
             @directory = directory
             @path = path
             @submission_restriction = SubmissionRestrictions::TimeBetweenSubmissions.new(60)
+            @judgment_type = Challenges::Judging::Types::Integer.new
         end
 
         def hash(x)
@@ -29,12 +30,14 @@ module Challenges
 
         attr_reader :path, :directory
 
+        # Gets/sets id
         def id(x = nil)
             @id = @id || hash(x)
         end
 
-        # Default implementation reads description from file
+        # Returns description of challenge
         def description
+            # Default implementation reads description from file
             Description.markdown((@directory + 'description.md').read)
         end
 
@@ -48,24 +51,48 @@ module Challenges
         end
 
         # Performed before accepting post request to verify if the restrictions are not violated (e.g. submission limit)
-        def post_check(student_id:)
+        def post_check(student_id:, data:)
+            messages = []
+
+            unless @inputs.validate data
+                messages << "Ongeldige inzendingsdata"
+            end
+
             past_submissions = self.past_submissions(student_id)
             restriction = @submission_restriction
+            messages += restriction.verify(past_submissions)
 
-            restriction.verify(past_submissions)
+            messages
         end
 
-        # Respond to post request
+        # Respond to post request; called after post_check verified input
         def post(student_id:, post_data:, ip_address:)
+            typecheck do
+                assert student_id: string, post_data: string, ip_address: string
+            end
+
             Database.add_submission(student_id: student_id, challenge_id: @id, data: post_data, ip_address: ip_address)
             
             { status: 'ok' }.to_json
         end
 
         def inputs(&block)
-            context = InputsContext.new
-            context.instance_eval(&block)
-            @inputs = context.build
+            if block_given?
+                context = InputsContext.new
+                context.instance_eval(&block)
+                @inputs = context.build
+            else
+                @inputs
+            end
+        end
+
+        def judgment_type(&block)
+            if block_given?
+                context = Challenges::Judging::Types::Context.new
+                @judgment_type = context.instance_eval(&block)
+            else
+                @judgment_type
+            end
         end
 
         def has_inputs?
@@ -106,6 +133,10 @@ module Challenges
     end
 
     def self.find_challenge(*path)
+        typecheck do
+            assert path: array(string)
+        end
+
         directory = challenge_directory(*path)
         file_path = directory + 'challenge.rb'
 

@@ -1,13 +1,31 @@
+require 'json'
+require 'set'
+
+
 module Challenges
     module InputTypes
-        class Text
+        class Base; end
+
+        class Text < Base
             def initialize(regex_string: '')
                 @regex_string = regex_string
                 @regex = Regexp.new regex_string
             end
     
             def validate(s)
+                typecheck do
+                    assert s: string
+                end
+
                 @regex =~ s
+            end
+
+            def parse(s)
+                typecheck do
+                    assert s: string
+                end
+
+                s
             end
     
             def to_hash
@@ -18,14 +36,26 @@ module Challenges
             end
         end
 
-        class Integer
+        class Integer < Base
             def initialize
-                @regex_string = '-?\d+'
+                @regex_string = '^-?\d+$'
                 @regex = Regexp.new @regex_string
             end
     
             def validate(s)
+                typecheck do
+                    assert s: string
+                end
+
                 @regex =~ s
+            end
+
+            def parse(s)
+                typecheck do
+                    assert s: string
+                end
+
+                s.to_i
             end
     
             def to_hash
@@ -36,21 +66,33 @@ module Challenges
             end
         end
 
-        class Regex
+        class Regex < Base
             def initialize(max_size: 20)
                 @max_size = max_size
             end
     
             def validate(s)
+                typecheck do
+                    assert s: string
+                end
+
                 begin
                     # Check if we can create a regex from s
                     Regexp.new s
 
                     s.size <= @max_size
-                rescue SyntaxError
+                rescue StandardError
                     false
                 end
                 
+            end
+            
+            def parse(s)
+                typecheck do
+                    assert s: string
+                end
+
+                Regexp.new s
             end
     
             def to_hash
@@ -64,30 +106,78 @@ module Challenges
     
     class Input
         def initialize(variable, input_type)
-            @variable = variable
-            @input_type = input_type
+            typecheck do
+                assert(variable: string | symbol, input_type: of_class(InputTypes::Base))
+            end
+
+            @variable = variable.to_s
+            @type = input_type
         end
 
         def to_hash
             {
                 variable: @variable,
-                validator: @input_type.to_hash
+                validator: @type.to_hash
             }
         end
 
-        attr_reader :variable
+        attr_reader :variable, :type
     end
 
     class InputDefinitions
         def initialize(inputs)
-            @inputs = inputs
+            @inputs = Hash[
+                inputs.map do |input|
+                    [ input.variable, input ]
+                end
+            ]
         end
 
         def to_hash
-            inputs = @inputs.map { |input| input.to_hash }
+            inputs = @inputs.values.map { |input| input.to_hash }
+        end
+
+        def validate(str)
+            typecheck do
+                assert str: string
+            end
+
+            begin
+                # Parse string
+                hash = JSON.parse str
+
+                # Check if all inputs are given
+                actual_variables = Set.new(hash.keys)
+                expected_variables = Set.new(@inputs.keys)
+
+                if actual_variables != expected_variables
+                    false
+                else
+                    # Check if all inputs are valid according to their corresponding types
+                    actual_variables.all? do |variable|
+                        @inputs[variable].type.validate(hash[variable])
+                    end
+                end
+
+            rescue StandardError
+                false
+            end
+        end
+
+        def parse(str)
+            typecheck do
+                assert str: string
+            end
+
+            Hash[
+                JSON.parse(str).map do |variable, value_string|
+                    [variable.to_sym, @inputs[variable].type.parse(value_string)]
+                end
+            ]
         end
     end
 
+    # Used in challenge.rb files to define inputs
     class InputsContext
         def initialize
             @inputs = []

@@ -32,18 +32,11 @@ module Database
     def to_hash
       { data: self.data, timestamp: self.timestamp }
     end
-
-    def judge(judgment)
-      self.judgment = judgment
-      self.save!
-    end
-
-    def unjudge
-      self.judgment = nil
-      self.save!
-    end
   end
 
+  class Judgment < ActiveRecord::Base
+    belongs_to :student
+  end
 
   #
   # Error classes
@@ -95,9 +88,13 @@ module Database
   end
 
   def self.add_submission(student_id:, challenge_id:, data:, ip_address:, timestamp: DateTime.now)
+    typecheck do
+      assert student_id: string, challenge_id: integer, data: hash, ip_address: string, timestamp: of_class(DateTime)
+    end
+    
     logger.info('Database') { "Adding submission for student #{student_id}, challenge #{challenge_id}, data #{data}, ip #{ip_address}" }
 
-    Submission.create(student_id: student_id, challenge_id: challenge_id, data: data.to_json, timestamp: timestamp, ip_address: ip_address)
+    Submission.create(student_id: student_id, challenge_id: challenge_id, data: data.to_json, timestamp: timestamp, ip_address: ip_address, judged: false)
   end
 
   def self.find_submissions(student_id:, challenge_id:)
@@ -105,6 +102,14 @@ module Database
   end
 
   def self.find_unjudged_submissions
-    Submission.where(judgment: nil).order(:timestamp)
+    Submission.where(judged: false).order(:timestamp)
+  end
+
+  def self.find_judgment(student_id:, challenge_id:)
+    begin
+      Judgment.create(student_id: student_id, challenge_id: challenge_id)
+    rescue ActiveRecord::RecordNotUnique
+      Judgment.where(student_id: student_id, challenge_id: challenge_id).first
+    end
   end
 end
