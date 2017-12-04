@@ -21,6 +21,8 @@ interface IState
 
 export default class ChallengeOverview extends React.Component<IProps, IState>
 {
+    private timerId : NodeJS.Timer | null;
+
     constructor(props : any)
     {
         super(props);
@@ -30,7 +32,26 @@ export default class ChallengeOverview extends React.Component<IProps, IState>
 
     componentDidMount() : void
     {
-        this.fetchData(); 
+        this.fetchData();
+        this.startTimer();
+    }
+
+    private startTimer() : void
+    {
+        this.timerId = setInterval( () => this.onTick(), 60 * 1000 );
+    }
+
+    private onTick() : void
+    {
+        if ( this.timerId )
+        {
+            this.fetchData();
+        }
+    }
+
+    componentWillUnmount()
+    {
+        clearInterval(this.timerId);
     }
 
     private async fetchData() : Promise<void>
