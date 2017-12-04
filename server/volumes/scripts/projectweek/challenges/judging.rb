@@ -5,6 +5,25 @@ require 'typecheck'
 module Challenges
     module Judging
         # Mixin
+        module BoolJudgment
+            def better?(x, y)
+                typecheck do
+                    assert x: bool, y: bool
+                end
+
+                x && !y
+            end
+
+            def is_correct?(data)
+                typecheck do
+                    assert data: bool
+                end
+
+                data
+            end
+        end
+
+        # Mixin
         module IntegerJudgment
             def better?(x, y)
                 typecheck do
