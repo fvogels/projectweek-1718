@@ -1,18 +1,9 @@
-extend Challenges::Judging::BoolJudgment
-
 id 'regex7'
 
-inputs do
-    regex :regex
-end
-
-def judge(regex:)
-    Challenges::Judging.regex(
-        regex: regex,
-        positive_matches: [ '', 'x', ' 4', '1 2 3 4 5' ],
-        negative_matches: [ ' ', '1   ', 'tralala ', "    foo\n", "rudi!!\t" ]
-    )
-end
+extend Challenges::Templates.regex(
+    positive_matches: [ '', 'x', ' 4', '1 2 3 4 5' ],
+    negative_matches: [ ' ', '1   ', 'tralala ', "    foo\n", "rudi!!\t" ]
+)
 
 def test
     unless judge(regex: /(\A\z)|(\S\z)/) == success

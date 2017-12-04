@@ -1,18 +1,9 @@
-extend Challenges::Judging::BoolJudgment
-
 id 'regex3'
 
-inputs do
-    regex :regex
-end
-
-def judge(regex:)
-    Challenges::Judging.regex(
-        regex: regex,
-        positive_matches: [ 'aa', 'a a', 'axa', 'xaxax', 'qqqaaaa' ],
-        negative_matches: [ '', 'a', 'xx' ]
-    )
-end
+extend Challenges::Templates.regex(
+    positive_matches: [ 'aa', 'a a', 'axa', 'xaxax', 'qqqaaaa' ],
+    negative_matches: [ '', 'a', 'xx' ]
+)
 
 def test
     unless judge(regex: /a.*a/) == success

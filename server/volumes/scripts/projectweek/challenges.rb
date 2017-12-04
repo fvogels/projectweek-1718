@@ -10,6 +10,7 @@ require 'projectweek/challenges/inputs'
 require 'projectweek/challenges/judging'
 require 'projectweek/challenges/description'
 require 'projectweek/challenges/scoring'
+require 'projectweek/challenges/templates'
 
 
 module Challenges
@@ -43,7 +44,7 @@ module Challenges
         def get(student_id:)
             {
                  description: description,
-                 inputs: @inputs.to_hash,
+                 inputs: inputs.to_hash,
                  pastSubmissions: past_submissions(student_id).map(&:to_hash)
             }.to_json
         end
@@ -56,7 +57,7 @@ module Challenges
 
             messages = []
 
-            unless @inputs.validate data
+            unless inputs.validate data
                 messages << "Ongeldige inzendingsdata"
             end
 
@@ -95,10 +96,6 @@ module Challenges
             else
                 @judgment_type
             end
-        end
-
-        def has_inputs?
-            @inputs
         end
 
         def restrictions(&block)

@@ -70,7 +70,6 @@ module Challenges
             success
         end
 
-
         class BrainfuckContext
             def initialize(code:, memory_size:)
                 @code = code

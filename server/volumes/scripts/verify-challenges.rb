@@ -65,7 +65,7 @@ def check_inputs
     $challenges.each do |challenge|
         log "  Checking #{challenge.path.join('/')}"
         
-        unless challenge.has_inputs?
+        unless challenge.inputs
             error "Missing inputs"
         end
     end

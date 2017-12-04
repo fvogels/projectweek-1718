@@ -1,0 +1,39 @@
+module Challenges
+    module Templates
+        def self.regex(positive_matches:, negative_matches:)
+            m = Module.new
+
+            source = <<-END
+                include Challenges::Judging::BoolJudgment
+
+                def inputs
+                    unless @inputs
+                        context = InputsContext.new
+
+                        context.instance_eval do
+                            regex :regex
+                        end
+
+                        @inputs = context.build
+                    end
+
+                    @inputs
+                end
+
+                def judge(regex:)
+                    Challenges::Judging.regex(
+                        regex: regex,
+                        positive_matches: #{positive_matches},
+                        negative_matches: #{negative_matches},
+                        success: true,
+                        failure: false
+                    )
+                end
+            END
+
+            m.module_eval source
+
+            m
+        end
+    end
+end

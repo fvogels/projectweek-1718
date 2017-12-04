@@ -1,18 +1,9 @@
-extend Challenges::Judging::BoolJudgment
-
 id 'backref3'
 
-inputs do
-    regex :regex
-end
-
-def judge(regex:)
-    Challenges::Judging.regex(
-        regex: regex,
-        positive_matches: [ '', ' ', 'x', '  ', 'qqqq', '4444444' ],
-        negative_matches: [ 'xa', ' 1', ' ffffff' ]
-    )
-end
+extend Challenges::Templates.regex(
+    positive_matches: [ '', ' ', 'x', '  ', 'qqqq', '4444444' ],
+    negative_matches: [ 'xa', ' 1', ' ffffff' ]
+)
 
 def test
     unless judge(regex: /^((.)\2*)?$/) == success
