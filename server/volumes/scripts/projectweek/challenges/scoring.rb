@@ -7,19 +7,19 @@ module Challenges
         module Split
             def recompute_scores
                 judgments = Database::Judgment.where(challenge_id: id).to_a
+
                 incorrect_judgments = judgments.select do |judgment|
-                    judgment.data == 0
+                    not is_correct?(judgment.data)
                 end
 
                 correct_judgments = judgments.select do |judgment|
-                    judgment.data == 1
+                    is_correct? judgment.data
                 end
 
                 incorrect_judgments.each do |incorrect_judgment|
                     incorrect_judgment.score = 0
                     incorrect_judgment.save!
                 end
-
                 
                 if correct_judgments.size > 0
                     score_for_each = (1000.0 / correct_judgments.size).floor

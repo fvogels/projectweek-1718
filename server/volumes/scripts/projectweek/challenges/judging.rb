@@ -7,7 +7,19 @@ module Challenges
         # Mixin
         module IntegerJudgment
             def better?(x, y)
+                typecheck do
+                    assert x: integer, y: integer
+                end
+
                 x > y
+            end
+
+            def is_correct?(data)
+                typecheck do
+                    assert data: integer
+                end
+
+                data == 1
             end
         end
 
