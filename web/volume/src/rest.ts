@@ -34,6 +34,7 @@ export namespace ChallengeOverview
     export interface IRawChallenge
     {
         readonly path : string;
+        readonly score : number | null;
     }
 
     export interface IRawOverview
@@ -49,6 +50,7 @@ export namespace ChallengeOverview
     export interface IChallenge extends IEntry
     {
         readonly path : Immutable.List<string>;
+        readonly score : number | null;
     }
 
     export interface ICategory extends IEntry
@@ -64,12 +66,14 @@ export namespace ChallengeOverview
     class Challenge extends Entry implements IChallenge
     {
         public readonly path : Immutable.List<string>;
+        public readonly score : number | null;
 
         constructor(rawChallenge : IRawChallenge)
         {
             super();
 
             this.path = Immutable.List<string>( rawChallenge.path.split('/') );
+            this.score = rawChallenge.score;
         }
 
         isCategory()
@@ -181,9 +185,8 @@ function parseInputs(rawInputs : IRawInput[]) : Immutable.List<IInput>
 
 function parseSubmission(rawSubmission : IRawSubmission) : ISubmission
 {
-    const { data: dataString, timestamp: timestampString } = rawSubmission;
+    const { data, timestamp: timestampString } = rawSubmission;
     const timestamp = new Date(timestampString);
-    const data = JSON.parse(dataString);
     
     return { data, timestamp };
 }
@@ -198,8 +201,6 @@ export async function getChallenge(path : string[]) : Promise<IChallenge> // TOD
     const url = getRestChallengeUrl(Immutable.List<string>(path));
     const rawChallengeString = await fetch(url);
     const rawChallenge : IRawChallenge = await rawChallengeString.json();
-
-    console.log(rawChallenge);
 
     const description = rawChallenge.description;
     const inputs = parseInputs( rawChallenge.inputs );

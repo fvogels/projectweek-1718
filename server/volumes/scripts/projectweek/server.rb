@@ -123,8 +123,19 @@ namespace '/api/v1' do
     get '/challenges' do
         challenges = Challenges.find_all_challenges
 
+        # Fetch scores in one go
+        scores = {}
+        judgments = Database::find_judgments_for_student(student_id: student_id).each do |judgment|
+            scores[judgment.challenge_id] = judgment.score
+        end
+
         { :challenges => challenges.map do |challenge|
-            { :path => challenge.path.join('/') }
+            judgment = Database.find_judgment(challenge_id: challenge.id, student_id: student_id)
+
+            { 
+                :path => challenge.path.join('/'),
+                :score => scores[challenge.id]
+            }
         end }.to_json
     end
 

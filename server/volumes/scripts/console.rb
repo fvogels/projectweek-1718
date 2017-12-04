@@ -20,4 +20,3 @@ def judge(s)
 end
 
 Judge.judge_all
-

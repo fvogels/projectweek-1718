@@ -32,11 +32,11 @@ export default class ChallengeTableView extends React.Component<IProps, IState>
     render() : JSX.Element
     {
         const challengeRows = this.props.challenges.toArray().sort( (c1, c2) => c1.path.last().localeCompare(c2.path.last())).map( (challenge) => {
-            const url = Rest.getHtmlChallengeUrl(challenge.path);
-
+            
             return (
                 <tr key={challenge.path.join("/")}>
-                    <td><Link to={url} className="challenge-link">{challenge.path.last()}</Link></td>
+                    {this.renderPathTableCell(challenge.path)}
+                    {this.renderScoreTableCell(challenge.score)}
                 </tr>
             );
         });
@@ -48,5 +48,26 @@ export default class ChallengeTableView extends React.Component<IProps, IState>
                 </tbody>
             </table>
         );
+    }
+
+    private renderPathTableCell(path : Immutable.List<string>) : JSX.Element
+    {
+        const url = Rest.getHtmlChallengeUrl(path);
+
+        return <td><Link to={url} className="challenge-link">{path.last()}</Link></td>;
+    }
+
+    private renderScoreTableCell(score : number | null) : JSX.Element
+    {
+        if ( score === null )
+        {
+            return <td />;
+        }
+        else
+        {
+            const className = score > 0 ? "correct" : "incorrect";
+
+            return <td className={className}>{score}</td>;
+        }
     }
 }
