@@ -15,12 +15,15 @@ def judge(regex:)
 end
 
 def test
-    unless judge(regex: /\d/) == 1
+    success = true
+    failure = false
+
+    unless judge(regex: /\d/) == success
         raise Failure
     end
 
     [ /\w/, /./ ].each do |regex|
-        unless judge(regex: regex) == 0
+        unless judge(regex: regex) == failure
             raise Failure, regex.inspect
         end
     end

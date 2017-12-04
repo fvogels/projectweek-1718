@@ -15,12 +15,15 @@ def judge(regex:)
 end
 
 def test
-    unless judge(regex: /a/) == 1
+    success = true
+    failure = false
+
+    unless judge(regex: /a/) == success
         raise Failure
     end
 
     [ /aa/, /x/ ].each do |regex|
-        unless judge(regex: regex) == 0
+        unless judge(regex: regex) == failure
             raise Failure
         end
     end

@@ -21,5 +21,8 @@ def judge(code:)
 end
 
 def test
-    raise Failure unless judge(code: '+>>,<,[>[->+>+<<]>>[-<<+>>]<<<<->>>[[-]<<<+>>>]<-<-]<.') == 1
+    success = true
+    failure = false
+
+    raise Failure unless judge(code: '+>>,<,[>[->+>+<<]>>[-<<+>>]<<<<->>>[[-]<<<+>>>]<-<-]<.') == success
 end

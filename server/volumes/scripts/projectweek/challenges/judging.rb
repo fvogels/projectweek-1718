@@ -42,21 +42,19 @@ module Challenges
             end
         end
 
-        def self.regex(regex:, positive_matches:, negative_matches:, success: 1, failure: 0)
+        def self.regex(regex:, positive_matches:, negative_matches:, success: true, failure: false)
             typecheck do
                 assert regex: regular_expression, positive_matches: array(string), negative_matches: array(string)
             end
 
             positive_matches.each do |positive_match|
                 if regex !~ positive_match
-                    Log.debug "#{regex.inspect} should match '#{positive_match}'"
                     return failure
                 end
             end
 
             negative_matches.each do |negative_match|
                 if regex =~ negative_match
-                    Log.debug "#{regex.inspect} should not match '#{negative_match}'"
                     return failure
                 end
             end
@@ -91,7 +89,7 @@ module Challenges
             end
         end
 
-        def self.brainfuck(code:, memory_size: 30000, success: 1, failure: 0, &block)
+        def self.brainfuck(code:, memory_size: 30000, success: true, failure: false, &block)
             context = BrainfuckContext.new(code: code, memory_size: memory_size)
             context.instance_eval(&block)
 

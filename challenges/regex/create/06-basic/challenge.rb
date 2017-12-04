@@ -15,12 +15,15 @@ def judge(regex:)
 end
 
 def test
-    unless judge(regex: /^.{5}$/) == 1
+    success = true
+    failure = false
+
+    unless judge(regex: /^.{5}$/) == success
         raise Failure
     end
 
     [ //, /.{5}/ ].each do |regex|
-        unless judge(regex: regex) == 0
+        unless judge(regex: regex) == failure
             raise Failure, regex.inspect
         end
     end

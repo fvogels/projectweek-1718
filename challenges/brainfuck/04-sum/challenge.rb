@@ -17,6 +17,9 @@ def judge(code:)
 end
 
 def test
-    raise Failure unless judge(code: ',>,<[>+<-]>.') == 1
-    raise Failure unless judge(code: '++++') == 0
+    success = true
+    failure = false
+
+    raise Failure unless judge(code: ',>,<[>+<-]>.') == success
+    raise Failure unless judge(code: '++++') == failure
 end
