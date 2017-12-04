@@ -189,20 +189,20 @@
     background: #44F;
     color: white;
     font-size: 1em;
-    font-variant: small-caps;    
-    position: relative;
-}
-
-.challenge-overview .category .challenge-counts {
-    position: absolute;
-    right: 0px;
-    top: 0px;
+    font-variant: small-caps;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-left: 0.25em;
 }
 
 .challenge-overview .category .challenge-counts .count {
     display: inline-block;
     min-width: 2em;
     text-align: center;
+    background: #88F;
+    margin: 2px;
+    font-weight: bold;
 }
 
 .challenge-overview .category > header:hover {
@@ -266,7 +266,7 @@
 
 .challenge-overview .refresh {
     text-align: center;
-    background: #BBB;
+    background: #AAF;
     padding: 0.1em;
     font-size: 1.2em;
     font-weight: bold;
