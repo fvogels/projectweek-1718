@@ -225,17 +225,22 @@
 }
 
 .challenge-overview .challenges tr {
-    text-align: center;
+    text-align: left;
 }
 
 .challenge-overview .challenges .challenge-link {
     display: block;
     text-decoration: none;
+    padding-left: 0.5em;
 }
 
 .challenge-overview .challenges .challenge-link:hover {
     background: #22F;
     color: white;
+}
+
+.challenge-overview .challenges .score {
+    text-align: center;
 }
 
 .challenge-overview .challenges .score.correct {
