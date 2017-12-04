@@ -1,3 +1,5 @@
+extend Challenges::Judging::BoolJudgment
+
 id 'keypad-decode4'
 
 inputs do
@@ -7,9 +9,5 @@ end
 def judge(text:)
     expected = 'akysxuqcbfagrurmgvmpqpwcdwyfjmaulmufxhgshftphgqgviezcfhyzbicqgwvscvxwnybedfchsybmejmrczroihsuimgdzbxtelflfnluyqoanghxpsenlvsetjmbihkseztgvqjfliodsqwmtozxeuuqljjcrouncotsyzebpttxocojbkxmnwdijhcokjqlkhnbrsmehpdgaedglvzsejzvtylixbwdhexhipnuuodmyzzigycdbbinrdpowcfsrrjsiaxnikhzukyeauatjgionhsymcbfyptpuvvyvbeqyomvxaugdoxbajbtawowdoicsnvyaitvcddublqnwfemlyksartctaljzxokpvfnktgwgekkwlfnbrqzrxlcjshtriuxfmrdfrrppbnaxuyvekxznmwyylwpwfdhschtpghimrjgkzdjvapalwpmmiezzxgqfooqpktwuzsqllrxejiqqdvfonunranqpthdaqjqkkwrjkzkkfabpvwlgvc'
 
-    if text == expected
-        1
-    else
-        0
-    end
+    text == expected
 end

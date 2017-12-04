@@ -1,3 +1,5 @@
+extend Challenges::Judging::BoolJudgment
+
 id 'keypad-decode1'
 
 inputs do
@@ -5,9 +7,5 @@ inputs do
 end
 
 def judge(text:)
-    if text.downcase == 'nokia'
-        1
-    else
-        0
-    end
+    text.downcase == 'nokia'
 end
