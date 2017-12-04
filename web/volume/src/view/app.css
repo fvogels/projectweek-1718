@@ -18,7 +18,7 @@
 }
 
 .sidebar {
-    width: 300px;
+    width: 350px;
     background: #DDF;
 }
 
@@ -190,6 +190,19 @@
     color: white;
     font-size: 1em;
     font-variant: small-caps;    
+    position: relative;
+}
+
+.challenge-overview .category .challenge-counts {
+    position: absolute;
+    right: 0px;
+    top: 0px;
+}
+
+.challenge-overview .category .challenge-counts .count {
+    display: inline-block;
+    min-width: 2em;
+    text-align: center;
 }
 
 .challenge-overview .category > header:hover {
