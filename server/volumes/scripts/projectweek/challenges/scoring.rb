@@ -20,11 +20,14 @@ module Challenges
                     incorrect_judgment.save!
                 end
 
-                score_for_each = (1000.0 / correct_judgments.size).floor
+                
+                if correct_judgments.size > 0
+                    score_for_each = (1000.0 / correct_judgments.size).floor
 
-                correct_judgments.each do |correct_judgment|
-                    correct_judgment.score = score_for_each
-                    correct_judgment.save!
+                    correct_judgments.each do |correct_judgment|
+                        correct_judgment.score = score_for_each
+                        correct_judgment.save!
+                    end
                 end
             end
         end

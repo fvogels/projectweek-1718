@@ -245,3 +245,15 @@
 .challenge-overview .challenges .score.incorrect {
     background: #FAA;
 }
+
+.challenge-overview .refresh {
+    text-align: center;
+    background: #BBB;
+    padding: 0.1em;
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+.challenge-overview .refresh:hover {
+    background: #999;
+}

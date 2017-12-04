@@ -37,7 +37,7 @@ export default class ChallengeOverview extends React.Component<IProps, IState>
     {
         const overview = await getChallengeOverview();
         
-        this.setState( { overview} );
+        this.setState( { overview } );
     }
 
     render() : JSX.Element
@@ -60,6 +60,7 @@ export default class ChallengeOverview extends React.Component<IProps, IState>
                         <h1>Challenges</h1>
                     </header>
                     <Collapse isOpened={!this.state.collapsed}>
+                        <div className="refresh" onClick={() => this.onRefresh()}>Refresh</div>
                         {children}
                     </Collapse>
                 </section>
@@ -72,5 +73,10 @@ export default class ChallengeOverview extends React.Component<IProps, IState>
         const collapsed = !this.state.collapsed;
         
         this.setState( {collapsed} );
+    }
+
+    private onRefresh() : void
+    {
+        this.fetchData();
     }
 }

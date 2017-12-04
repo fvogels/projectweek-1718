@@ -106,6 +106,10 @@ module Database
         Submission.where(status: :unjudged).order(:timestamp)
     end
 
+    def self.unjudge_all_submissions
+        Submission.all.update_all(:status => 'unjudged')
+    end
+
     def self.find_judgment(student_id:, challenge_id:)
         logger.info('Database') { "Fetching judgment for student #{student_id}, challenge #{challenge_id}" }
 
