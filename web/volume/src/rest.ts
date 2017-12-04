@@ -121,6 +121,7 @@ export namespace ChallengeOverview
     export interface ICategory extends IEntry
     {
         readonly children : Immutable.Map<string, IEntry>;
+        readonly challengeCount : number;
     }
 
     abstract class Entry implements IEntry
@@ -161,6 +162,25 @@ export namespace ChallengeOverview
         get children()
         {
             return this._children;
+        }
+
+        get challengeCount() : number
+        {
+            let count = 0;
+
+            for ( let entry of this._children.values() )
+            {
+                if ( entry instanceof Category )
+                {
+                    count += entry.challengeCount;
+                }
+                else if ( entry instanceof Challenge )
+                {
+                    count++;
+                }
+            }
+
+            return count;
         }
 
         addChallenge(rawChallenge : IRawChallenge) : void
