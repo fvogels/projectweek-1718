@@ -3,7 +3,7 @@ require 'dynamic'
 
 module Debug
     # Debug mode
-    DEBUG = Dynamic.create(false)
+    DEBUG = Dynamic.create(true) # TODO set on false
 
     def self.debug?
         DEBUG.value

@@ -4,6 +4,8 @@ require 'projectweek/judge'
 require 'json'
 
 
+
+
 $c = Challenges.find_challenge 'regex', 'create', '01-basic'
 
 Database::add_student(id: 'r0000000', fname: 'Jef', lname: 'K', password: '', silent: true)

@@ -107,6 +107,8 @@ module Database
     end
 
     def self.find_judgment(student_id:, challenge_id:)
+        logger.info('Database') { "Fetching judgment for student #{student_id}, challenge #{challenge_id}" }
+
         begin
             Judgment.create(student_id: student_id, challenge_id: challenge_id)
         rescue ActiveRecord::RecordNotUnique
@@ -116,5 +118,9 @@ module Database
 
     def self.find_judgments_for_student(student_id:)
         Judgment.where(student_id: student_id)
+    end
+
+    def self.find_unscored_challenge_ids
+        Judgment.where(score: nil).select(:challenge_id).distinct
     end
 end

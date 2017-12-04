@@ -130,8 +130,6 @@ namespace '/api/v1' do
         end
 
         { :challenges => challenges.map do |challenge|
-            judgment = Database.find_judgment(challenge_id: challenge.id, student_id: student_id)
-
             { 
                 :path => challenge.path.join('/'),
                 :score => scores[challenge.id]

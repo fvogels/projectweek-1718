@@ -4,7 +4,8 @@ require 'debugging'
 
 module Log    
     Settings::LOG_PATH.dirname.mkpath
-    @@logger = Logger.new(Settings::LOG_PATH, Settings::LOG_GENERATIONS, Settings::LOG_MAX_SIZE)
+    # @@logger = Logger.new(Settings::LOG_PATH, Settings::LOG_GENERATIONS, Settings::LOG_MAX_SIZE)
+    @@logger = Logger.new($stdout)
 
     def self.debug(message)
         Debug.if_debug do

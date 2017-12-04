@@ -237,3 +237,11 @@
     background: #22F;
     color: white;
 }
+
+.challenge-overview .challenges .score.correct {
+    background: #AFA;
+}
+
+.challenge-overview .challenges .score.incorrect {
+    background: #FAA;
+}

@@ -45,7 +45,7 @@ module Judge
 
                 # Fetch old judgment from database
                 old_judgment = Database.find_judgment(student_id: submission.student_id, challenge_id: submission.challenge_id)
-                
+
                 old_judgment.transaction do
                     old_judgment.lock!
 
@@ -85,5 +85,17 @@ module Judge
         Database.find_unjudged_submissions.each do |submission|
             judge submission
         end
+    end
+
+    def self.score_all
+        Database.find_unscored_challenge_ids.each do |challenge_id|
+            challenge = Challenges.find_challenge_by_id challenge_id
+            challenge.recompute_scores
+        end
+    end
+
+    def self.judge_and_score_all
+        judge_all
+        score_all
     end
 end
