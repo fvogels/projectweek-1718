@@ -15,9 +15,6 @@ def judge(regex:)
 end
 
 def test
-    success = true
-    failure = false
-
     unless judge(regex: /^((.)\2*)?$/) == success
         raise Failure
     end

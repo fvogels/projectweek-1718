@@ -21,6 +21,14 @@ module Challenges
 
                 data
             end
+
+            def success
+                true
+            end
+
+            def failure
+                false
+            end
         end
 
         # Mixin
