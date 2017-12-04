@@ -1,3 +1,5 @@
+extend Challenges::Judging::BoolJudgment
+
 id 'multiply'
 
 inputs do

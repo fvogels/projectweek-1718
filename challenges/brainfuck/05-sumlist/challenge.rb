@@ -1,3 +1,5 @@
+extend Challenges::Judging::BoolJudgment
+
 id 'sumlist'
 
 inputs do

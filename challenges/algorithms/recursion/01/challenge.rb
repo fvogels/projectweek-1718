@@ -1,9 +1,12 @@
+extend Challenges::Judging::BoolJudgment
+
 id 'recursion1'
 
 inputs do
-    brainfuck :code
+    text :text
 end
 
-def judge(password:)
+def judge(text:)
     # TODO
+    false
 end

@@ -1,3 +1,5 @@
+extend Challenges::Judging::BoolJudgment
+
 id 'backref2'
 
 inputs do

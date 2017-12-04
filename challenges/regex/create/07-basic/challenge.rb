@@ -1,3 +1,5 @@
+extend Challenges::Judging::BoolJudgment
+
 id 'regex7'
 
 inputs do
