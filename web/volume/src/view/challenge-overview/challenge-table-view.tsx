@@ -57,11 +57,11 @@ export default class ChallengeTableView extends React.Component<IProps, IState>
         return <td><Link to={url} className="challenge-link">{path.last()}</Link></td>;
     }
 
-    private renderScoreTableCell(score : number | null) : JSX.Element
+    private renderScoreTableCell(score : number | null) : JSX.Element | null
     {
         if ( score === null )
         {
-            return <td className="score" />;
+            return null;
         }
         else
         {

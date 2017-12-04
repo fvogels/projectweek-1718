@@ -4,29 +4,94 @@ import * as Validators from 'validators';
 import { IValidator } from 'validators';
 
 
-interface IRawChallenge
+export namespace Challenges
 {
-    readonly description : any;
-    readonly inputs : IRawInput[];
-    readonly pastSubmissions : IRawSubmission[];
-}
+    export interface IRawChallenge
+    {
+        readonly description : any;
+        readonly inputs : IRawInput[];
+        readonly pastSubmissions : IRawSubmission[];
+    }
+    
+    export interface IRawInput
+    {
+        readonly variable : string;
+        readonly validator : IRawValidator;
+    }
+    
+    export interface IRawValidator
+    {
+        readonly type : string;
+        readonly options : any;
+    }
+    
+    export interface IRawSubmission
+    {
+        readonly data : any;
+        readonly timestamp : string;
+    }
 
-interface IRawInput
-{
-    readonly variable : string;
-    readonly validator : IRawValidator;
-}
+    export interface IInput
+    {
+        readonly variable : string;
+        readonly validator : IValidator;
+        readonly value : string;
+    }
+    
+    export interface ISubmission
+    {
+        readonly timestamp : Date;
+        readonly data : any;
+    }
+    
+    export interface IChallenge
+    {
+        readonly description : any;
+        readonly inputs : Immutable.List<IInput>;
+        readonly pastSubmissions : Immutable.List<ISubmission>;
+    }
 
-interface IRawValidator
-{
-    readonly type : string;
-    readonly options : any;
-}
+    
+    function parseInput(data : any) : IInput
+    {
+        const { variable, validator: validatorData } = data;
+        const validator = Validators.parse(validatorData);
+        const value = '';
 
-interface IRawSubmission
-{
-    readonly data : any;
-    readonly timestamp : string;
+        return { variable, validator, value };
+    }
+
+    
+    function parseInputs(rawInputs : IRawInput[]) : Immutable.List<IInput>
+    {
+        return Immutable.List( rawInputs.map( parseInput ) );
+    }
+
+    function parseSubmission(rawSubmission : IRawSubmission) : ISubmission
+    {
+        const { data, timestamp: timestampString } = rawSubmission;
+        const timestamp = new Date(timestampString);
+        
+        return { data, timestamp };
+    }
+
+    function parseSubmissions(rawSubmissions : IRawSubmission[]) : Immutable.List<ISubmission>
+    {
+        return Immutable.List( rawSubmissions.map( parseSubmission ) );
+    }
+
+    export async function getChallenge(path : string[]) : Promise<IChallenge> // TODO: change path's type to List<string>
+    {
+        const url = getRestChallengeUrl(Immutable.List<string>(path));
+        const rawChallengeString = await fetch(url);
+        const rawChallenge : IRawChallenge = await rawChallengeString.json();
+    
+        const description = rawChallenge.description;
+        const inputs = parseInputs( rawChallenge.inputs );
+        const pastSubmissions = parseSubmissions( rawChallenge.pastSubmissions );
+    
+        return { description, inputs, pastSubmissions };
+    }
 }
 
 export namespace ChallengeOverview
@@ -136,7 +201,7 @@ export namespace ChallengeOverview
         }
     }
 
-    export function cook(rawChallenges : IRawChallenge[]) : ICategory
+    function cook(rawChallenges : IRawChallenge[]) : ICategory
     {
         const root = new Category();
 
@@ -147,99 +212,47 @@ export namespace ChallengeOverview
 
         return root;
     }
+
+    export async function getChallengeOverview() : Promise<ChallengeOverview.ICategory>
+    {
+        const url = `/api/v1/challenges`;
+        const rawChallengeOverviewString = await fetch(url);
+        const rawChallengeOverview : ChallengeOverview.IRawOverview = await rawChallengeOverviewString.json();
+        
+        return cook(rawChallengeOverview.challenges);
+    }
 }
 
-export interface IInput
+namespace PostChallenge
 {
-    readonly variable : string;
-    readonly validator : IValidator;
-    readonly value : string;
-}
-
-export interface ISubmission
-{
-    readonly timestamp : Date;
-    readonly data : any;
-}
-
-export interface IChallenge
-{
-    readonly description : any;
-    readonly inputs : Immutable.List<IInput>;
-    readonly pastSubmissions : Immutable.List<ISubmission>;
-}
-
-function parseInput(data : any) : IInput
-{
-    const { variable, validator: validatorData } = data;
-    const validator = Validators.parse(validatorData);
-    const value = '';
-
-    return { variable, validator, value };
-}
-
-function parseInputs(rawInputs : IRawInput[]) : Immutable.List<IInput>
-{
-    return Immutable.List( rawInputs.map( parseInput ) );
-}
-
-function parseSubmission(rawSubmission : IRawSubmission) : ISubmission
-{
-    const { data, timestamp: timestampString } = rawSubmission;
-    const timestamp = new Date(timestampString);
+    interface IRawPostChallengeResponse
+    {
+        status: "ok" | "nok";
+        messages : string[];
+    }
     
-    return { data, timestamp };
-}
-
-function parseSubmissions(rawSubmissions : IRawSubmission[]) : Immutable.List<ISubmission>
-{
-    return Immutable.List( rawSubmissions.map( parseSubmission ) );
-}
-
-export async function getChallenge(path : string[]) : Promise<IChallenge> // TODO: change path's type to List<string>
-{
-    const url = getRestChallengeUrl(Immutable.List<string>(path));
-    const rawChallengeString = await fetch(url);
-    const rawChallenge : IRawChallenge = await rawChallengeString.json();
-
-    const description = rawChallenge.description;
-    const inputs = parseInputs( rawChallenge.inputs );
-    const pastSubmissions = parseSubmissions( rawChallenge.pastSubmissions );
-
-    return { description, inputs, pastSubmissions };
-}
-
-
-interface IRawPostChallengeResponse
-{
-    status: "ok" | "nok";
-    messages : string[];
-}
-
-export async function postChallenge(path : string[], inputs : any) : Promise<Immutable.List<string>> // TODO: change path's type to List<string>
-{
-    const url = getRestChallengeUrl(Immutable.List<string>(path));
-    const method = 'POST';
-    const body = JSON.stringify(inputs);
-
-    const headers = new Headers();
-    headers.set('Accept', 'application/json');
-    headers.set('Content-Type', 'application/json');
+    export async function postChallenge(path : string[], inputs : any) : Promise<Immutable.List<string>> // TODO: change path's type to List<string>
+    {
+        const url = getRestChallengeUrl(Immutable.List<string>(path));
+        const method = 'POST';
+        const body = JSON.stringify(inputs);
     
-    const rawResponse = await fetch(url, { headers, method, body });
-    const response : IRawPostChallengeResponse = await rawResponse.json();
- 
-    return Immutable.List<string>(response.messages);
+        const headers = new Headers();
+        headers.set('Accept', 'application/json');
+        headers.set('Content-Type', 'application/json');
+        
+        const rawResponse = await fetch(url, { headers, method, body });
+        const response : IRawPostChallengeResponse = await rawResponse.json();
+     
+        return Immutable.List<string>(response.messages);
+    }
 }
 
-export async function getChallengeOverview() : Promise<ChallengeOverview.ICategory>
-{
-    const url = `/api/v1/challenges`;
-    const rawChallengeOverviewString = await fetch(url);
-    const rawChallengeOverview : ChallengeOverview.IRawOverview = await rawChallengeOverviewString.json();
-    
-    return ChallengeOverview.cook(rawChallengeOverview.challenges);
-}
+export type ISubmission = Challenges.ISubmission;
+export type IInput = Challenges.IInput;
+export const getChallenge = Challenges.getChallenge;
+export const getChallengeOverview = ChallengeOverview.getChallengeOverview;
+export const postChallenge = PostChallenge.postChallenge;
 
 export function getHtmlChallengeUrl(path : Immutable.List<string>) : string
 {
