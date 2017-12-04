@@ -138,5 +138,6 @@ export default class ChallengeScreen extends React.Component<IProps, IState>
 
         const feedback = await postChallenge(this.props.challengePath, inputs);
         this.setState( { feedback } );
+        this.fetchData( this.props.challengePath );
     }
 }
