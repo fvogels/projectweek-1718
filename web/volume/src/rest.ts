@@ -122,6 +122,7 @@ export namespace ChallengeOverview
     {
         readonly children : Immutable.Map<string, IEntry>;
         readonly challengeCount : number;
+        readonly solvedChallengeCount : number;
     }
 
     abstract class Entry implements IEntry
@@ -177,6 +178,28 @@ export namespace ChallengeOverview
                 else if ( entry instanceof Challenge )
                 {
                     count++;
+                }
+            }
+
+            return count;
+        }
+
+        get solvedChallengeCount() : number
+        {
+            let count = 0;
+            
+            for ( let entry of this._children.values() )
+            {
+                if ( entry instanceof Category )
+                {
+                    count += entry.solvedChallengeCount;
+                }
+                else if ( entry instanceof Challenge )
+                {
+                    if ( entry.score && entry.score > 0 )
+                    {
+                        count++;
+                    }
                 }
             }
 

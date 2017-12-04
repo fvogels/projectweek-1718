@@ -47,7 +47,7 @@ export default class CategoryView extends React.Component<IProps, IState>
         return (
             <section className="category">
                 <header onClick={() => this.toggleCollapse()}>
-                    <h1>{this.props.name} ({this.props.category.challengeCount})</h1>
+                    <h1>{this.props.name} ({this.props.category.solvedChallengeCount}/{this.props.category.challengeCount})</h1>
                 </header>
                 <Collapse isOpened={!this.state.collapsed}>
                     {subcategoryViews}
