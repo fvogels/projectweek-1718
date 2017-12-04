@@ -12,6 +12,7 @@ require 'projectweek/log'
 
 set :bind, '0.0.0.0'
 set :server, :thin
+set :environment, :development # TODO development test production
 enable :sessions
 
 

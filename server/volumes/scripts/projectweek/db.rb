@@ -121,6 +121,8 @@ module Database
     end
 
     def self.find_unscored_challenge_ids
-        Judgment.where(score: nil).select(:challenge_id).distinct
+        Judgment.where(score: nil).select(:challenge_id).distinct.map do |judgment|
+            judgment.challenge_id
+        end
     end
 end

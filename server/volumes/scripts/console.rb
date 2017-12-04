@@ -4,6 +4,10 @@ require 'projectweek/judge'
 require 'json'
 
 
+def refresh
+    Judge.judge_and_score_all
+end
+
 
 
 $c = Challenges.find_challenge 'regex', 'create', '01-basic'
@@ -21,4 +25,4 @@ def judge(s)
     Judge.judge(s)
 end
 
-Judge.judge_all
+refresh

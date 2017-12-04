@@ -166,8 +166,14 @@ module Challenges
     end
 
     def self.find_challenge_by_id(challenge_id)
-        find_all_challenges.find do |challenge|
+        result = find_all_challenges.find do |challenge|
             challenge.id == challenge_id
+        end
+
+        if result
+            result
+        else
+            raise ChallengeNotFoundError, "No challenge with id #{challenge_id}"
         end
     end
 
