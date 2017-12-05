@@ -1,4 +1,4 @@
-id 'backref3'
+id 'regex-date'
 
 extend Challenges::Templates.regex(
     positive_matches: [ '01/01/2000', '30/12/9999', '12/08/3497' ],
