@@ -22,4 +22,4 @@ class Solver
     end
 end
 
-puts Solver.new.count(40,10)
+puts Solver.new.count(30,8) * 0.1
