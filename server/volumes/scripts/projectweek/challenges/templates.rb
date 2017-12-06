@@ -35,5 +35,35 @@ module Challenges
 
             m
         end
+
+        def self.integer(expected:)
+            m = Module.new
+
+            source = <<-END
+                include Challenges::Judging::BoolJudgment
+
+                def inputs
+                    unless @inputs
+                        context = InputsContext.new
+
+                        context.instance_eval do
+                            integer :number
+                        end
+
+                        @inputs = context.build
+                    end
+
+                    @inputs
+                end
+
+                def judge(number:)
+                    number == #{expected}
+                end
+            END
+
+            m.module_eval source
+
+            m
+        end
     end
 end
