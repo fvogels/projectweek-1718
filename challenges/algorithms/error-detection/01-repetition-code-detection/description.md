@@ -66,4 +66,4 @@ Er zijn echter heel wat nadelen verbonden met deze aanpak:
 * Als de ontvanger de zender vraagt om bits opnieuw te verzenden, is dit verzoek weer onderhevig aan transmissiefouten. Hierdoor kan de verzender de verkeerde blokken doorsturen. Om dit te vermijden ga je dan hetzelfde foutdetectieprotocol moeten toepassen; zo blijven we bezig en sturen we [verzoeken om verzoeken te verzoeken](https://www.youtube.com/watch?v=n9o1E222iFQ)&hellip; of zoiets toch.
 
 Laten we deze problemen momenteel negeren en toch gebruik maken van repetition codes. Je ontvangt [deze bits](bits.txt). Van welke blokken zal je moeten vragen om ze opnieuw te verzenden?
-Geef je antwoord in als een lijst gesorteerde indices (bv. 5, 11, 18). Het eerste blok heeft index 0.
+Geef je antwoord in als een lijst indices (bv. 5, 11, 18). Het eerste blok heeft index 0.
