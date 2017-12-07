@@ -1,0 +1,98 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 10.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[      2565,         88]
+NotebookOptionsPosition[      2177,         70]
+NotebookOutlinePosition[      2523,         85]
+CellTagsIndexPosition[      2480,         82]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"factor", "[", 
+    RowBox[{"n_", "?", "IntegerQ"}], "]"}], ":=", 
+   RowBox[{"Association", "[", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"Rule", "@@", "#"}], ")"}], "&"}], "/@", 
+     RowBox[{"FactorInteger", "[", "n", "]"}]}], "]"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"factor", "[", 
+   RowBox[{"ns_", "?", "ListQ"}], "]"}], ":=", 
+  RowBox[{"Merge", "[", 
+   RowBox[{
+    RowBox[{"factor", "/@", "ns"}], ",", "Total"}], "]"}]}]}], "Input",
+ CellChangeTimes->{{3.72162288054704*^9, 3.7216229128892193`*^9}, {
+  3.72162331118836*^9, 3.721623370733742*^9}, {3.721623621878828*^9, 
+  3.7216236399410477`*^9}, {3.72162377488577*^9, 3.7216237960141234`*^9}}],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"count", "[", "ns_", "]"}], ":=", 
+  RowBox[{"Times", "@@", 
+   RowBox[{"(", 
+    RowBox[{
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"#", "+", "1"}], ")"}], "&"}], "/@", 
+     RowBox[{"Values", "[", 
+      RowBox[{"factor", "[", "ns", "]"}], "]"}]}], ")"}]}]}]], "Input",
+ CellChangeTimes->{{3.721623954028056*^9, 3.721624048643798*^9}}],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{"count", "[", 
+  RowBox[{"Range", "[", 
+   RowBox[{"1", ",", "100"}], "]"}], "]"}]], "Input",
+ CellChangeTimes->{{3.7216237829993134`*^9, 3.7216238120474267`*^9}, {
+  3.72162399701871*^9, 3.7216240019091325`*^9}, {3.721624058445588*^9, 
+  3.721624072530072*^9}}],
+
+Cell[BoxData["78002501713920000"], "Output",
+ CellChangeTimes->{{3.72162380121741*^9, 3.721623812631651*^9}, {
+  3.7216240022517214`*^9, 3.7216240729100447`*^9}}]
+}, Open  ]]
+},
+WindowSize->{767, 872},
+WindowMargins->{{Automatic, 568}, {Automatic, 65}},
+FrontEndVersion->"10.0 for Microsoft Windows (64-bit) (December 4, 2014)",
+StyleDefinitions->"Default.nb"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[558, 20, 747, 20, 52, "Input"],
+Cell[1308, 42, 378, 11, 31, "Input"],
+Cell[CellGroupData[{
+Cell[1711, 57, 285, 6, 31, "Input"],
+Cell[1999, 65, 162, 2, 31, "Output"]
+}, Open  ]]
+}
+]
+*)
+
+(* End of internal cache information *)
+

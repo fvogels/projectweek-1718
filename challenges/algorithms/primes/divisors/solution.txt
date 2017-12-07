@@ -1,0 +1,6 @@
+factor[n_?IntegerQ]:=Association[(Rule@@#)&/@FactorInteger[n]];
+factor[ns_?ListQ]:=Merge[factor/@ns,Total]
+count[ns_]:=Times@@((#+1)&/@Values[factor[ns]])
+
+In[29]:= count[Range[1,100]]
+Out[29]= 78002501713920000
