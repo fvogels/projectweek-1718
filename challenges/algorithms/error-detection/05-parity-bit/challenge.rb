@@ -1,9 +1,3 @@
-id 'repcode-correction'
+id 'parity'
 
-inputs do
-    text :bits
-end
-
-def judge(bits:)
-    bits == "100001001100000?????"
-end
+extend Challenges::Templates.text(expected: "100001001100000?????", variable: :bits)
