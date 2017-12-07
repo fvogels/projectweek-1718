@@ -65,5 +65,35 @@ module Challenges
 
             m
         end
+
+        def self.text(expected:, variable: 'text')
+            m = Module.new
+
+            source = <<-END
+                include Challenges::Judging::BoolJudgment
+
+                def inputs
+                    unless @inputs
+                        context = InputsContext.new
+
+                        context.instance_eval do
+                            text :#{variable}
+                        end
+
+                        @inputs = context.build
+                    end
+
+                    @inputs
+                end
+
+                def judge(#{variable}:)
+                    #{variable} == "#{expected}"
+                end
+            END
+
+            m.module_eval source
+
+            m
+        end
     end
 end
