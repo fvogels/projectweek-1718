@@ -66,7 +66,7 @@ module Challenges
             m
         end
 
-        def self.text(expected:, variable: 'text')
+        def self.text(expected:, variable: 'text', case_sensitive: true)
             m = Module.new
 
             source = <<-END
@@ -87,7 +87,11 @@ module Challenges
                 end
 
                 def judge(#{variable}:)
-                    #{variable} == "#{expected}"
+                    if case_sensitive
+                        #{variable} == "#{expected}"
+                    else
+                        #{variable}.downcase == "#{expected}".downcase
+                    end
                 end
             END
 
