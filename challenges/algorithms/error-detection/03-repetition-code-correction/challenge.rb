@@ -5,5 +5,5 @@ inputs do
 end
 
 def judge(bits:)
-    # TODO
+    bits == '11110110001011100001'
 end

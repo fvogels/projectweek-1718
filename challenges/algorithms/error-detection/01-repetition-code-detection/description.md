@@ -13,7 +13,7 @@ Het principe is als volgt: stel dat je 20 bits wil doorsturen:
 10111001010110101010
 ```
 
- Je verdeelt deze blokken in 4 blokken van 5 bits:
+Je verdeelt deze blokken in 4 blokken van 5 bits:
  
 ```
 10111
@@ -22,7 +22,8 @@ Het principe is als volgt: stel dat je 20 bits wil doorsturen:
 01010
 ```
 
- Elk blok stuur je twee maal na elkaar door:
+(We schrijven de bits op aparte regels voor de duidelijkheid, maar voor een computer zijn dit 20 op elkaar volgende bits.)
+Elk blok stuur je twee maal na elkaar door:
 
 ```
 10111
@@ -37,7 +38,7 @@ Het principe is als volgt: stel dat je 20 bits wil doorsturen:
 01010
 01010
 ```
- 
+
 Als ontvanger verifieer je dat je elk blok telkens 2 maal ontvangt. Als 2 blokken niet overeenkomen, weet je dat er een transmissiefout is opgetreden tijdens het verzenden van dat blok.
 Stel dat je de volgende bits ontvangt:
 
