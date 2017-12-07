@@ -30,8 +30,8 @@
 
 .challenge-screen .description {
     margin: 1em 1em;
-    border: 1px solid black;
-    box-shadow: 5px 5px gray;
+    padding: 1em;
+    background: #EEF;
 }
 
 .challenge-screen .description h1 {
@@ -54,6 +54,15 @@
     align-items: center;
     width: 50%;
     margin: 1em auto;
+}
+
+.challenge-screen pre {
+    display: block;
+    width: 75%;
+    margin: 1em auto;
+    border-top: 1px solid black;
+    border-bottom: 1px solid black;
+    padding: 1em;
 }
 
 .challenge-screen .submission .variable-value {
