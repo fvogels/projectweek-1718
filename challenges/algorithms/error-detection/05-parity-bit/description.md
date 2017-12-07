@@ -27,8 +27,8 @@ Dit blok bevat drie 1'tjes, m.a.w. een oneven aantal. Na dit blok verzonden werd
 Toegepast op meerdere blokken geeft dit:
 
 ```
-11001 1     &lt;-- blok bevat oneven aantal 1-bits
-01100 0     &lt;-- blok bevat even aantal 1-bits
+11001 1     <-- blok bevat oneven aantal 1-bits
+01100 0     <-- blok bevat even aantal 1-bits
 11111 1
 00000 0
 01010 0
@@ -45,8 +45,8 @@ aan foutdetectie, verhoogt het echter ook de kans dat er binnen een enkel blok *
 In zulke gevallen zullen we de fout niet opmerken:
 
 ```
-100101 1    &lt;-- de bits die verstuurd worden
-001101 1    &lt;-- eerste en derde bit worden fout ontvangen
+100101 1    <-- de bits die verstuurd worden
+001101 1    <-- eerste en derde bit worden fout ontvangen
 ```
 
 De ontvanger telt het aantal 1'tjes in het ontvangen blok: het zijn er 3. De ontvanger
@@ -78,9 +78,9 @@ Bits die mogelijk fout zijn geef je aan met een `?`. Bijvoorbeeld, je ontvangt
 We groeperen de bits in blokken:
 
 ```
-10111 0     &lt;-- alles ok
-00110 0     &lt;-- alles ok
-10001 1     &lt;-- fout gedetecteerd!
+10111 0     <-- alles ok
+00110 0     <-- alles ok
+10001 1     <-- fout gedetecteerd!
 ```
 
 Als antwoord moet je dan geven
