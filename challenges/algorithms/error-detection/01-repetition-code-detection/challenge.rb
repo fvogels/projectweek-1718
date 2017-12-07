@@ -11,14 +11,14 @@ def judge(indices:)
         assert indices: string
     end
 
-    indices.strip.split(/\s*,\s*/).map(&:to_i).sort == [ 0, 17, 38, 111, 159, 345, 444, 578, 619, 999 ]
+    indices.strip.split(/\s*,\s*/).map(&:to_i).sort == [ 3, 4 ]
 end
 
 def test
-    raise Failure unless judge(indices: '0, 17, 38, 111, 159, 345, 444, 578, 619, 999')
-    raise Failure unless judge(indices: '  0, 17, 38, 111, 159, 345, 444, 578, 619, 999')
-    raise Failure unless judge(indices: '0, 17, 38, 111, 159, 345, 444, 578, 619, 999  ')
-    raise Failure unless judge(indices:'0,17,38,111,159,345,444,578,619,999')
-    raise Failure unless judge(indices:'0,17,38,111,159 ,345,444,578 ,619,999')
-    raise Failure if judge(indices:'17,38,111,159 ,345,444,578 ,619,999')
+    raise Failure unless judge(indices: '3, 4')
+    raise Failure unless judge(indices: '3,4')
+    raise Failure unless judge(indices: ' 3, 4 ')
+    raise Failure unless judge(indices: '3 , 4 ')
+    raise Failure if judge(indices:'3')
+    raise Failure if judge(indices:'3 4')
 end
