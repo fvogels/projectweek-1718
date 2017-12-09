@@ -6,7 +6,7 @@ meestal van groot belang dat elke bit correct aankomt:
 * Data is meestal gecomprimeerd. Indien er dan 1 bit fout is, zullen meestal alle daarop volgende bits ook fout ontvangen worden.
 * Code is tevens zeer fragiel: verander een bit en je verandert het gedrag van het programma. Jullie zullen wel al ondervonden hebben dat een enkel teken het verschil kan maken tussen werkende en falende tests.
 
-Gebruik maken van *repetition codes* is een eenvoudige (doch zeer oneffici&euml;nte) manier om fouten te vermijden.
+Gebruik maken van *repetition codes* is een eenvoudige (maar weliswaar zeer oneffici&euml;nte) manier om transmissiefouten te kunnen detecteren en corrigeren.
 Het principe is als volgt: stel dat je 20 bits wil doorsturen:
 
 ```

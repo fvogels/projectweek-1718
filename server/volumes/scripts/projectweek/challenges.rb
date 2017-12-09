@@ -125,6 +125,14 @@ module Challenges
                     yield
                 end
             end
+
+            def get_db_data
+                Database::Challenge.find(id)
+            end
+
+            def next_score
+                get_db_data.next_score
+            end
         end
 
         def self.root_directory

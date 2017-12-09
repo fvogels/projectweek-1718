@@ -100,6 +100,7 @@ export namespace ChallengeOverview
     {
         readonly path : string;
         readonly score : number | null;
+        readonly nextScore : number;
     }
 
     export interface IRawOverview
@@ -116,6 +117,7 @@ export namespace ChallengeOverview
     {
         readonly path : Immutable.List<string>;
         readonly score : number | null;
+        readonly nextScore : number;
     }
 
     export interface ICategory extends IEntry
@@ -134,6 +136,7 @@ export namespace ChallengeOverview
     {
         public readonly path : Immutable.List<string>;
         public readonly score : number | null;
+        public readonly nextScore : number;
 
         constructor(rawChallenge : IRawChallenge)
         {
@@ -141,6 +144,7 @@ export namespace ChallengeOverview
 
             this.path = Immutable.List<string>( rawChallenge.path.split('/') );
             this.score = rawChallenge.score;
+            this.nextScore = rawChallenge.nextScore;
         }
 
         isCategory()

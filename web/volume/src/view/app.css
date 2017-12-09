@@ -271,6 +271,12 @@
 
 .challenge-overview .challenges .score {
     text-align: center;
+    width: 4em;
+}
+
+.challenge-overview .challenges .score.to-be-gained {
+    background: black;
+    color: white;
 }
 
 .challenge-overview .challenges .score.correct {
