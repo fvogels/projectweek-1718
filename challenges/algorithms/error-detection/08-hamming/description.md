@@ -1,4 +1,4 @@
-# Hamming
+# Hammingcodes
 
 Hammingcodes vormen een robuuste aanpak om fouten te detecteren
 en te corrigeren. We worden veelvuldig gebruikt, o.a.:
