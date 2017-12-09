@@ -131,10 +131,13 @@ namespace '/api/v1' do
         end
 
         { :challenges => challenges.map do |challenge|
+            statistics = challenge.statistics
+
             { 
                 :path => challenge.path.join('/'),
                 :score => scores[challenge.id],
-                :nextScore => challenge.next_score
+                :nextScore => statistics[:next_score],
+                :nSolved => statistics[:n_solved]
             }
         end }.to_json
     end

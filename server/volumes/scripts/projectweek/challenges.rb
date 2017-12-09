@@ -130,8 +130,10 @@ module Challenges
                 Database::Challenge.find(id)
             end
 
-            def next_score
-                get_db_data.next_score
+            def statistics
+                data = get_db_data
+
+                { next_score: data.next_score, n_solved: data.n_solved }
             end
         end
 
