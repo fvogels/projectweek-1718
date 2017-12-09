@@ -12,6 +12,9 @@ export namespace Challenges
         readonly inputs : IRawInput[];
         readonly pastSubmissions : IRawSubmission[];
         readonly status : "unanswered" | "valid" | "invalid";
+        readonly score : number | null;
+        readonly nextScore : number;
+        readonly nSolved : number;
     }
     
     export interface IRawInput
@@ -47,12 +50,17 @@ export namespace Challenges
         readonly status : "unjudged" | "judging" | "judging";
     }
     
+    export type ChallengeStatus = "unanswered" | "valid" | "invalid";
+
     export interface IChallenge
     {
         readonly description : any;
         readonly inputs : Immutable.List<IInput>;
         readonly pastSubmissions : Immutable.List<ISubmission>;
-        readonly status : "unanswered" | "valid" | "invalid";
+        readonly status : ChallengeStatus;
+        readonly score : number | null;
+        readonly nextScore : number;
+        readonly nSolved : number;
     }
 
     
@@ -90,12 +98,11 @@ export namespace Challenges
         const rawChallengeString = await fetch(url);
         const rawChallenge : IRawChallenge = await rawChallengeString.json();
     
-        const description = rawChallenge.description;
+        const { description, status, score, nextScore, nSolved } = rawChallenge;
         const inputs = parseInputs( rawChallenge.inputs );
         const pastSubmissions = parseSubmissions( rawChallenge.pastSubmissions );
-        const status = rawChallenge.status;
     
-        return { description, inputs, pastSubmissions, status };
+        return { description, inputs, pastSubmissions, status, score, nextScore, nSolved };
     }
 }
 
@@ -304,8 +311,11 @@ namespace PostChallenge
     }
 }
 
+export type ChallengeStatus = Challenges.ChallengeStatus;
 export type ISubmission = Challenges.ISubmission;
 export type IInput = Challenges.IInput;
+export type IChallenge = Challenges.IChallenge;
+
 export const getChallenge = Challenges.getChallenge;
 export const getChallengeOverview = ChallengeOverview.getChallengeOverview;
 export const postChallenge = PostChallenge.postChallenge;

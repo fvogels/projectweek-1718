@@ -46,11 +46,16 @@ module Challenges
     
             # Respond to get request
             def get(student_id:)
+                stats = self.statistics
+
                 {
-                     description: description,
-                     inputs: inputs.to_hash,
-                     pastSubmissions: past_submissions(student_id).map(&:to_hash),
-                     status: status_for(student_id: student_id)
+                    description: description,
+                    inputs: inputs.to_hash,
+                    pastSubmissions: past_submissions(student_id).map(&:to_hash),
+                    status: status_for(student_id: student_id),
+                    nextScore: stats[:next_score],
+                    score: score_for(student_id: student_id),
+                    nSolved: stats[:n_solved]
                 }.to_json
             end
 
@@ -145,6 +150,11 @@ module Challenges
                 data = Database::Challenge.find(id)
 
                 { next_score: data.next_score, n_solved: data.n_solved }
+            end
+
+            # Fetches score for given student
+            def score_for(student_id:)
+                Database.find_judgment(student_id: student_id, challenge_id: id).score
             end
         end
 

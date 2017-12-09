@@ -166,6 +166,27 @@
     font-weight: bold;
 }
 
+.challenge-screen .status {
+    margin: 1em auto;
+    padding: 0.5em;
+}
+
+.challenge-screen .status.correct {
+    background: #AFA;
+}
+
+.challenge-screen .status.incorrect {
+    background: #FAA;
+}
+
+.challenge-screen .status th {
+    text-align: right;
+}
+
+.challenge-screen .status td {
+    text-align: left;
+}
+
 .challenge-overview {
     display: flex;
     flex-direction: column;
