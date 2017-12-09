@@ -68,7 +68,9 @@ module Judge
                 end
 
                 if rescore
-                    Database::Judgment.where(challenge_id: challenge_id).update_all(:score => nil)
+                    challenge_data = Database::Challenge.find(challenge_id)
+                    challenge_data.dirty = true
+                    challenge_data.save!
                 end
 
                 submission.judged!
