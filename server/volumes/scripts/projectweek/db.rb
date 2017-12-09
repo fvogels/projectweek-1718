@@ -32,7 +32,7 @@ module Database
         enum status: { unjudged: 'unjudged', judging: 'judging', judged: 'judged' }
 
         def to_hash
-            { data: self.data, timestamp: self.timestamp }
+            { data: self.data, timestamp: self.timestamp, status: self.status }
         end
     end
 

@@ -63,13 +63,13 @@ export default class ChallengeTableView extends React.Component<IProps, IState>
 
         if ( score === null )
         {
-            return <td className="score to-be-gained">{nextScore}</td>;
+            return <td className="score to-be-gained" title="Te verdienen punten">{nextScore}</td>;
         }
         else
         {
             const className = score > 0 ? "score correct" : "score incorrect";
 
-            return <td className={className}>{score}</td>;
+            return <td className={className} title="Gewonnen aantal punten">{score}</td>;
         }
     }
 }

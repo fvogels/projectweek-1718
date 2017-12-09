@@ -11,6 +11,7 @@ export namespace Challenges
         readonly description : any;
         readonly inputs : IRawInput[];
         readonly pastSubmissions : IRawSubmission[];
+        readonly status : "unanswered" | "valid" | "invalid";
     }
     
     export interface IRawInput
@@ -29,6 +30,7 @@ export namespace Challenges
     {
         readonly data : any;
         readonly timestamp : string;
+        readonly status : "unjudged" | "judging" | "judging";
     }
 
     export interface IInput
@@ -40,8 +42,9 @@ export namespace Challenges
     
     export interface ISubmission
     {
-        readonly timestamp : Date;
         readonly data : any;
+        readonly timestamp : Date;
+        readonly status : "unjudged" | "judging" | "judging";
     }
     
     export interface IChallenge
@@ -49,6 +52,7 @@ export namespace Challenges
         readonly description : any;
         readonly inputs : Immutable.List<IInput>;
         readonly pastSubmissions : Immutable.List<ISubmission>;
+        readonly status : "unanswered" | "valid" | "invalid";
     }
 
     
@@ -69,10 +73,10 @@ export namespace Challenges
 
     function parseSubmission(rawSubmission : IRawSubmission) : ISubmission
     {
-        const { data, timestamp: timestampString } = rawSubmission;
+        const { data, timestamp: timestampString, status } = rawSubmission;
         const timestamp = new Date(timestampString);
         
-        return { data, timestamp };
+        return { data, timestamp, status };
     }
 
     function parseSubmissions(rawSubmissions : IRawSubmission[]) : Immutable.List<ISubmission>
@@ -89,8 +93,9 @@ export namespace Challenges
         const description = rawChallenge.description;
         const inputs = parseInputs( rawChallenge.inputs );
         const pastSubmissions = parseSubmissions( rawChallenge.pastSubmissions );
+        const status = rawChallenge.status;
     
-        return { description, inputs, pastSubmissions };
+        return { description, inputs, pastSubmissions, status };
     }
 }
 
@@ -101,6 +106,7 @@ export namespace ChallengeOverview
         readonly path : string;
         readonly score : number | null;
         readonly nextScore : number;
+        readonly nSolved : number;
     }
 
     export interface IRawOverview
@@ -118,6 +124,7 @@ export namespace ChallengeOverview
         readonly path : Immutable.List<string>;
         readonly score : number | null;
         readonly nextScore : number;
+        readonly nSolved : number;
     }
 
     export interface ICategory extends IEntry
@@ -137,6 +144,7 @@ export namespace ChallengeOverview
         public readonly path : Immutable.List<string>;
         public readonly score : number | null;
         public readonly nextScore : number;
+        public readonly nSolved : number;
 
         constructor(rawChallenge : IRawChallenge)
         {
@@ -145,6 +153,7 @@ export namespace ChallengeOverview
             this.path = Immutable.List<string>( rawChallenge.path.split('/') );
             this.score = rawChallenge.score;
             this.nextScore = rawChallenge.nextScore;
+            this.nSolved = rawChallenge.nSolved;
         }
 
         isCategory()

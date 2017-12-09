@@ -49,8 +49,23 @@ module Challenges
                 {
                      description: description,
                      inputs: inputs.to_hash,
-                     pastSubmissions: past_submissions(student_id).map(&:to_hash)
+                     pastSubmissions: past_submissions(student_id).map(&:to_hash),
+                     status: status_for(student_id: student_id)
                 }.to_json
+            end
+
+            def status_for(student_id:)
+                judgment = Database::find_judgment(student_id: student_id, challenge_id: id)
+
+                if judgment.score
+                    if judgment.score > 0
+                        'valid'
+                    else
+                        'invalid'
+                    end
+                else
+                    'unanswered'
+                end
             end
     
             # Performed before accepting post request to verify if the restrictions are not violated (e.g. submission limit)
@@ -126,12 +141,8 @@ module Challenges
                 end
             end
 
-            def get_db_data
-                Database::Challenge.find(id)
-            end
-
             def statistics
-                data = get_db_data
+                data = Database::Challenge.find(id)
 
                 { next_score: data.next_score, n_solved: data.n_solved }
             end
