@@ -16,12 +16,17 @@ CREATE TABLE students (
   PRIMARY KEY    (student_id)
 );
 
+CREATE TABLE challenges (
+  challenge_id   INTEGER,
+  PRIMARY KEY    (challenge_id)
+);
+
 CREATE TABLE submissions (
   submission_id  SERIAL NOT NULL,
   data           JSON NOT NULL,
   status         submission_status NOT NULL,
   student_id     CHAR(8) REFERENCES students(student_id),
-  challenge_id   INTEGER NOT NULL,
+  challenge_id   INTEGER NOT NULL REFERENCES challenges(challenge_id),
   timestamp      TIMESTAMP NOT NULL,
   ip_address     VARCHAR(20) NOT NULL,
   PRIMARY KEY    (submission_id)
@@ -30,7 +35,7 @@ CREATE TABLE submissions (
 CREATE TABLE judgments (
   judgment_id    SERIAL NOT NULL,
   student_id     CHAR(8) REFERENCES students(student_id),
-  challenge_id   INTEGER NOT NULL,
+  challenge_id   INTEGER NOT NULL REFERENCES challenges(challenge_id),
   data           JSON,
   score          INTEGER,
   PRIMARY KEY    (judgment_id),

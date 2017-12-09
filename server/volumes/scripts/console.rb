@@ -11,8 +11,6 @@ def refresh
     Judge.judge_and_score_all
 end
 
-
-
 # Database::add_student(id: 'r0000000', fname: 'Jef', lname: 'K', password: '', silent: true)
 # Database::add_student(id: 'r0000001', fname: 'Bert', lname: 'V', password: '', silent: true)
 # Database::add_student(id: 'r0000002', fname: 'Tom', lname: 'P', password: '', silent: true)

@@ -28,6 +28,7 @@ module Database
 
     class Submission < ActiveRecord::Base
         belongs_to :student
+        belongs_to :challenge
         enum status: { unjudged: 'unjudged', judging: 'judging', judged: 'judged' }
 
         def to_hash
@@ -37,6 +38,11 @@ module Database
 
     class Judgment < ActiveRecord::Base
         belongs_to :student
+        belongs_to :challenge
+    end
+
+    class Challenge < ActiveRecord::Base
+
     end
 
     #
