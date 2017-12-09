@@ -167,7 +167,7 @@ module Challenges
 
                 # Update database
                 unless Database::Challenge.exists? challenge.id
-                    Database::Challenge.create(challenge_id: challenge.id)
+                    Database::Challenge.create(challenge_id: challenge.id, next_score: challenge.initial_score)
                 end
 
                 # Return challenge object

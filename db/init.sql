@@ -18,6 +18,9 @@ CREATE TABLE students (
 
 CREATE TABLE challenges (
   challenge_id   INTEGER,
+  next_score     INTEGER NOT NULL,
+  n_solved       INTEGER NOT NULL DEFAULT 0,
+  dirty          BOOLEAN NOT NULL DEFAULT FALSE,
   PRIMARY KEY    (challenge_id)
 );
 

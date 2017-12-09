@@ -5,6 +5,10 @@ module Challenges
     module Scoring
         # Mixin for dividing points evenly among those with the correct answer
         module Split
+            def initial_score
+                1000
+            end
+
             def recompute_scores
                 judgments = Database::Judgment.where(challenge_id: id).to_a
 
