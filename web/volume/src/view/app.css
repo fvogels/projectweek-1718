@@ -32,9 +32,18 @@
     margin: 1em 1em;
     padding: 1em;
     background: #EEF;
+    box-shadow: grey 0px 0px 30px 2px;
 }
 
 .challenge-screen .description h1 {
+    background: #AAF;
+    margin: 0px;
+    padding: 0.2em 0em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.challenge-screen .description h2 {
     background: #AAF;
     margin: 0px;
     padding: 0em 0em;
