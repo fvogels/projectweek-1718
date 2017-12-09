@@ -29,6 +29,10 @@ module Challenges
             def failure
                 false
             end
+
+            def default_data
+                failure
+            end
         end
 
         # Mixin
@@ -47,6 +51,10 @@ module Challenges
                 end
 
                 data == 1
+            end
+
+            def default_data
+                0
             end
         end
 

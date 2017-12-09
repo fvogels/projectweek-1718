@@ -60,7 +60,7 @@ module Challenges
             end
 
             def status_for(student_id:)
-                judgment = Database::find_judgment(student_id: student_id, challenge_id: id)
+                judgment = Database.find_judgment(student_id: student_id, challenge: self)
 
                 if judgment.score
                     if judgment.score > 0
@@ -154,7 +154,7 @@ module Challenges
 
             # Fetches score for given student
             def score_for(student_id:)
-                Database.find_judgment(student_id: student_id, challenge_id: id).score
+                Database.find_judgment(student_id: student_id, challenge: self).score
             end
         end
 
@@ -248,8 +248,8 @@ module Challenges
     end
 
     def self.find_challenge_by_id(challenge_id)
-        if BY_ID.has_key? challenge_id
-            BY_ID[challenge_id]
+        if Internals::BY_ID.has_key? challenge_id
+            Internals::BY_ID[challenge_id]
         else
             raise ChallengeNotFoundError, "No challenge with id #{challenge_id}"
         end

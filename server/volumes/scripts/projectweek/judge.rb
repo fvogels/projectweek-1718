@@ -44,7 +44,7 @@ module Judge
                 current_judgment_json = challenge.judge(**inputs_hash)
 
                 # Fetch old judgment from database
-                old_judgment = Database.find_judgment(student_id: submission.student_id, challenge_id: submission.challenge_id)
+                old_judgment = Database.find_judgment(student_id: submission.student_id, challenge: challenge)
 
                 old_judgment.transaction do
                     old_judgment.lock!

@@ -197,6 +197,18 @@ module TypeChecking
       end
     end
 
+    def null
+      predicate do
+        check do |x|
+          x == nil
+        end
+
+        feedback do |x|
+          abort 'is not nil'
+        end
+      end
+    end
+
     def not_nil
       predicate do
         check do |x|

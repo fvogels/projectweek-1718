@@ -116,11 +116,13 @@ module Database
         Submission.all.update_all(:status => 'unjudged')
     end
 
-    def self.find_judgment(student_id:, challenge_id:)
+    def self.find_judgment(student_id:, challenge:)
+        challenge_id = challenge.id
+
         logger.info('Database') { "Fetching judgment for student #{student_id}, challenge #{challenge_id}" }
 
         begin
-            Judgment.create(student_id: student_id, challenge_id: challenge_id)
+            Judgment.create(student_id: student_id, challenge_id: challenge_id, data: challenge.default_data)
         rescue ActiveRecord::RecordNotUnique
             Judgment.where(student_id: student_id, challenge_id: challenge_id).first
         end

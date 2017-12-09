@@ -21,7 +21,7 @@ interface IState
     pastSubmissions : Immutable.List<ISubmission>;
     feedback: Immutable.List<string>;
     status: ChallengeStatus | null;
-    score : null;
+    score : number | null;
     nextScore : number | null;
     nSolved : number | null;
 }
@@ -63,11 +63,11 @@ export default class ChallengeScreen extends React.Component<IProps, IState>
     private async fetchData(path : string[]) : Promise<void>
     {
         const challenge = await getChallenge(path);
-        const { description, inputs, pastSubmissions, status, nextScore, nSolved } = challenge;
+        const { description, inputs, pastSubmissions, status, score, nextScore, nSolved } = challenge;
 
         console.log(challenge);
         
-        this.setState({ description, inputs, pastSubmissions, status, nextScore, nSolved });
+        this.setState({ description, inputs, pastSubmissions, status, score, nextScore, nSolved });
     }
 
     render()
