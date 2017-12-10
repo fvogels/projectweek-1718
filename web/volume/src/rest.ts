@@ -400,7 +400,7 @@ namespace Login
         headers.set('Accept', 'application/json');
         headers.set('Content-Type', 'application/json');
         
-        const rawResponse = await fetch(url, { headers, method, body });
+        const rawResponse = await fetch(url, { headers, method, body, credentials: 'include' });
         const response : boolean = await rawResponse.json();
      
         return response;

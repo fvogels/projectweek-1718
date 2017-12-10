@@ -58,10 +58,11 @@ export default class LoginScreen extends React.Component<IProps, IState>
         console.debug(this.props);
 
         const result = await login(this.state.login, this.state.password);
+        console.debug(result);
 
         if ( result )
         {
-            console.debug(history);
+            history.push('/challenges');
         }
         else
         {

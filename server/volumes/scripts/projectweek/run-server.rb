@@ -76,6 +76,12 @@ get '/login' do
     send_file((Settings::STATIC_RESOURCES_ROOT + 'index.html').to_s)
 end
 
+get '/login/:id' do |id|
+    login id
+
+    redirect '/challenges'
+end
+
 post '/login' do
     credentials = post_json
 
