@@ -96,7 +96,7 @@ export namespace Challenges
     export async function getChallenge(path : string[]) : Promise<IChallenge> // TODO: change path's type to List<string>
     {
         const url = getRestChallengeUrl(Immutable.List<string>(path));
-        const rawChallengeString = await fetch(url);
+        const rawChallengeString = await fetch(url, {credentials: 'include'});
         const rawChallenge : IRawChallenge = await rawChallengeString.json();
     
         const { description, status, score, nextScore, nSolved } = rawChallenge;
@@ -280,7 +280,7 @@ export namespace ChallengeOverview
     export async function getChallengeOverview() : Promise<ChallengeOverview.ICategory>
     {
         const url = `/api/v1/challenges`;
-        const rawChallengeOverviewString = await fetch(url);
+        const rawChallengeOverviewString = await fetch(url, {credentials: 'include'});
         const rawChallengeOverview : ChallengeOverview.IRawOverview = await rawChallengeOverviewString.json();
         
         return cook(rawChallengeOverview.challenges);
@@ -305,7 +305,7 @@ namespace PostChallenge
         headers.set('Accept', 'application/json');
         headers.set('Content-Type', 'application/json');
         
-        const rawResponse = await fetch(url, { headers, method, body });
+        const rawResponse = await fetch(url, { headers, method, body, credentials: 'include' });
         const response : IRawPostChallengeResponse = await rawResponse.json();
      
         return Immutable.List<string>(response.messages);
@@ -373,7 +373,7 @@ namespace ScoreOverview
     export async function getScoreOverview() : Promise<IStudentScore[]>
     {
         const url = `/api/v1/scores`;
-        const rawScoresString = await fetch(url);
+        const rawScoresString = await fetch(url, {credentials: 'include'});
         const rawScores : IRawStudentScore[] = await rawScoresString.json();
         const scores = rawScores.map( (rawScore) => {
             const { student_id : studentId, first_name: firstName, last_name: lastName, total_score: totalScore } = rawScore;
