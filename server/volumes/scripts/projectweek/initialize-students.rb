@@ -4,7 +4,7 @@ require 'projectweek/db'
 DATA.readlines.each do |line|
     id, fname, lname = line.strip.split(/,/)
 
-    Database.add_student(id: id, fname: fname, lname: lname, password: 't', silent: false)
+    Database.add_student(id: id, fname: fname, lname: lname, password: 't', silent: true)
 end
 
 
