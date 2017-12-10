@@ -68,7 +68,7 @@ get '/' do
 end
 
 get '/login' do
-    "<html>Login page</html>"
+    send_file((Settings::STATIC_RESOURCES_ROOT + 'index.html').to_s)
 end
 
 get '/login/:id' do |id|

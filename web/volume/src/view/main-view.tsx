@@ -6,6 +6,7 @@ import ReactSidebar from 'react-sidebar';
 import Sidebar from 'view/sidebar/sidebar';
 import ChallengeScreen from 'view/challenge-screen/challenge-screen';
 import ScoresScreen from 'view/scores-screen/scores-screen';
+import LoginScreen from 'view/login-screen/login-screen';
 import 'view/app.css';
 
 
@@ -51,12 +52,18 @@ export default class MainView extends React.Component<IProps, IState>
             <Router>
                 <ReactSidebar sidebar={sidebar} docked={!this.state.limitedSpace} open={false} touch={false} transitions={false} sidebarClassName='sidebar'>
                     <div>
-                        <Route path="/scores" component={this.renderStudents.bind(this)} />
+                        <Route path="/login" component={this.renderLogin.bind(this)} />
                         <Route path="/challenges/(.*)" component={this.renderChallenge.bind(this)} />
+                        <Route path="/scores" component={this.renderStudents.bind(this)} />
                     </div>
                 </ReactSidebar>
             </Router>
         );
+    }
+
+    private renderLogin()
+    {
+        return <LoginScreen />;
     }
 
     private renderChallenge(args : any)
