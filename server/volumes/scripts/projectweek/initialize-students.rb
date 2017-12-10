@@ -1,4 +1,4 @@
-require_relative 'projectweek/db'
+require 'projectweek/db'
 
 
 DATA.readlines.each do |line|
