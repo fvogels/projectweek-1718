@@ -44,20 +44,30 @@ export default class MainView extends React.Component<IProps, IState>
 
     render()
     {
+        return (
+            <Router>
+                <div>
+                    <Route path="/login" component={this.renderLogin.bind(this)} />
+                    <Route path="/challenges" component={this.renderContestArea.bind(this)} />
+                    <Route path="/scores" component={this.renderContestArea.bind(this)} />
+                </div>
+            </Router>
+        );
+    }
+
+    private renderContestArea()
+    {
         const sidebar = (
             <Sidebar />
         );
 
         return (
-            <Router>
-                <ReactSidebar sidebar={sidebar} docked={!this.state.limitedSpace} open={false} touch={false} transitions={false} sidebarClassName='sidebar'>
-                    <div>
-                        <Route path="/login" component={this.renderLogin.bind(this)} />
-                        <Route path="/challenges/(.*)" component={this.renderChallenge.bind(this)} />
-                        <Route path="/scores" component={this.renderStudents.bind(this)} />
-                    </div>
-                </ReactSidebar>
-            </Router>
+            <ReactSidebar sidebar={sidebar} docked={!this.state.limitedSpace} open={false} touch={false} transitions={false} sidebarClassName='sidebar'>
+                <div>
+                    <Route path="/challenges/(.*)" component={this.renderChallenge.bind(this)} />
+                    <Route path="/scores" component={this.renderStudents.bind(this)} />
+                </div>
+            </ReactSidebar>
         );
     }
 
