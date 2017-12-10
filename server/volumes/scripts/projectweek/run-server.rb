@@ -8,6 +8,7 @@ require 'json'
 require 'projectweek/challenges'
 require 'projectweek/settings'
 require 'projectweek/log'
+require 'projectweek/credentials'
 
 
 set :bind, '0.0.0.0'
@@ -42,6 +43,10 @@ module MiscHelpers
         request.body.read
     end
 
+    def post_json
+        JSON.parse post_data
+    end
+
     def log_info(message)
         Log.server_logger.info('server') { message }
     end
@@ -71,13 +76,22 @@ get '/login' do
     send_file((Settings::STATIC_RESOURCES_ROOT + 'index.html').to_s)
 end
 
-get '/login/:id' do |id|
-    login id
-    redirect '/challenges'
+post '/login' do
+    credentials = post_json
+
+    if verify_credentials(id: credentials['login'], password: credentials['password'])
+        login credentials['login']
+
+        { status: 'ok' }.to_json
+    else
+        { status: 'nok' }.to_json
+    end
 end
 
 get '/logout' do
     logout
+
+    redirect '/login'
 end
 
 get '/scores' do
@@ -191,7 +205,7 @@ namespace '/api/v1' do
                 log_info "POST challenge #{path_string} by #{student_id}"
 
                 challenge = find_challenge(path: path_string.split('/'))
-                submitted_data = JSON.parse post_data
+                submitted_data = post_json
                 post_check_messages = challenge.post_check(student_id: student_id, data: submitted_data)
 
                 if post_check_messages.empty?

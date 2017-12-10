@@ -8,3 +8,4 @@
 * Code hidden in MP3
 * Bash stuff
 * Ranking (group same scores in same ranking)
+* Bingo

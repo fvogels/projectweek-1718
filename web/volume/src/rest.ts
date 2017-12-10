@@ -388,6 +388,25 @@ namespace ScoreOverview
     }
 }
 
+namespace Login
+{
+    export async function login(login : string, password : string) : Promise<boolean>
+    {
+        const url = '/login';
+        const method = 'POST';
+        const body = JSON.stringify( { login, password } );
+    
+        const headers = new Headers();
+        headers.set('Accept', 'application/json');
+        headers.set('Content-Type', 'application/json');
+        
+        const rawResponse = await fetch(url, { headers, method, body });
+        const response : boolean = await rawResponse.json();
+     
+        return response;
+    }
+}
+
 export type ChallengeStatus = Challenges.ChallengeStatus;
 export type ISubmission = Challenges.ISubmission;
 export type IInput = Challenges.IInput;
@@ -398,6 +417,7 @@ export const getChallenge = Challenges.getChallenge;
 export const getChallengeOverview = ChallengeOverview.getChallengeOverview;
 export const postChallenge = PostChallenge.postChallenge;
 export const getScoreOverview = ScoreOverview.getScoreOverview;
+export const login = Login.login;
 
 export function getHtmlChallengeUrl(path : Immutable.List<string>) : string
 {
