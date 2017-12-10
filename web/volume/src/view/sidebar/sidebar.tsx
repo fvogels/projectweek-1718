@@ -7,6 +7,8 @@ import Header from 'view/sidebar/header';
 
 interface IProps
 {
+    studentName : string;
+    onLoggedOut : () => void;
 }
 
 interface IState
@@ -18,8 +20,6 @@ export default class Sidebar extends React.Component<IProps, IState>
     constructor(props : any)
     {
         super(props);
-
-        this.state = { };
     }
 
     render() : JSX.Element
@@ -32,8 +32,7 @@ export default class Sidebar extends React.Component<IProps, IState>
 
         return (
             <div>
-                <Header />
-                <Link to="/logout">Afmelden</Link>
+                <Header studentName={this.props.studentName} onLoggedOut={this.props.onLoggedOut} />
                 {scoresLink}
                 <ChallengeOverview />
             </div>

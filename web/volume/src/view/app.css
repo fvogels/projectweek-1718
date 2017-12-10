@@ -1,20 +1,37 @@
-#projectweek-header {
+.projectweek-header {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
     background: #55F;
     padding: 0.5em;
     text-align: center;
     user-select: none;
 }
 
-#projectweek-header .projectweek {
+.projectweek-header .student-name {
+    margin: 0.2em;
+    color: white;
+}
+
+.projectweek-header .projectweek {
     font-size: 2em;
     font-family: 'impact';
     text-shadow: black 4px 4px;
     color: white;
 }
 
-#projectweek-header .student-id {
+.projectweek-header .student-id {
     float: right;
     font-size: bold;
+}
+
+.projectweek-header .logout {
+    text-decoration: none;
+    background: #811;
+    font-weight: bold;
+    color: white;
+    padding: 0.5em;
 }
 
 .sidebar {
@@ -370,6 +387,7 @@
 }
 
 .sidebar .view-scores a {
+    display: block;
     text-decoration: none;
     color: black;
 }

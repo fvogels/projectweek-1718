@@ -18,6 +18,7 @@ interface IProps
 interface IState
 {
     limitedSpace : boolean;
+    studentName : string | null;
 }
 
 
@@ -32,7 +33,7 @@ export default class MainView extends React.Component<IProps, IState>
         this.matchMedia = window.matchMedia("(min-width: 800px");
         this.matchMedia.addListener(this.onWindowResized.bind(this));
 
-        this.state = { limitedSpace: !this.matchMedia.matches };
+        this.state = { limitedSpace: !this.matchMedia.matches, studentName: null };
     }
 
     private onWindowResized()
@@ -59,7 +60,7 @@ export default class MainView extends React.Component<IProps, IState>
     private renderContestArea()
     {
         const sidebar = (
-            <Sidebar />
+            <Sidebar onLoggedOut={() => this.resetCredentials()} studentName={this.state.studentName} />
         );
 
         return (
@@ -72,15 +73,25 @@ export default class MainView extends React.Component<IProps, IState>
         );
     }
 
+    private resetCredentials() : void
+    {
+        this.setState( { studentName: null } );
+    }
+
     private renderLogin(args : any)
     {
         const history : any = args.history;
+        const self = this;
 
         return <LoginScreen onLogin={(studentId, firstName, lastName) => onLoggedIn(studentId, firstName, lastName)} />;
 
 
-        function onLoggedIn(_studentId : string, _firstName : string, _lastName : string) : void
+        function onLoggedIn(_studentId : string, firstName : string, lastName : string) : void
         {
+            const studentName = `${firstName} ${lastName}`;
+            console.debug(studentName);
+            self.setState( { studentName } );
+
             history.push('/challenges');
         }
     }
