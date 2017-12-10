@@ -10,6 +10,8 @@ end
 
 __END__
 r1234567,Boaty,McBoatface
+u0057764,Frederic,Vogels
+u0000000,Jan,Van Hee
 r0705890,Amber,Dupont
 r0702116,Anusorn,Khongsomprat
 r0702967,Anwar,Haidari
