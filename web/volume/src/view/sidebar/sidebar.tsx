@@ -13,7 +13,6 @@ interface IState
 {
 }
 
-
 export default class Sidebar extends React.Component<IProps, IState>
 {
     constructor(props : any)
@@ -34,6 +33,7 @@ export default class Sidebar extends React.Component<IProps, IState>
         return (
             <div>
                 <Header />
+                <Link to="/logout">Afmelden</Link>
                 {scoresLink}
                 <ChallengeOverview />
             </div>

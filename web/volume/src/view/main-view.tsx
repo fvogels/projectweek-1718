@@ -1,7 +1,7 @@
 import * as React from 'react';
 import {BrowserRouter as Router, Route}  from 'react-router-dom';
 import ReactSidebar from 'react-sidebar';
-
+import {Link} from 'react-router-dom';
 
 import Sidebar from 'view/sidebar/sidebar';
 import ChallengeScreen from 'view/challenge-screen/challenge-screen';
@@ -48,6 +48,7 @@ export default class MainView extends React.Component<IProps, IState>
             <Router>
                 <div>
                     <Route path="/login" render={this.renderLogin.bind(this)} />
+                    <Route path="/logout" component={this.renderLogout.bind(this)} />
                     <Route path="/challenges" component={this.renderContestArea.bind(this)} />
                     <Route path="/scores" component={this.renderContestArea.bind(this)} />
                 </div>
@@ -74,7 +75,7 @@ export default class MainView extends React.Component<IProps, IState>
     private renderLogin(args : any)
     {
         const history : any = args.history;
-        
+
         return <LoginScreen onLogin={(studentId, firstName, lastName) => onLoggedIn(studentId, firstName, lastName)} />;
 
 
@@ -84,7 +85,10 @@ export default class MainView extends React.Component<IProps, IState>
         }
     }
 
-    
+    private renderLogout()
+    {
+        return <Link to="/login">Terug inloggen</Link>;
+    }
 
     private renderChallenge(args : any)
     {

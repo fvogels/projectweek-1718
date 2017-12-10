@@ -59,7 +59,7 @@ export default class LoginScreen extends React.Component<IProps, IState>
         }
         else
         {
-            alert("Wrong!");
+            alert("Verkeerde logingegevens");
         }
     }
 }
