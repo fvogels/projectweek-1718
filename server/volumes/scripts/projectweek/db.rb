@@ -138,14 +138,14 @@ module Database
         end
     end
 
-    # Returns hash { studentId, firstName, lastName, totalScore }
+    # Returns hash { student_id, first_name, last_name, total_score }
     # totalScore is 0 if no judgments are found
     def self.find_student_scores
         ActiveRecord::Base.connection.execute(<<-END).to_a
-        SELECT students.student_id as studentId,
-               first_name as firstName,
-               last_name as lastName,
-               COALESCE(SUM(judgments.score), 0) as totalScore
+        SELECT students.student_id,
+               first_name,
+               last_name,
+               COALESCE(SUM(judgments.score), 0) as total_score
         FROM students LEFT JOIN judgments on students.student_id=judgments.student_id
         GROUP BY students.student_id
         END

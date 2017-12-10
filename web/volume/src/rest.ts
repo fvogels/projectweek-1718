@@ -2,6 +2,7 @@ import * as Immutable from 'immutable';
 
 import * as Validators from 'validators';
 import { IValidator } from 'validators';
+import { rank } from 'rank';
 
 
 export namespace Challenges
@@ -311,14 +312,92 @@ namespace PostChallenge
     }
 }
 
+namespace ScoreOverview
+{
+    interface IRawStudentScore
+    {
+        student_id : string;
+        first_name : string;
+        last_name : string;
+        total_score : number;
+    }
+
+    export interface IStudentScore
+    {
+        studentId : string;
+        firstName : string;
+        lastName : string;
+        totalScore : number;
+        rank : number;
+    }
+
+    class StudentScore implements IStudentScore
+    {
+        constructor(public studentId : string, public firstName : string, public lastName : string, public totalScore : number, public rank : number)
+        {
+            // NOP
+        }
+
+        compareScore(that : IStudentScore) : number
+        {
+            return this.totalScore - that.totalScore;
+        }
+
+        compareScoreAndName(that : IStudentScore) : number
+        {
+            let scoreComparison = that.totalScore - this.totalScore;
+        
+            if ( scoreComparison !== 0 )
+            {
+                return scoreComparison;
+            }
+            else
+            {
+                let lastNameComparison = this.lastName.localeCompare(that.lastName);
+
+                if ( lastNameComparison !== 0 )
+                {
+                    return lastNameComparison;
+                }
+                else
+                {
+                    return this.firstName.localeCompare(that.firstName);
+                }
+            }
+        }
+    }
+
+    /**
+     * Returns the score overview in sorted order.
+     */
+    export async function getScoreOverview() : Promise<IStudentScore[]>
+    {
+        const url = `/api/v1/scores`;
+        const rawScoresString = await fetch(url);
+        const rawScores : IRawStudentScore[] = await rawScoresString.json();
+        const scores = rawScores.map( (rawScore) => {
+            const { student_id : studentId, first_name: firstName, last_name: lastName, total_score: totalScore } = rawScore;
+
+            return new StudentScore( studentId, firstName, lastName, totalScore, 0 );
+        });
+
+        scores.sort( (x, y) => x.compareScoreAndName(y) );
+        rank(scores, (x : StudentScore, y : StudentScore) => x.compareScore(y) === 0);
+
+        return scores;
+    }
+}
+
 export type ChallengeStatus = Challenges.ChallengeStatus;
 export type ISubmission = Challenges.ISubmission;
 export type IInput = Challenges.IInput;
 export type IChallenge = Challenges.IChallenge;
+export type IStudentScore = ScoreOverview.IStudentScore;
 
 export const getChallenge = Challenges.getChallenge;
 export const getChallengeOverview = ChallengeOverview.getChallengeOverview;
 export const postChallenge = PostChallenge.postChallenge;
+export const getScoreOverview = ScoreOverview.getScoreOverview;
 
 export function getHtmlChallengeUrl(path : Immutable.List<string>) : string
 {

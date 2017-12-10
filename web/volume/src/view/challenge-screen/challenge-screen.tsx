@@ -65,8 +65,6 @@ export default class ChallengeScreen extends React.Component<IProps, IState>
         const challenge = await getChallenge(path);
         const { description, inputs, pastSubmissions, status, score, nextScore, nSolved } = challenge;
 
-        console.log(challenge);
-        
         this.setState({ description, inputs, pastSubmissions, status, score, nextScore, nSolved });
     }
 

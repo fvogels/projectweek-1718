@@ -5,6 +5,7 @@ import ReactSidebar from 'react-sidebar';
 
 import Sidebar from 'view/sidebar/sidebar';
 import ChallengeScreen from 'view/challenge-screen/challenge-screen';
+import ScoresScreen from 'view/scores-screen/scores-screen';
 import 'view/app.css';
 
 
@@ -48,8 +49,9 @@ export default class MainView extends React.Component<IProps, IState>
 
         return (
             <Router>
-                <ReactSidebar sidebar={sidebar} docked={!this.state.limitedSpace} open={false} touch={false} transitions={true} sidebarClassName='sidebar'>
+                <ReactSidebar sidebar={sidebar} docked={!this.state.limitedSpace} open={false} touch={false} transitions={false} sidebarClassName='sidebar'>
                     <div>
+                        <Route path="/scores" component={this.renderStudents.bind(this)} />
                         <Route path="/challenges/(.*)" component={this.renderChallenge.bind(this)} />
                     </div>
                 </ReactSidebar>
@@ -62,6 +64,11 @@ export default class MainView extends React.Component<IProps, IState>
         const challengePath = this.parseChallengePath(args.match.params[0]);
 
         return <ChallengeScreen challengePath={challengePath} />;
+    }
+
+    private renderStudents()
+    {
+        return <ScoresScreen />;
     }
 
     private parseChallengePath(str : string) : string[]

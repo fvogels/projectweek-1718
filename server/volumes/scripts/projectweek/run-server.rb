@@ -82,6 +82,10 @@ get '/logout' do
     logout
 end
 
+get '/scores' do
+    send_file((Settings::STATIC_RESOURCES_ROOT + 'index.html').to_s)
+end
+
 get '/challenges' do
     send_file((Settings::STATIC_RESOURCES_ROOT + 'index.html').to_s)
 end
@@ -121,7 +125,7 @@ end
 # REST API
 namespace '/api/v1' do
     # Get students information
-    get '/students' do
+    get '/scores' do
         Database.find_student_scores.to_json
     end
 
