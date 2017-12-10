@@ -147,9 +147,13 @@ module Challenges
             end
 
             def statistics
-                data = Database::Challenge.find(id)
+                data = get_db_data
 
                 { next_score: data.next_score, n_solved: data.n_solved }
+            end
+
+            def get_db_data
+                Database::Challenge.find(id)
             end
 
             # Fetches score for given student
@@ -273,6 +277,12 @@ module Challenges
 
     def self.count
         Internals::BY_ID.size
+    end
+
+    def self.reset
+        Internals::BY_PATH.clear
+        Internals::BY_ID.clear
+        Internals.load_all_challenges
     end
 
     # Initialization

@@ -6,6 +6,12 @@ require 'json'
 
 include Database
 
+def reset
+    Submission.destroy_all
+    Judgment.destroy_all
+    Challenge.destroy_all
+    Challenges.reset
+end
 
 def refresh
     Judge.judge_and_score_all
@@ -25,4 +31,3 @@ def judge(s)
 end
 
 # refresh
-
