@@ -120,6 +120,11 @@ end
 
 # REST API
 namespace '/api/v1' do
+    # Get students information
+    get '/students' do
+        Database.find_student_scores.to_json
+    end
+
     # Get challenge list
     get '/challenges' do
         challenges = Challenges.find_all_challenges
