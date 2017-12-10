@@ -1,11 +1,11 @@
 import * as React from 'react';
-import { withRouter } from 'react-router-dom';
 
 import { login } from 'rest';
 
 
 interface IProps
 {
+    onLogin(studentId : string, firstName : string, lastName : string) : void;
 }
 
 interface IState
@@ -25,10 +25,6 @@ export default class LoginScreen extends React.Component<IProps, IState>
 
     render()
     {
-        const Button = withRouter( ({history}) => {
-            return <input type="button" value="Ok" onClick={() => this.onLogin(history)} />;
-        } );
-
         return (
             <div className="login-screen">
                 <div className="header">
@@ -37,7 +33,7 @@ export default class LoginScreen extends React.Component<IProps, IState>
                 <div className="controls">
                     <input type="text" value={this.state.login} placeholder="r-nummer" onChange={(e) => this.onLoginChanged(e.currentTarget.value)} />
                     <input type="password" value={this.state.password} placeholder="paswoord" onChange={(e) => this.onPasswordChanged(e.currentTarget.value)} />
-                    <Button />
+                    <input type="button" value="Ok" onClick={() => this.onLogin()} />
                 </div>
             </div>
         );
@@ -53,16 +49,13 @@ export default class LoginScreen extends React.Component<IProps, IState>
         this.setState( { password } );
     }
 
-    private async onLogin(history : any) : Promise<void>
+    private async onLogin() : Promise<void>
     {
-        console.debug(this.props);
-
         const result = await login(this.state.login, this.state.password);
-        console.debug(result);
 
         if ( result )
         {
-            history.push('/challenges');
+            this.props.onLogin(this.state.login, result.firstName, result.lastName);
         }
         else
         {

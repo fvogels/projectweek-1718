@@ -84,13 +84,15 @@ end
 
 post '/login' do
     credentials = post_json
+    result = authenticate(id: credentials['login'], password: credentials['password'])
 
-    if verify_credentials(id: credentials['login'], password: credentials['password'])
+    if result
         login credentials['login']
 
-        { status: 'ok' }.to_json
+        result['success'] = true
+        result.to_json
     else
-        { status: 'nok' }.to_json
+        { success: false }.to_json
     end
 end
 

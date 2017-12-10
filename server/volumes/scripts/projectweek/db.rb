@@ -80,6 +80,8 @@ module Database
         end
     end
 
+    # Returns nil if authentication failed,
+    # or { first_name:, last_name: } in case of success.
     def self.verify_password(id:, password:)
         logger.info('Database') { "Verifying password for student #{id}" }
 
@@ -88,9 +90,16 @@ module Database
             password_hash = student.password_hash
             password_salt = student.password_salt
 
+            
             # TODO!!
-            # hash_password(password, password_salt) == password_hash
-            password == 't'
+            # result = hash_password(password, password_salt) == password_hash
+            result = password == 't'
+
+            if result
+                { first_name: student.first_name, last_name: student.last_name }
+            else
+                nil
+            end
 
         rescue ActiveRecord::RecordNotFound
             raise UnknownStudentError

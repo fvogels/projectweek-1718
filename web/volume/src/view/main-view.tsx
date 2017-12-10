@@ -47,7 +47,7 @@ export default class MainView extends React.Component<IProps, IState>
         return (
             <Router>
                 <div>
-                    <Route path="/login" component={this.renderLogin.bind(this)} />
+                    <Route path="/login" render={this.renderLogin.bind(this)} />
                     <Route path="/challenges" component={this.renderContestArea.bind(this)} />
                     <Route path="/scores" component={this.renderContestArea.bind(this)} />
                 </div>
@@ -71,10 +71,20 @@ export default class MainView extends React.Component<IProps, IState>
         );
     }
 
-    private renderLogin()
+    private renderLogin(args : any)
     {
-        return <LoginScreen />;
+        const history : any = args.history;
+        
+        return <LoginScreen onLogin={(studentId, firstName, lastName) => onLoggedIn(studentId, firstName, lastName)} />;
+
+
+        function onLoggedIn(_studentId : string, _firstName : string, _lastName : string) : void
+        {
+            history.push('/challenges');
+        }
     }
+
+    
 
     private renderChallenge(args : any)
     {

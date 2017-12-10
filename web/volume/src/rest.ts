@@ -390,7 +390,20 @@ namespace ScoreOverview
 
 namespace Login
 {
-    export async function login(login : string, password : string) : Promise<boolean>
+    interface IRawLoginResult
+    {
+        success: boolean;
+        first_name? : string;
+        last_name? : string;
+    }
+
+    interface IStudentInformation
+    {
+        firstName : string;
+        lastName : string;
+    }
+
+    export async function login(login : string, password : string) : Promise<IStudentInformation | null>
     {
         const url = '/login';
         const method = 'POST';
@@ -401,9 +414,16 @@ namespace Login
         headers.set('Content-Type', 'application/json');
         
         const rawResponse = await fetch(url, { headers, method, body, credentials: 'include' });
-        const response : boolean = await rawResponse.json();
+        const response : IRawLoginResult = await rawResponse.json();
      
-        return response;
+        if ( response.success )
+        {
+            return { firstName: response.first_name, lastName: response.last_name };
+        }
+        else
+        {
+            return null;
+        }
     }
 }
 
