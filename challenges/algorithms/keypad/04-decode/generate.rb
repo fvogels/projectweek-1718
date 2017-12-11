@@ -11,7 +11,6 @@ input = (1..100).map do
     key.to_s * n
 end.join(' ')
 
-input = Keypad.remove_redundant_whitespace input
 output = Keypad.to_string input
 
 case ARGV[0]
