@@ -35,13 +35,14 @@ class KeypadTests < Test::Unit::TestCase
         check 'x', '99'
         check 'y', '999'
         check 'z', '9999'
+        check ' ', '0'
     end
 
     def test_strings
         check 'aa', '2 2'
         check 'abc', '2 22 222'
-        check 'an', '266'
-        check 'adgj', '2345'
+        check 'an', '2 66'
+        check 'adgj', '2 3 4 5'
     end
 
     def test_cyclic
@@ -53,6 +54,12 @@ class KeypadTests < Test::Unit::TestCase
         assert_equal('z', Keypad.to_string('9999'))
         assert_equal('z', Keypad.to_string('99999999'))
         assert_equal('az', Keypad.to_string('222299999999'))
+        assert_equal('  ', Keypad.to_string('00'))
+    end
+
+    def test_noncyclic_space
+        assert_equal('   ', Keypad.to_string('000', cyclic_space: false))
+        assert_equal(' ', Keypad.to_string('000', cyclic_space: true))
     end
 
     def test_remove_redundant_whitespace

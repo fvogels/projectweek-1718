@@ -15,7 +15,7 @@ module Keypad
     }
 
     def self.inverse_keypad
-        Hash['abcdefghijklmnopqrstuvwxyz'.chars.map do |letter|
+        Hash['abcdefghijklmnopqrstuvwxyz '.chars.map do |letter|
             num, str = KEYPAD.to_a.find do |n, chars|
                 chars.include? letter
             end
@@ -35,14 +35,12 @@ module Keypad
 
         str.chars.map do |char|
             INVERSE_KEYPAD[char]
-        end.inject('') do |acc, x|
-            infix = if !acc.empty? && acc[-1] == x[0] then ' ' else '' end
-
-            acc + infix + x
+        end.inject do |acc, x|
+            acc + ' ' + x
         end
     end
 
-    def self.to_string(digits)
+    def self.to_string(digits, cyclic_space: false)
         typecheck do
             assert digits: satisfies_regex(/^[0-9 ]+$/)
         end
@@ -52,9 +50,14 @@ module Keypad
         end.map do |str, _|
             digit = str[0].to_i
             repeat = str.size
-            letters = KEYPAD[digit]
 
-            letters[(repeat - 1) % letters.size]
+            if digit == 0 && !cyclic_space
+                " " * repeat
+            else
+                letters = KEYPAD[digit]
+
+                letters[(repeat - 1) % letters.size]
+            end
         end.join
     end
 

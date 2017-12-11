@@ -1,16 +1,6 @@
-extend Challenges::Judging::BoolJudgment
-
 id 'transform1'
 
-inputs do
-    text :matrix
-end
-
-def judge(matrix:)
-    expected = [ [0.707107, -0.707107], [0.707107, 0.707107] ]
-
-    Challenges::Judging.matrix2d(actual: matrix, expected: expected)
-end
+extend Challenges::Templates.matrix(expected: [ [0.707107, -0.707107], [0.707107, 0.707107] ])
 
 def test
     raise Failure unless judge(matrix: '[ 0.707107, -0.707107; 0.707107, 0.707107]') == success

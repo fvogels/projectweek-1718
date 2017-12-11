@@ -281,10 +281,18 @@ module TypeChecking
       end
     end
 
-    def array(type)
+    def numeric
+      of_class(Numeric)
+    end
+
+    def matrix(size: nil)
+      array(array(numeric, size: nil), size: nil)
+    end
+
+    def array(type, size: nil)
       predicate do
         check do |value|
-          Array === value and value.all? { |x| type === x }
+          Array === value and value.all? { |x| type === x } and (if size then value.size == size else true end)
         end
 
         feedback do |vs|
