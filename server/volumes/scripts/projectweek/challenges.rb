@@ -261,7 +261,7 @@ module Challenges
 
     def self.find_all_challenges
         if block_given?
-            Internals::BY_ID.values.each do |challenge|
+            Internals::BY_PATH.values.each do |challenge|
                 yield challenge
             end
         else
