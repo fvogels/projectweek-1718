@@ -124,6 +124,10 @@ module Database
         Submission.where(status: :unjudged).order(:timestamp)
     end
 
+    def self.find_judging_submissions
+        Submission.where(status: :judging).order(:timestamp)
+    end
+
     def self.unjudge_all_submissions
         Submission.all.update_all(:status => 'unjudged')
     end

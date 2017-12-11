@@ -1,6 +1,6 @@
 extend Challenges::Judging::BoolJudgment
 
-id 'keypad-decode4'
+id 'keypad-decode3'
 
 inputs do
     text :text

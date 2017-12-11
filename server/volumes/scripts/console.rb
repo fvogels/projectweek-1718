@@ -13,8 +13,8 @@ def reset
     Challenges.reset
 end
 
-def refresh
-    Judge.judge_and_score_all
+def refresh(all = true)
+    Judge.judge_and_score_all(include_judging: all)
 end
 
 def dummy

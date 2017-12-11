@@ -87,7 +87,7 @@ module Challenges
                 end
 
                 def judge(#{variable}:)
-                    if case_sensitive
+                    if #{case_sensitive}
                         #{variable} == "#{expected}"
                     else
                         #{variable}.downcase == "#{expected}".downcase
