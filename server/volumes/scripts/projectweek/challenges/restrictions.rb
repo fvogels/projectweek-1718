@@ -39,7 +39,7 @@ module Challenges
 
             def verify(past_submissions)
                 if past_submissions.size >= @max
-                    [ "Maximum allowed submissions (#{@max}) has been reached" ]
+                    [ "Maximum aantal inzendingen (#{@max}) bereikt" ]
                 else
                     []
                 end

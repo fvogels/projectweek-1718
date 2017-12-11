@@ -30,7 +30,10 @@ module Challenges
             def initialize(directory:, path:)
                 @directory = directory
                 @path = path
-                @submission_restriction = SubmissionRestrictions::TimeBetweenSubmissions.new(60)
+
+                restrictions do
+                    seconds_between_submissions 60
+                end
             end
     
             def hash(x)
