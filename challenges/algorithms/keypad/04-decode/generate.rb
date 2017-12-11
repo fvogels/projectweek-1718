@@ -1,18 +1,24 @@
 require 'keypad'
 
-rng = Random.new 46637
+KEYS = [2,3,4,5,6,7,8,9,0]
 
-xs = (2..9).map do |n|
-    r = if n == 7 || n == 9 then 4 else 3 end
+srand 13446
 
-    (1..r).map do |k|
-        n.to_s * k
-    end
-end.flatten(1)
+input = (1..100).map do
+    key = KEYS[rand(KEYS.size)]
+    n = rand(10)
 
-input = (xs * 20).shuffle(random: rng).join(' ')
+    key.to_s * n
+end.join(' ')
+
+input = Keypad.remove_redundant_whitespace input
 output = Keypad.to_string input
 
-puts input
-puts
-puts output
+case ARGV[0]
+when '--input'
+    puts input
+when '--solution'
+    puts output
+else
+    abort "Run with --input or --solution"
+end
