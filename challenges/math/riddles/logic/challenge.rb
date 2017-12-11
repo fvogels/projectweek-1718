@@ -1,4 +1,4 @@
-id 'geom-impossible'
+id 'logic'
 
 extend Challenges::Templates.integer(expected: 3)
 
