@@ -9,4 +9,6 @@ Letters worden cyclisch afgegaan worden indien men "te vaak" op dezelfde toets d
 * `222` geeft c
 * `2222` geeft weer a
 
+Dit geldt voor deze opgave ook voor de spatie: `000` moet ge&iuml;nterpreteerd worden als een enkele spatie.
+
 Zet [deze toetsaanslagen](input.txt) om naar tekst. Groepjes cijfers die een letter voorstellen zijn telkens gescheiden door een spatie.

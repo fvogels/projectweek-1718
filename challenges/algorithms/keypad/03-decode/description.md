@@ -9,6 +9,8 @@ Letters worden cyclisch afgegaan. Bijvoorbeeld:
 * `222` geeft c.
 * `2222` geeft weer a.
 
+Dit geldt ook voor de spatie: `000` moet ge&iuml;nterpreteerd worden als een enkele spatie.
+
 Zet onderstaande toetsaanslagen om naar tekst. Groepjes cijfers die een letter voorstellen zijn telkens gescheiden door een spatie.
 
 ```

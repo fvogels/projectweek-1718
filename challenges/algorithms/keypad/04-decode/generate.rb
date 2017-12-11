@@ -11,7 +11,7 @@ input = (1..100).map do
     key.to_s * n
 end.join(' ')
 
-output = Keypad.to_string input
+output = Keypad.to_string(input, cyclic_space: true)
 
 case ARGV[0]
 when '--input'

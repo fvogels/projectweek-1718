@@ -1,5 +1,6 @@
 mkdir -p resources
-cp input.txt resources
+
+ruby generate.rb --input > resources/input.txt
 
 for file in `ls *.tex`; do
     pdflatex $file;

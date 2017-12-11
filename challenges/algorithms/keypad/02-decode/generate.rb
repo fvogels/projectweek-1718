@@ -5,7 +5,7 @@ rng = Random.new 46637
 digits = [0] + (2..9).to_a
 
 xs = digits.map do |n|
-    r = if n == 7 || n == 9 then 4 else 3 end
+    r = Keypad::KEYPAD[n].size
 
     (1..r).map do |k|
         n.to_s * k
@@ -15,6 +15,13 @@ end.flatten(1)
 input = (xs * 20).shuffle(random: rng).join(' ')
 output = Keypad.to_string input
 
-puts input
-puts
-puts output
+
+
+case ARGV[0]
+when '--input'
+    puts input
+when '--solution'
+    puts output
+else
+    abort "Run with --input or --solution"
+end
