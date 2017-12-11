@@ -73,7 +73,11 @@ get '/' do
 end
 
 get '/login' do
-    send_file((Settings::STATIC_RESOURCES_ROOT + 'index.html').to_s)
+    # send_file((Settings::STATIC_RESOURCES_ROOT + 'index.html').to_s)
+
+    # TODO Remove!
+    login 'r0000000'
+    redirect '/challenges'
 end
 
 get '/login/:id' do |id|
@@ -189,7 +193,7 @@ namespace '/api/v1' do
 
     # Get challenge-specific information
     get '/challenges/*' do |path_string|
-        if not logged_in?
+        if !logged_in? and !Debug.debug? # TODO!! remove " and !Debug.debug?"
             halt 401
         else
             begin

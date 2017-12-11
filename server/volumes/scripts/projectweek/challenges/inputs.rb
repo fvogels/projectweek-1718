@@ -65,6 +65,36 @@ module Challenges
             end
         end
 
+        class Numerical < Base
+            def initialize
+                @regex_string = '^-?\d+(\.\d+)?$'
+                @regex = Regexp.new @regex_string
+            end
+    
+            def validate(s)
+                typecheck do
+                    assert s: string
+                end
+
+                @regex =~ s
+            end
+
+            def parse(s)
+                typecheck do
+                    assert s: string
+                end
+
+                s.to_f
+            end
+    
+            def to_hash
+                {
+                    type: 'text',
+                    options: { regex: @regex_string }
+                }
+            end
+        end
+
         class Regex < Base
             def initialize(max_size: 20)
                 @max_size = max_size
@@ -200,6 +230,12 @@ module Challenges
         def integer(variable)
             input_type = InputTypes::Integer.new
 
+            add_input( Input.new(variable, input_type) )
+        end
+
+        def numerical(variable)
+            input_type = InputTypes::Numerical.new
+            
             add_input( Input.new(variable, input_type) )
         end
 

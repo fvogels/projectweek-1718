@@ -66,6 +66,36 @@ module Challenges
             m
         end
 
+        def self.numerical(expected:, variable: :number, epsilon: 0.0001)
+            m = Module.new
+
+            source = <<-END
+                include Challenges::Judging::BoolJudgment
+
+                def inputs
+                    unless @inputs
+                        context = InputsContext.new
+
+                        context.instance_eval do
+                            numerical :#{variable}
+                        end
+
+                        @inputs = context.build
+                    end
+
+                    @inputs
+                end
+
+                def judge(#{variable}:)
+                    (#{variable} - #{expected}).abs <= #{epsilon}
+                end
+            END
+
+            m.module_eval source
+
+            m
+        end
+
         def self.text(expected:, variable: 'text', case_sensitive: true)
             m = Module.new
 
