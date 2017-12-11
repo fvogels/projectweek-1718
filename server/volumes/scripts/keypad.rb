@@ -57,4 +57,12 @@ module Keypad
             letters[(repeat - 1) % letters.size]
         end.join
     end
+
+    def self.remove_redundant_whitespace(str)
+        typecheck do
+            assert str: satisfies_regex(/^[0-9 ]+$/)
+        end
+
+        str.strip.gsub(/([0-9])\s+(?!\1)/, '\1')
+    end
 end

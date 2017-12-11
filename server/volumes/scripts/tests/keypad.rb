@@ -54,4 +54,14 @@ class KeypadTests < Test::Unit::TestCase
         assert_equal('z', Keypad.to_string('99999999'))
         assert_equal('az', Keypad.to_string('222299999999'))
     end
+
+    def test_remove_redundant_whitespace
+        assert_equal('12', Keypad.remove_redundant_whitespace('1 2'))
+        assert_equal('1 1', Keypad.remove_redundant_whitespace('1 1'))
+        assert_equal('1 1222333', Keypad.remove_redundant_whitespace('1 1 222 333'))
+        assert_equal('1 1', Keypad.remove_redundant_whitespace('1  1'))
+        assert_equal('1 1', Keypad.remove_redundant_whitespace('1      1'))
+        assert_equal('1', Keypad.remove_redundant_whitespace(' 1'))
+        assert_equal('1', Keypad.remove_redundant_whitespace('1 '))
+    end
 end
