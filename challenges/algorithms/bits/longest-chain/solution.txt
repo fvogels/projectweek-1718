@@ -1,0 +1,5 @@
+LongestSeries[n_]:=Max@@(Length/@Split[IntegerDigits[n,2]])
+
+Module[{k=0},
+    While[LongestSeries[2017k]<21,++k];2017k]
+536870941

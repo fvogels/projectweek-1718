@@ -1,7 +1,5 @@
 # Aantal bits
 
-Tel het aantal 1-bits in het volgende getal:
+2017 geschreven in binaire vorm is `11111100001`. Deze vorm bevat 7 `1`-tjes.
 
-```
-12345678987654321
-```
+Zoek het kleinste veelvoud van 2017 waarvan de binaire notatie minstens 25 `1`-bits bevat.

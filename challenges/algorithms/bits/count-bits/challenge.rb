@@ -1,3 +1,3 @@
 id 'count-bits'
 
-extend Challenges::Templates.integer(expected: 27)
+extend Challenges::Templates.integer(expected: 132119551)

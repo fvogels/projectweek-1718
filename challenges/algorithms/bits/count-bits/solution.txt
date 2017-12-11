@@ -1,0 +1,5 @@
+BitCount[n_]:=Count[IntegerDigits[n,2],1]
+
+Module[{k=0},
+    While[BitCount[2017k]<25,++k];2017k]
+132119551
