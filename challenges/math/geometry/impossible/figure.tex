@@ -1,0 +1,23 @@
+\documentclass{standalone}
+\usepackage{tikz}
+\usepackage[T1]{fontenc}
+
+\usetikzlibrary{calc,math}
+
+\begin{document}
+
+\begin{tikzpicture}
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (-20:7);
+  \coordinate (C) at (10:8);
+  \coordinate (D) at (45:4);
+
+  \draw[ultra thick,red!50!white] (A) -- (B) node[below,midway] {7};
+  \draw[ultra thick,green!50!black] (B) -- (C) node[right,midway] {6};
+  \draw[ultra thick,orange] (C) -- (D) node[above,midway] {5};
+  \draw[ultra thick,magenta] (A) -- (D) node[above,midway] {4};
+  \draw[ultra thick,cyan] (A) -- (C) node[pos=0.6,above] {8};
+  \draw[ultra thick,blue!75!black] (B) -- (D) node[right,midway] {9};
+\end{tikzpicture}
+
+\end{document}
