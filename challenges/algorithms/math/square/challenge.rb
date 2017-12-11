@@ -1,3 +1,3 @@
-id 'primes-2017'
+id 'square'
 
 extend Challenges::Templates.integer(expected: 41)
