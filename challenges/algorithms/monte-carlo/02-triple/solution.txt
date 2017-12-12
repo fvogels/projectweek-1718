@@ -1,0 +1,10 @@
+Simulate[]:=MemberQ[Values[Counts[Table[RandomInteger[{1,6}],{5}]]],3];
+MonteCarlo[k_]:=Module[{count=0,n=k},
+    While[n>0,
+        If[Simulate[],count++];
+        n--;
+    ];
+    Round[(100count)/k]]
+
+MonteCarlo[1000000]
+19
