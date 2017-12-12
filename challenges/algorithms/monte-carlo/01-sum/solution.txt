@@ -1,0 +1,11 @@
+Simulate[]:=Plus@@Table[RandomInteger[{1,6}],{5}]>20;
+
+MonteCarlo[k_]:=Module[{count=0,n=k},
+    While[n>0,
+        If[Simulate[],count++];
+        n--;
+    ];
+    Round[(100count)/k]]
+
+MonteCarlo[1000000]
+22
