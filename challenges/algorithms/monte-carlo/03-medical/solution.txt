@@ -1,0 +1,12 @@
+MonteCarlo[n_]:=Module[{positives=0,falsePositives=0,k=n,sick,positive},
+    While[k>0,
+        k--;
+        sick=RandomReal[]<0.01;
+        positive=If[sick,RandomReal[]<0.9,RandomReal[]<0.1];
+            If[positive,
+                positives++;
+                If[!sick,falsePositives++]]];
+    Round[(100falsePositives)/positives]]
+
+MonteCarlo[1000000]
+92
