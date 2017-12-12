@@ -8,4 +8,4 @@ of een persoon hieraan lijdt. Deze test is voor 90% betrouwbaar, m.a.w.
 * Voor gezonde personen zal de test in 90% dit beamen, maar in 10% toch melden dat de persoon lijdt aan X.
 
 We nemen een willekeurig persoon uit de bevolking. De test is positief, d.i. zegt dat de persoon aandoening X heeft.
-Wat is de kans dat de test zich vergist en de persoon eigenlijk gezond is?
+Wat is de kans dat de test zich vergist en de persoon eigenlijk gezond is? M.a.w. wat is de kans op "mirakuleuze genezingen"?
