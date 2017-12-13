@@ -1,3 +1,3 @@
-id 'monte-carlo/triple'
+id 'monte-carlo/miracle'
 
 extend Challenges::Templates.integer(expected: 92)
