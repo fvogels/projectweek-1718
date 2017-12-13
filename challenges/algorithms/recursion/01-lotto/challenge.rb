@@ -1,6 +1,6 @@
 extend Challenges::Judging::BoolJudgment
 
-id 'recursion1'
+id 'recursion-lotto'
 
 inputs do
     text :text
