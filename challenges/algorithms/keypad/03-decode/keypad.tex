@@ -1,0 +1,29 @@
+\documentclass{standalone}
+\usepackage{tikz}
+\usepackage[T1]{fontenc}
+
+\usetikzlibrary{calc,shadings}
+
+
+\newcommand{\imagewidth}{6}
+\newcommand{\imageheight}{6}
+
+
+\begin{document}
+
+\begin{tikzpicture}[key/.style={draw,minimum width=1.9cm,minimum height=0.9cm,rounded corners=1mm,top color=gray,bottom color=gray!50}]
+  \draw[fill=black] (-1,0.5) rectangle (5,-3.5);
+  \node[key] at (0,0) {1};
+  \node[key] at (2,0) {2 abc};
+  \node[key] at (4,0) {3 def};
+  \node[key] at (0,-1) {4 ghi};
+  \node[key] at (2,-1) {5 jkl};
+  \node[key] at (4,-1) {6 mno};
+  \node[key] at (0,-2) {7 pqrs};
+  \node[key] at (2,-2) {8 tuv};
+  \node[key] at (4,-2) {9 wxyz};
+  \node[key] at (2,-3) {0 \textvisiblespace};
+\end{tikzpicture}
+
+
+\end{document}

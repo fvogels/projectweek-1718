@@ -36,7 +36,7 @@ export default class ChallengeTableView extends React.Component<IProps, IState>
             return (
                 <tr key={challenge.path.join("/")}>
                     {this.renderPathTableCell(challenge.path)}
-                    {this.renderScoreTableCell(challenge.score)}
+                    {this.renderScoreTableCell(challenge)}
                 </tr>
             );
         });
@@ -57,17 +57,19 @@ export default class ChallengeTableView extends React.Component<IProps, IState>
         return <td><Link to={url} className="challenge-link">{path.last()}</Link></td>;
     }
 
-    private renderScoreTableCell(score : number | null) : JSX.Element | null
+    private renderScoreTableCell(challenge : IChallenge) : JSX.Element | null
     {
+        const { score, nextScore } = challenge;
+
         if ( score === null )
         {
-            return null;
+            return <td className="score to-be-gained" title="Te verdienen punten">{nextScore}</td>;
         }
         else
         {
             const className = score > 0 ? "score correct" : "score incorrect";
 
-            return <td className={className}>{score}</td>;
+            return <td className={className} title="Gewonnen aantal punten">{score}</td>;
         }
     }
 }

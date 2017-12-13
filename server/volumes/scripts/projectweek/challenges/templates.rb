@@ -66,6 +66,36 @@ module Challenges
             m
         end
 
+        def self.numerical(expected:, variable: :number, epsilon: 0.0001)
+            m = Module.new
+
+            source = <<-END
+                include Challenges::Judging::BoolJudgment
+
+                def inputs
+                    unless @inputs
+                        context = InputsContext.new
+
+                        context.instance_eval do
+                            numerical :#{variable}
+                        end
+
+                        @inputs = context.build
+                    end
+
+                    @inputs
+                end
+
+                def judge(#{variable}:)
+                    (#{variable} - #{expected}).abs <= #{epsilon}
+                end
+            END
+
+            m.module_eval source
+
+            m
+        end
+
         def self.text(expected:, variable: 'text', case_sensitive: true)
             m = Module.new
 
@@ -87,11 +117,41 @@ module Challenges
                 end
 
                 def judge(#{variable}:)
-                    if case_sensitive
+                    if #{case_sensitive}
                         #{variable} == "#{expected}"
                     else
                         #{variable}.downcase == "#{expected}".downcase
                     end
+                end
+            END
+
+            m.module_eval source
+
+            m
+        end
+
+        def self.matrix(expected:, variable: 'matrix')
+            m = Module.new
+
+            source = <<-END
+                include Challenges::Judging::BoolJudgment
+
+                def inputs
+                    unless @inputs
+                        context = InputsContext.new
+
+                        context.instance_eval do
+                            text :#{variable}
+                        end
+
+                        @inputs = context.build
+                    end
+
+                    @inputs
+                end
+
+                def judge(#{variable}:)
+                    Challenges::Judging.matrix2d(actual: matrix, expected: #{expected})
                 end
             END
 

@@ -1,3 +1,25 @@
-id 'md5'
+extend Challenges::Judging::BoolJudgment
 
-extend Challenges::Templates.text(expected: "TODO", variable: :hash, case_sensitive: false)
+id 'hamming'
+
+inputs do
+    text :indices
+end
+
+def judge(indices:)
+    typecheck do
+        assert indices: string
+    end
+
+    indices.strip.split(/\s*,\s*/).map(&:to_i).sort == [ 0, 6 ]
+end
+
+def test
+    raise Failure unless judge(indices: '0, 6')
+    raise Failure unless judge(indices: '0,6')
+    raise Failure unless judge(indices: ' 0, 6')
+    raise Failure unless judge(indices: '0 ,6')
+    raise Failure unless judge(indices: '6, 0')
+
+    raise Failure if judge(indices: '0, 4')
+end

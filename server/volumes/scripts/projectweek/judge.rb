@@ -44,7 +44,7 @@ module Judge
                 current_judgment_json = challenge.judge(**inputs_hash)
 
                 # Fetch old judgment from database
-                old_judgment = Database.find_judgment(student_id: submission.student_id, challenge_id: submission.challenge_id)
+                old_judgment = Database.find_judgment(student_id: submission.student_id, challenge: challenge)
 
                 old_judgment.transaction do
                     old_judgment.lock!
@@ -68,7 +68,9 @@ module Judge
                 end
 
                 if rescore
-                    Database::Judgment.where(challenge_id: challenge_id).update_all(:score => nil)
+                    challenge_data = Database::Challenge.find(challenge_id)
+                    challenge_data.dirty = true
+                    challenge_data.save!
                 end
 
                 submission.judged!
@@ -81,9 +83,15 @@ module Judge
         end
     end
 
-    def self.judge_all
+    def self.judge_all(include_judging: false)
         Database.find_unjudged_submissions.each do |submission|
             judge submission
+        end
+
+        if include_judging
+            Database.find_judging_submissions.each do |submission|
+                judge submission
+            end
         end
     end
 
@@ -94,8 +102,8 @@ module Judge
         end
     end
 
-    def self.judge_and_score_all
-        judge_all
+    def self.judge_and_score_all(include_judging: false)
+        judge_all(include_judging: include_judging)
         score_all
     end
 end

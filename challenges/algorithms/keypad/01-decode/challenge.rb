@@ -1,11 +1,3 @@
-extend Challenges::Judging::BoolJudgment
-
 id 'keypad-decode1'
 
-inputs do
-    text :text
-end
-
-def judge(text:)
-    text.downcase == 'nokia'
-end
+extend Challenges::Templates.text(expected: 'nokia', case_sensitive: false)

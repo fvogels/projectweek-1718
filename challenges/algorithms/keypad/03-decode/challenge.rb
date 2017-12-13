@@ -1,13 +1,3 @@
-extend Challenges::Judging::BoolJudgment
+id 'keypad-decode4'
 
-id 'keypad-decode3'
-
-inputs do
-    text :text
-end
-
-def judge(text:)
-    expected = 'akysxuqcbfagrurmgvmpqpwcdwyfjmaulmufxhgshftphgqgviezcfhyzbicqgwvscvxwnybedfchsybmejmrczroihsuimgdzbxtelflfnluyqoanghxpsenlvsetjmbihkseztgvqjfliodsqwmtozxeuuqljjcrouncotsyzebpttxocojbkxmnwdijhcokjqlkhnbrsmehpdgaedglvzsejzvtylixbwdhexhipnuuodmyzzigycdbbinrdpowcfsrrjsiaxnikhzukyeauatjgionhsymcbfyptpuvvyvbeqyomvxaugdoxbajbtawowdoicsnvyaitvcddublqnwfemlyksartctaljzxokpvfnktgwgekkwlfnbrqzrxlcjshtriuxfmrdfrrppbnaxuyvekxznmwyylwpwfdhschtpghimrjgkzdjvapalwpmmiezzxgqfooqpktwuzsqllrxejiqqdvfonunranqpthdaqjqkkwrjkzkkfabpvwlgvc'
-
-    text == expected
-end
+extend Challenges::Templates.text(expected: 'blackberry', case_sensitive: false)

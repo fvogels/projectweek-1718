@@ -5,6 +5,9 @@ import ValidatedInput from 'view/challenge-screen/validated-input';
 import { IInput, ISubmission, getChallenge, postChallenge } from 'rest';
 import SubmissionsView from 'view/challenge-screen/submissions-view';
 import DescriptionView from 'view/challenge-screen/description-view';
+import StatusView from 'view/challenge-screen/status-view';
+import { ChallengeStatus } from 'rest';
+
 
 interface IProps
 {
@@ -17,6 +20,10 @@ interface IState
     inputs : Immutable.List<IInput>;
     pastSubmissions : Immutable.List<ISubmission>;
     feedback: Immutable.List<string>;
+    status: ChallengeStatus | null;
+    score : number | null;
+    nextScore : number | null;
+    nSolved : number | null;
 }
 
 export default class ChallengeScreen extends React.Component<IProps, IState>
@@ -34,7 +41,11 @@ export default class ChallengeScreen extends React.Component<IProps, IState>
             description: null,
             inputs: Immutable.List<IInput>(),
             pastSubmissions : Immutable.List<ISubmission>(),
-            feedback: Immutable.List<string>()
+            feedback: Immutable.List<string>(),
+            status: null,
+            score : null,
+            nextScore : null,
+            nSolved : null
         };
     }
 
@@ -52,9 +63,9 @@ export default class ChallengeScreen extends React.Component<IProps, IState>
     private async fetchData(path : string[]) : Promise<void>
     {
         const challenge = await getChallenge(path);
-        const { description, inputs, pastSubmissions } = challenge;
-        
-        this.setState({ description, inputs, pastSubmissions });
+        const { description, inputs, pastSubmissions, status, score, nextScore, nSolved } = challenge;
+
+        this.setState({ description, inputs, pastSubmissions, status, score, nextScore, nSolved });
     }
 
     render()
@@ -79,7 +90,6 @@ export default class ChallengeScreen extends React.Component<IProps, IState>
             });
 
             const feedback = this.renderFeedback();
-
             const pastSubmissionsView = this.state.pastSubmissions.isEmpty() ? '' : <SubmissionsView submissions={this.state.pastSubmissions} />;
             const key = this.props.challengePath.join('/');
 
@@ -90,6 +100,7 @@ export default class ChallengeScreen extends React.Component<IProps, IState>
                         {inputs}
                         <input className="submit" type="button" value="Submit" onClick={() => this.onSubmit()} disabled={!allValid} />
                     </div>
+                    <StatusView status={this.state.status} score={this.state.score} nextScore={this.state.nextScore} nSolved={this.state.nSolved} />
                     {feedback}
                     {pastSubmissionsView}
                 </div>

@@ -1,0 +1,5 @@
+f[i_]:=With[{n=IntegerDigits[i,2]},
+    Flatten[Table[{j,k,HammingDistance[RotateLeft[n,j],RotateLeft[n,k]]},{j,0,Length[n]-1},{k,0,Length[n]-1}],1]]
+
+Part[#,3]&/@f[2017201720172017]//Max
+30

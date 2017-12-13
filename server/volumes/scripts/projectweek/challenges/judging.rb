@@ -29,6 +29,10 @@ module Challenges
             def failure
                 false
             end
+
+            def default_data
+                failure
+            end
         end
 
         # Mixin
@@ -47,6 +51,10 @@ module Challenges
                 end
 
                 data == 1
+            end
+
+            def default_data
+                0
             end
         end
 
@@ -101,6 +109,68 @@ module Challenges
             context.instance_eval(&block)
 
             if context.success
+                success
+            else
+                failure
+            end
+        end
+
+        def self.numeric(actual:, expected:, epsilon: 0.0001)
+            typecheck do
+                assert actual: numeric, expected: numeric, epsilon: numeric
+            end
+
+            (actual - expected).abs <= epsilon
+        end
+
+        def self.matrix2d(actual:, expected:, success: true, failure: false, epsilon: 0.0001)
+            typecheck do
+                assert(actual: string | matrix(size: 2), expected: matrix(size: 2), epsilon: numeric)
+            end
+
+            # If necessary, onvert input string to matrix
+            if String === actual
+                actual = actual.strip
+
+                # Check for enclosing [ ]
+                unless actual.start_with?('[') and actual.end_with?(']')
+                    return failure
+                end
+
+                # Remove enclosing [ ]
+                actual = actual[1...-1]
+
+                rows = actual.split(/\s*;\s*/)
+
+                unless rows.size == 2
+                    return false
+                end
+
+                r1 = rows[0].split(/\s*,\s*/).map(&:to_f)
+                r2 = rows[1].split(/\s*,\s*/).map(&:to_f)
+                
+                unless r1.size == 2 and r2.size == 2
+                    return false
+                end
+
+                actual = [r1, r2]
+            end
+
+            typecheck do
+                assert(actual: matrix(size: 2), expected: matrix(size: 2), epsilon: numeric)
+            end
+
+            # Check equality
+            are_equal = (0...actual.size).all? do |i|
+                (0...actual[i].size).all? do |j|
+                    x = actual[i][j]
+                    y = expected[i][j]
+
+                    Challenges::Judging.numeric(actual: x, expected: y, epsilon: epsilon)
+                end
+            end
+
+            if are_equal
                 success
             else
                 failure

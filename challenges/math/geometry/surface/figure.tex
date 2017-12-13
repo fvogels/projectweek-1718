@@ -1,0 +1,37 @@
+\documentclass{standalone}
+\usepackage{tikz}
+\usepackage[T1]{fontenc}
+
+\usetikzlibrary{calc,math}
+
+\begin{document}
+
+\begin{tikzpicture}[line/.style={ultra thick,blue!75!black}]
+  \coordinate (P) at (120:2);
+  \coordinate (Q) at (180:2);
+  \coordinate (R) at (240:2);
+  \coordinate (S) at (300:2);
+  \coordinate (T) at (0:2);
+  \coordinate (U) at (60:2);
+  \coordinate (A) at (intersection of P--Q and T--U);
+  \coordinate (B) at (intersection of P--Q and R--S);
+  \coordinate (C) at (intersection of T--U and R--S);
+
+  \path[fill=cyan] (P) -- (U) -- (A) -- cycle;
+  \draw[line] (P) -- (Q) -- (R) -- (S) -- (T) -- (U) -- cycle;
+  \draw[line] (P) -- (A) -- (U);
+  \draw[line] (Q) -- (B) -- (R);
+  \draw[line] (S) -- (C) -- (T);
+ 
+  \node[anchor=south east] at (P) {P};
+  \node[anchor=south east] at (Q) {Q};
+  \node[anchor=north] at (R) {R};
+  \node[anchor=north] at (S) {S};
+  \node[anchor=south west] at (T) {T};
+  \node[anchor=south west] at (U) {U};
+  \node[anchor=south] at (A) {A};
+  \node[anchor=north east] at (B) {B};
+  \node[anchor=north west] at (C) {C};
+\end{tikzpicture}
+
+\end{document}

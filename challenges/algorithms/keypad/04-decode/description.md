@@ -1,12 +1,14 @@
 # Keypad
 
-Letters worden cyclisch afgegaan. Bijvoorbeeld:
+![Key pad](keypad.png)
 
-* `2` geeft a.
-* `22` geeft b.
-* `222` geeft c.
-* `2222` geeft weer a.
+Letters worden cyclisch afgegaan worden indien men "te vaak" op dezelfde toets drukt. Bijvoorbeeld:
 
-Zet onderstaande toetsaanslagen om naar tekst. Groepjes cijfers die een letter voorstellen zijn telkens gescheiden door een spatie.
+* `2` geeft a
+* `22` geeft b
+* `222` geeft c
+* `2222` geeft weer a
 
-# TODO: blackberry
+Dit geldt voor deze opgave ook voor de spatie: `000` moet ge&iuml;nterpreteerd worden als een enkele spatie.
+
+Zet [deze toetsaanslagen](input.txt) om naar tekst. Groepjes cijfers die een letter voorstellen zijn telkens gescheiden door een spatie.

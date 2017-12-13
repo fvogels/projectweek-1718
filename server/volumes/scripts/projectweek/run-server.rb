@@ -8,6 +8,7 @@ require 'json'
 require 'projectweek/challenges'
 require 'projectweek/settings'
 require 'projectweek/log'
+require 'projectweek/credentials'
 
 
 set :bind, '0.0.0.0'
@@ -19,17 +20,15 @@ enable :sessions
 module LoginHelpers
     def logged_in?
         session.has_key?(:student_id) and not session[:student_id].nil?
-
-        true # TODO REMOVE!!
     end
 
     def student_id
         session[:student_id]
-
-        'r1234567' # TODO REMOVE!!
     end
 
     def login(student_id)
+        log_info "Student #{student_id} logged in"
+
         session[:student_id] = student_id
     end
 
@@ -42,6 +41,10 @@ end
 module MiscHelpers
     def post_data
         request.body.read
+    end
+
+    def post_json
+        JSON.parse post_data
     end
 
     def log_info(message)
@@ -70,20 +73,53 @@ get '/' do
 end
 
 get '/login' do
-    "<html>Login page</html>"
+    # send_file((Settings::STATIC_RESOURCES_ROOT + 'index.html').to_s)
+
+    # TODO Remove!
+    login 'r0000000'
+    redirect '/challenges'
 end
 
 get '/login/:id' do |id|
     login id
-    redirect '/index.html'
+
+    redirect '/challenges'
+end
+
+post '/login' do
+    credentials = post_json
+    result = authenticate(id: credentials['login'], password: credentials['password'])
+
+    if result
+        login credentials['login']
+
+        result['success'] = true
+        result.to_json
+    else
+        { success: false }.to_json
+    end
 end
 
 get '/logout' do
     logout
+
+    redirect '/login'
+end
+
+get '/scores' do
+    if not logged_in?
+        redirect '/login'
+    else
+        send_file((Settings::STATIC_RESOURCES_ROOT + 'index.html').to_s)
+    end
 end
 
 get '/challenges' do
-    send_file((Settings::STATIC_RESOURCES_ROOT + 'index.html').to_s)
+    if not logged_in?
+        redirect '/login'
+    else
+        send_file((Settings::STATIC_RESOURCES_ROOT + 'index.html').to_s)
+    end
 end
 
 get '/challenges/*' do |path_string|
@@ -120,59 +156,84 @@ end
 
 # REST API
 namespace '/api/v1' do
+    # Get students information
+    get '/scores' do
+        if not logged_in?
+            halt 401
+        else
+            Database.find_student_scores.to_json
+        end
+    end
+
     # Get challenge list
     get '/challenges' do
-        challenges = Challenges.find_all_challenges
+        if not logged_in?
+            halt 401
+        else
+            challenges = Challenges.find_all_challenges
 
-        # Fetch scores in one go
-        scores = {}
-        judgments = Database::find_judgments_for_student(student_id: student_id).each do |judgment|
-            scores[judgment.challenge_id] = judgment.score
+            # Fetch scores in one go
+            scores = {}
+            judgments = Database::find_judgments_for_student(student_id: student_id).each do |judgment|
+                scores[judgment.challenge_id] = judgment.score
+            end
+
+            { :challenges => challenges.map do |challenge|
+                statistics = challenge.statistics
+
+                { 
+                    :path => challenge.path.join('/'),
+                    :score => scores[challenge.id],
+                    :nextScore => statistics[:next_score],
+                    :nSolved => statistics[:n_solved]
+                }
+            end }.to_json
         end
-
-        { :challenges => challenges.map do |challenge|
-            { 
-                :path => challenge.path.join('/'),
-                :score => scores[challenge.id]
-            }
-        end }.to_json
     end
 
     # Get challenge-specific information
     get '/challenges/*' do |path_string|
-        begin
-            log_info "GET challenge #{path_string} by #{student_id}"
+        if !logged_in? and !Debug.debug? # TODO!! remove " and !Debug.debug?"
+            halt 401
+        else
+            begin
+                log_info "GET challenge #{path_string} by #{student_id}"
 
-            challenge = find_challenge(path: path_string.split('/'))
-            challenge.get(student_id: student_id)
+                challenge = find_challenge(path: path_string.split('/'))
+                challenge.get(student_id: student_id)
 
-        rescue Challenges::ChallengeNotFoundError
-            halt 404
+            rescue Challenges::ChallengeNotFoundError
+                halt 404
+            end
         end
     end
 
     # Challenge submission
     post '/challenges/*' do |path_string|
-        begin
-            log_info "POST challenge #{path_string} by #{student_id}"
+        if not logged_in?
+            halt 401
+        else
+            begin
+                log_info "POST challenge #{path_string} by #{student_id}"
 
-            challenge = find_challenge(path: path_string.split('/'))
-            submitted_data = JSON.parse post_data
-            post_check_messages = challenge.post_check(student_id: student_id, data: submitted_data)
+                challenge = find_challenge(path: path_string.split('/'))
+                submitted_data = post_json
+                post_check_messages = challenge.post_check(student_id: student_id, data: submitted_data)
 
-            if post_check_messages.empty?
-                challenge.post(student_id: student_id, post_data: submitted_data, ip_address: ip_address)
+                if post_check_messages.empty?
+                    challenge.post(student_id: student_id, post_data: submitted_data, ip_address: ip_address)
 
-                { status: 'ok', messages: [ 'Goed ontvangen. Je inzending zal binnenkort beoordeeld worden.' ] }.to_json
-            else
-                { status: 'nok', messages: post_check_messages }.to_json
+                    { status: 'ok', messages: [ 'Goed ontvangen. Je inzending zal binnenkort beoordeeld worden.' ] }.to_json
+                else
+                    { status: 'nok', messages: post_check_messages }.to_json
+                end
+
+            rescue Challenges::ChallengeNotFoundError
+                halt 404
+
+            rescue JSON::ParserError
+                halt 400
             end
-
-        rescue Challenges::ChallengeNotFoundError
-            halt 404
-
-        rescue JSON::ParserError
-            halt 400
         end
     end
 end

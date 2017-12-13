@@ -1,9 +1,14 @@
 id 'transform1'
 
-inputs do
-    text :answer
-end
+extend Challenges::Templates.matrix(expected: [ [0.707107, -0.707107], [0.707107, 0.707107] ])
 
-def judge(answer:)
-    answer.downcase == 'the usual suspects'
+def test
+    raise Failure unless judge(matrix: '[ 0.707107, -0.707107; 0.707107, 0.707107]') == success
+    raise Failure unless judge(matrix: '[ 0.7071, -0.7071; 0.7071, 0.7071]') == success
+    raise Failure unless judge(matrix: '  [ 0.7071, -0.7071; 0.7071, 0.7071]') == success
+    raise Failure unless judge(matrix: '  [ 0.7071, -0.7071; 0.7071, 0.7071]   ') == success
+    raise Failure unless judge(matrix: '  [ 0.7071,-0.7071;0.7071,0.7071]   ') == success
+    raise Failure unless judge(matrix: '  [ 0.7071 ,-0.7071  ; 0.7071 , 0.7071  ]   ') == success
+    raise Failure if judge(matrix: '[ 0.708, -0.7071; 0.7071, 0.7071]') == success
+    raise Failure if judge(matrix: '  [ 0.7071,-0.7071,0.7071,0.7071]   ') == success
 end

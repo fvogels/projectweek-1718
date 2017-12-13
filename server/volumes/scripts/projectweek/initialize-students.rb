@@ -1,15 +1,17 @@
-require_relative 'projectweek/db'
+require 'projectweek/db'
 
 
 DATA.readlines.each do |line|
     id, fname, lname = line.strip.split(/,/)
 
-    Database.add_student(id: id, fname: fname, lname: lname, password: 't')
+    Database.add_student(id: id, fname: fname, lname: lname, password: 't', silent: true)
 end
 
 
 __END__
 r1234567,Boaty,McBoatface
+u0057764,Frederic,Vogels
+u0000000,Jan,Van Hee
 r0705890,Amber,Dupont
 r0702116,Anusorn,Khongsomprat
 r0702967,Anwar,Haidari

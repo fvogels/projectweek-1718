@@ -2,6 +2,7 @@ import * as Immutable from 'immutable';
 
 import * as Validators from 'validators';
 import { IValidator } from 'validators';
+import { rank } from 'rank';
 
 
 export namespace Challenges
@@ -11,6 +12,10 @@ export namespace Challenges
         readonly description : any;
         readonly inputs : IRawInput[];
         readonly pastSubmissions : IRawSubmission[];
+        readonly status : "unanswered" | "valid" | "invalid";
+        readonly score : number | null;
+        readonly nextScore : number;
+        readonly nSolved : number;
     }
     
     export interface IRawInput
@@ -29,6 +34,7 @@ export namespace Challenges
     {
         readonly data : any;
         readonly timestamp : string;
+        readonly status : "unjudged" | "judging" | "judging";
     }
 
     export interface IInput
@@ -40,15 +46,22 @@ export namespace Challenges
     
     export interface ISubmission
     {
-        readonly timestamp : Date;
         readonly data : any;
+        readonly timestamp : Date;
+        readonly status : "unjudged" | "judging" | "judging";
     }
     
+    export type ChallengeStatus = "unanswered" | "valid" | "invalid";
+
     export interface IChallenge
     {
         readonly description : any;
         readonly inputs : Immutable.List<IInput>;
         readonly pastSubmissions : Immutable.List<ISubmission>;
+        readonly status : ChallengeStatus;
+        readonly score : number | null;
+        readonly nextScore : number;
+        readonly nSolved : number;
     }
 
     
@@ -69,10 +82,10 @@ export namespace Challenges
 
     function parseSubmission(rawSubmission : IRawSubmission) : ISubmission
     {
-        const { data, timestamp: timestampString } = rawSubmission;
+        const { data, timestamp: timestampString, status } = rawSubmission;
         const timestamp = new Date(timestampString);
         
-        return { data, timestamp };
+        return { data, timestamp, status };
     }
 
     function parseSubmissions(rawSubmissions : IRawSubmission[]) : Immutable.List<ISubmission>
@@ -83,14 +96,14 @@ export namespace Challenges
     export async function getChallenge(path : string[]) : Promise<IChallenge> // TODO: change path's type to List<string>
     {
         const url = getRestChallengeUrl(Immutable.List<string>(path));
-        const rawChallengeString = await fetch(url);
+        const rawChallengeString = await fetch(url, {credentials: 'include'});
         const rawChallenge : IRawChallenge = await rawChallengeString.json();
     
-        const description = rawChallenge.description;
+        const { description, status, score, nextScore, nSolved } = rawChallenge;
         const inputs = parseInputs( rawChallenge.inputs );
         const pastSubmissions = parseSubmissions( rawChallenge.pastSubmissions );
     
-        return { description, inputs, pastSubmissions };
+        return { description, inputs, pastSubmissions, status, score, nextScore, nSolved };
     }
 }
 
@@ -100,6 +113,8 @@ export namespace ChallengeOverview
     {
         readonly path : string;
         readonly score : number | null;
+        readonly nextScore : number;
+        readonly nSolved : number;
     }
 
     export interface IRawOverview
@@ -116,6 +131,8 @@ export namespace ChallengeOverview
     {
         readonly path : Immutable.List<string>;
         readonly score : number | null;
+        readonly nextScore : number;
+        readonly nSolved : number;
     }
 
     export interface ICategory extends IEntry
@@ -134,6 +151,8 @@ export namespace ChallengeOverview
     {
         public readonly path : Immutable.List<string>;
         public readonly score : number | null;
+        public readonly nextScore : number;
+        public readonly nSolved : number;
 
         constructor(rawChallenge : IRawChallenge)
         {
@@ -141,6 +160,8 @@ export namespace ChallengeOverview
 
             this.path = Immutable.List<string>( rawChallenge.path.split('/') );
             this.score = rawChallenge.score;
+            this.nextScore = rawChallenge.nextScore;
+            this.nSolved = rawChallenge.nSolved;
         }
 
         isCategory()
@@ -259,7 +280,7 @@ export namespace ChallengeOverview
     export async function getChallengeOverview() : Promise<ChallengeOverview.ICategory>
     {
         const url = `/api/v1/challenges`;
-        const rawChallengeOverviewString = await fetch(url);
+        const rawChallengeOverviewString = await fetch(url, {credentials: 'include'});
         const rawChallengeOverview : ChallengeOverview.IRawOverview = await rawChallengeOverviewString.json();
         
         return cook(rawChallengeOverview.challenges);
@@ -284,18 +305,139 @@ namespace PostChallenge
         headers.set('Accept', 'application/json');
         headers.set('Content-Type', 'application/json');
         
-        const rawResponse = await fetch(url, { headers, method, body });
+        const rawResponse = await fetch(url, { headers, method, body, credentials: 'include' });
         const response : IRawPostChallengeResponse = await rawResponse.json();
      
         return Immutable.List<string>(response.messages);
     }
 }
 
+namespace ScoreOverview
+{
+    interface IRawStudentScore
+    {
+        student_id : string;
+        first_name : string;
+        last_name : string;
+        total_score : number;
+    }
+
+    export interface IStudentScore
+    {
+        studentId : string;
+        firstName : string;
+        lastName : string;
+        totalScore : number;
+        rank : number;
+    }
+
+    class StudentScore implements IStudentScore
+    {
+        constructor(public studentId : string, public firstName : string, public lastName : string, public totalScore : number, public rank : number)
+        {
+            // NOP
+        }
+
+        compareScore(that : IStudentScore) : number
+        {
+            return this.totalScore - that.totalScore;
+        }
+
+        compareScoreAndName(that : IStudentScore) : number
+        {
+            let scoreComparison = that.totalScore - this.totalScore;
+        
+            if ( scoreComparison !== 0 )
+            {
+                return scoreComparison;
+            }
+            else
+            {
+                let lastNameComparison = this.lastName.localeCompare(that.lastName);
+
+                if ( lastNameComparison !== 0 )
+                {
+                    return lastNameComparison;
+                }
+                else
+                {
+                    return this.firstName.localeCompare(that.firstName);
+                }
+            }
+        }
+    }
+
+    /**
+     * Returns the score overview in sorted order.
+     */
+    export async function getScoreOverview() : Promise<IStudentScore[]>
+    {
+        const url = `/api/v1/scores`;
+        const rawScoresString = await fetch(url, {credentials: 'include'});
+        const rawScores : IRawStudentScore[] = await rawScoresString.json();
+        const scores = rawScores.map( (rawScore) => {
+            const { student_id : studentId, first_name: firstName, last_name: lastName, total_score: totalScore } = rawScore;
+
+            return new StudentScore( studentId, firstName, lastName, totalScore, 0 );
+        });
+
+        scores.sort( (x, y) => x.compareScoreAndName(y) );
+        rank(scores, (x : StudentScore, y : StudentScore) => x.compareScore(y) === 0);
+
+        return scores;
+    }
+}
+
+namespace Login
+{
+    interface IRawLoginResult
+    {
+        success: boolean;
+        first_name? : string;
+        last_name? : string;
+    }
+
+    interface IStudentInformation
+    {
+        firstName : string;
+        lastName : string;
+    }
+
+    export async function login(login : string, password : string) : Promise<IStudentInformation | null>
+    {
+        const url = '/login';
+        const method = 'POST';
+        const body = JSON.stringify( { login, password } );
+    
+        const headers = new Headers();
+        headers.set('Accept', 'application/json');
+        headers.set('Content-Type', 'application/json');
+        
+        const rawResponse = await fetch(url, { headers, method, body, credentials: 'include' });
+        const response : IRawLoginResult = await rawResponse.json();
+     
+        if ( response.success )
+        {
+            return { firstName: response.first_name, lastName: response.last_name };
+        }
+        else
+        {
+            return null;
+        }
+    }
+}
+
+export type ChallengeStatus = Challenges.ChallengeStatus;
 export type ISubmission = Challenges.ISubmission;
 export type IInput = Challenges.IInput;
+export type IChallenge = Challenges.IChallenge;
+export type IStudentScore = ScoreOverview.IStudentScore;
+
 export const getChallenge = Challenges.getChallenge;
 export const getChallengeOverview = ChallengeOverview.getChallengeOverview;
 export const postChallenge = PostChallenge.postChallenge;
+export const getScoreOverview = ScoreOverview.getScoreOverview;
+export const login = Login.login;
 
 export function getHtmlChallengeUrl(path : Immutable.List<string>) : string
 {
