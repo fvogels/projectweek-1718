@@ -1,5 +1,7 @@
 # Ball drop
 
+![Ball Drop](figure.png)
+
 Op deze figuur zien we hoe een rode bal door een veld van pinnen valt om uiteindelijk in een vak (1 tot 6) te belanden
 Wanneer de bal op een pin valt, is de kans fifty fifty dat hij er links of rechts van valt.
 

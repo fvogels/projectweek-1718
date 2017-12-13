@@ -1,0 +1,33 @@
+\documentclass{standalone}
+\usepackage{tikz}
+\usepackage[T1]{fontenc}
+
+\usetikzlibrary{calc,math}
+
+\begin{document}
+
+\begin{tikzpicture}[line/.style={ultra thick}]
+  \foreach \y in {1,...,5} {
+    \foreach \x in {1,...,\y} {
+      \tikzmath{
+        real \px;
+        real \py;
+        \px=-\y/2+\x;
+        \py=-\y+1;
+      }
+      \draw[fill=black] (\px,\py) circle[radius=0.05cm];
+    }
+  }
+  \foreach[count=\i] \x in {-1.5,-0.5,...,2.5} {
+    \draw[line] (\x,-4) -- ++(0,-1);
+  }
+
+  \foreach[count=\i] \x in {-2.5,-1.5,...,2.5} {
+    \node at (\x+0.5,-4.5) {\i};
+  }
+
+  \draw[line] (0,1) -- (-2.5,-4) -- (-2.5,-5) -- (3.5,-5) -- (3.5,-4) -- (1,1);
+  \draw[fill=red] (0.5,1) circle[radius=0.25cm];
+\end{tikzpicture}
+
+\end{document}
