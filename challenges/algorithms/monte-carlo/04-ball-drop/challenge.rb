@@ -1,4 +1,4 @@
-id 'riddles/pascal'
+id 'riddles/balldrop'
 
 extend Challenges::Templates.integer(expected: 4)
 

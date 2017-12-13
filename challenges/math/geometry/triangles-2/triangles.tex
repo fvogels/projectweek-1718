@@ -1,0 +1,17 @@
+\documentclass{standalone}
+\usepackage{tikz}
+\usepackage[T1]{fontenc}
+
+\usetikzlibrary{calc,math}
+
+\begin{document}
+
+\begin{tikzpicture}[line/.style={ultra thick,red}]
+  \draw[line,fill=orange] (0,0) -- (4,0) -- (0,2) -- cycle;
+
+  \foreach \x in {0.1,0.2,...,0.9} {
+    \draw[line] (0,0) -- ($ (4,0) ! \x ! (0,2) $);
+  }
+\end{tikzpicture}
+
+\end{document}
