@@ -9,4 +9,4 @@
 * Bash stuff
 * Ranking (group same scores in same ranking)
 * Bingo
-* Numerical math problem (order numbers before summing)
+* Morse

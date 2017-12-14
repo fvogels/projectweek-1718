@@ -1,4 +1,4 @@
-# Medical
+# Miracle
 
 Zelfs schijnbaar heel betrouwbare medische tests kunnen in de praktijk vaak foute resultaten opleveren.
 Stel dat 1% van de bevolking een bepaalde aandoening X heeft. Er bestaat een test om na te gaan
