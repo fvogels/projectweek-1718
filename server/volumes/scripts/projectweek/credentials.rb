@@ -1,15 +1,19 @@
+require 'net/ldap'
+
 require 'projectweek/db'
 require 'typecheck'
 
 
 def authenticate(id:, password:)
-    typecheck do
-        assert id: string, password: string
-    end
+  ldap = Net::LDAP.new
 
-    begin
-        Database::verify_password(id: id, password: password)
-    rescue Database::UnknownStudentError
-        nil
-    end
+  ldap.host = 'ad.ucll.be'
+  ldap.port = 389
+  ldap.auth id, password
+  
+  if ldap.bind
+    true
+  else
+    false
+  end
 end
