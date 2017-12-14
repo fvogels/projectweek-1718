@@ -1,0 +1,44 @@
+\documentclass{standalone}
+\usepackage{tikz}
+\usepackage[T1]{fontenc}
+
+\usetikzlibrary{calc,math}
+
+
+\pgfkeys{
+  /tikz/.cd,
+  xshear/.style={cm={1,0,#1,1,(0,0)}},
+  yshear/.style={cm={1,#1,0,1,(0,0)}},
+}
+
+\newcommand{\imagewidth}{6}
+\newcommand{\imageheight}{6}
+
+
+\begin{document}
+
+\begin{tikzpicture}[original/.style={opacity=0.75,fill=red},
+                    transformed/.style={fill=blue,opacity=0.75}]
+  \tikzmath{
+    real \x;
+    real \y;
+    \x=\imagewidth / 2;
+    \y=\imageheight / 2;
+  }
+
+  \begin{scope}
+    \path[original] (-1,-1) -- ++(0.2,0) -- ++(0,.5) -- ++(0.8,0) -- ++(0,-0.5) -- ++(0.4,0) -- ++(0,0.5) -- ++(0.3,0) -- ++(0,-0.5) -- (1,-1) -- (1,0.75) --
+                    ($ (1,0.75) ! 0.2 ! (0,1) $) -- ++(0,0.4) -- ++(-0.2,0) -- ($ (1,0.75) ! 0.4 ! (0,1) $)  -- (0,1) -- (-1,0.75) -- cycle;
+  \end{scope}
+
+  \begin{scope}[yshear=1,xscale=0.5]
+    \path[transformed] (-1,-1) -- ++(0.2,0) -- ++(0,.5) -- ++(0.8,0) -- ++(0,-0.5) -- ++(0.4,0) -- ++(0,0.5) -- ++(0.3,0) -- ++(0,-0.5) -- (1,-1) -- (1,0.75) --
+                    ($ (1,0.75) ! 0.2 ! (0,1) $) -- ++(0,0.4) -- ++(-0.2,0) -- ($ (1,0.75) ! 0.4 ! (0,1) $)  -- (0,1) -- (-1,0.75) -- cycle;
+  \end{scope}
+
+  \draw[help lines] (-\x,-\y) grid (\x,\y);
+  \draw[-latex] (-\x,0) -- (\x,0);
+  \draw[-latex] (0,-\y) -- (0,\y);
+\end{tikzpicture}
+
+\end{document}
