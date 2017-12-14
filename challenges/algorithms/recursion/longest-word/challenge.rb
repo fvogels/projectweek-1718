@@ -1,3 +1,3 @@
-id 'keypad-decode1'
+id 'longest-word'
 
-extend Challenges::Templates.text(expected: 'nokia', case_sensitive: false)
+extend Challenges::Templates.text(expected: 'hydroxydesoxycorticosterone', case_sensitive: false)
