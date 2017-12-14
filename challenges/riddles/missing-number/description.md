@@ -1,4 +1,4 @@
-# Next Number
+# Missing Number
 
 Welk getal volgt er in het rijtje?
 
