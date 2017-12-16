@@ -1,3 +1,3 @@
-id 'movie-swan'
+id 'movie-interstellar'
 
-extend Challenges::Templates.text(expected: 'Black Swan', case_sensitive: false)
+extend Challenges::Templates.text(expected: 'Interstellar', case_sensitive: false)
