@@ -1,3 +1,3 @@
 id 'red-circles'
 
-extend Challenges::Templates.integer(expected: 0)
+extend Challenges::Templates.numerical(expected: 0)
