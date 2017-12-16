@@ -1,3 +1,3 @@
 id 'geom-irrhex'
 
-extend Challenges::Templates.integer(expected: 12)
+extend Challenges::Templates.numerical(expected: 12)
