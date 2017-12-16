@@ -4,20 +4,15 @@ require 'projectweek/log'
 
 
 module Judge
-    def self.log_info(message)
-        Log.judge_logger.info('judge') { message }
-    end
-
-    def self.log_error(message)
-        Log.judge_logger.error('judge') { message }
-    end
+    LOGGER = Log::ProgNamer.new(Log.log, "Judge")
 
     def self.judge(submission)
         typecheck do
             assert submission: of_class(Database::Submission)
         end
 
-        log_info "Judging submission #{submission.submission_id} (challenge #{submission.challenge_id}, student #{submission.student_id})"
+        LOGGER.info "Judging submission #{submission.submission_id} (challenge #{submission.challenge_id}, student #{submission.student_id})"
+        
         already_judged = false
         rescore = false
 
