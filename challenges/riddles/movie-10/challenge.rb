@@ -1,3 +1,3 @@
-id 'movie-jesse'
+id 'movie-clockwork'
 
-extend Challenges::Templates.text(expected: 'The Assassination of Jesse James by the Coward Robert Ford', case_sensitive: false)
+extend Challenges::Templates.text(expected: 'A Clockwork Orange', case_sensitive: false)
