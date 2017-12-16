@@ -5,11 +5,11 @@ require 'projectweek/log'
 
 module Judge
     def self.log_info(message)
-        Log.server_logger.info('judge') { message }
+        Log.judge_logger.info('judge') { message }
     end
 
     def self.log_error(message)
-        Log.server_logger.error('judge') { message }
+        Log.judge_logger.error('judge') { message }
     end
 
     def self.judge(submission)

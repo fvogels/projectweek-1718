@@ -17,6 +17,8 @@ set :environment, :development # TODO development test production
 enable :sessions
 
 
+$serverlog = Log::ProgNamer.new(Log.log, "Server")
+
 module LoginHelpers
     def logged_in?
         session.has_key?(:student_id) and not session[:student_id].nil?
@@ -27,7 +29,7 @@ module LoginHelpers
     end
 
     def login(student_id)
-        log_info "Student #{student_id} logged in"
+        $serverlog.info "Student #{student_id} logged in"
 
         session[:student_id] = student_id
     end
@@ -45,10 +47,6 @@ module MiscHelpers
 
     def post_json
         JSON.parse post_data
-    end
-
-    def log_info(message)
-        Log.server_logger.info('server') { message }
     end
 
     def ip_address
@@ -126,7 +124,7 @@ get '/challenges/*' do |path_string|
     if not logged_in?
         redirect '/login'
     else
-        log_info "Challenge resource request #{path_string} by #{student_id}"
+        $serverlog.info "Challenge resource request #{path_string} by #{student_id}"
         
         path = path_string.split '/'
         challenge_path = path[0...-1]
@@ -156,11 +154,15 @@ end
 
 # REST API
 namespace '/api/v1' do
-    # Get students information
+    # Get scores
     get '/scores' do
         if not logged_in?
+            $serverlog.info "GET /scores refused for #{ip_address}"
+
             halt 401
         else
+            $serverlog.info "GET /scores by #{student_id}"
+        
             Database.find_student_scores.to_json
         end
     end
@@ -168,8 +170,12 @@ namespace '/api/v1' do
     # Get challenge list
     get '/challenges' do
         if not logged_in?
+            $serverlog.info "GET /challenges refused for #{ip_address}"
+
             halt 401
         else
+            $serverlog.info "GET /challenges by #{student_id}"
+
             challenges = Challenges.find_all_challenges
 
             # Fetch scores in one go
@@ -193,11 +199,13 @@ namespace '/api/v1' do
 
     # Get challenge-specific information
     get '/challenges/*' do |path_string|
-        if !logged_in? and !Debug.debug? # TODO!! remove " and !Debug.debug?"
+        if !logged_in?
+            $serverlog.info "GET /challenges/#{path_string} refused for #{ip_address}"
+
             halt 401
         else
             begin
-                log_info "GET challenge #{path_string} by #{student_id}"
+                $serverlog.info "GET challenge #{path_string} by #{student_id}"
 
                 challenge = find_challenge(path: path_string.split('/'))
                 challenge.get(student_id: student_id)
@@ -214,7 +222,7 @@ namespace '/api/v1' do
             halt 401
         else
             begin
-                log_info "POST challenge #{path_string} by #{student_id}"
+                $serverlog.info "POST challenge #{path_string} by #{student_id}"
 
                 challenge = find_challenge(path: path_string.split('/'))
                 submitted_data = post_json

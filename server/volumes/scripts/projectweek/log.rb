@@ -14,10 +14,6 @@ module Log
         end
     end
 
-    def self.server_logger
-        @@logger
-    end
-
     def self.judge_logger
         @@logger
     end
