@@ -8,4 +8,4 @@ Als $n$ een even getal en $m$ een oneven getal is, welke van de volgende uitdruk
 4. $m+n^2$
 5. $mn+n^2$
 
-*Je krijgt voor het antwoord maar één poging.*
+*Je krijgt voor het antwoord maar &eacute;&eacute;n poging.*
