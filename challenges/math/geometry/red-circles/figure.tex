@@ -1,0 +1,25 @@
+\documentclass{standalone}
+\usepackage{tikz}
+\usepackage[T1]{fontenc}
+
+\usetikzlibrary{calc,math}
+
+\begin{document}
+
+\begin{tikzpicture}
+  \path[use as bounding box] (0.5,0.5) rectangle (6.5,6.5);
+  \path[fill=black] (0.5,0.5) rectangle (6.5,6.5);
+
+  \foreach \x in {-5,...,5} {
+    \draw[ultra thick,blue] (\x,0) -- ++(12,12);
+    \draw[ultra thick,blue] (\x,7) -- ++(12,-12);
+  }
+
+  \foreach \x in {1,...,6} {
+    \foreach \y in {1,...,6} {
+      \draw[ultra thick,red,fill=white] (\x,\y) circle [radius=0.25];
+    }
+  }
+\end{tikzpicture}
+
+\end{document}
