@@ -15,6 +15,8 @@ require 'projectweek/challenges/templates'
 
 module Challenges
 
+    LOGGER = Log::ProgNamer.new(Log.log, "Challenges")
+
     class ChallengeNotFoundError < StandardError; end
     class Failure < StandardError; end
 
@@ -182,6 +184,8 @@ module Challenges
             file_path = directory + 'challenge.rb'
 
             if not file_path.exist?
+                LOGGER.error("Failed to load challenge #{path.join('/')}")
+
                 raise ChallengeNotFoundError, path.join('/')
             else
                 # Read code as string
@@ -205,8 +209,12 @@ module Challenges
 
                 # Update database
                 unless Database::Challenge.exists? challenge.id
+                    LOGGER.info("Updating database for challenge #{path.join('/')}")
+
                     Database::Challenge.create(challenge_id: challenge.id, next_score: challenge.initial_score)
                 end
+
+                LOGGER.info("Successfully loaded challenge #{path.join('/')}")
 
                 # Return challenge object
                 challenge
@@ -234,6 +242,8 @@ module Challenges
         end
 
         def self.load_all_challenges
+            LOGGER.info("Loading all challenges")
+
             find_all_challenge_paths do |path|
                 typecheck do
                     assert path: array(string)
@@ -250,7 +260,17 @@ module Challenges
         if Internals::BY_PATH.has_key? path_string
             Internals::BY_PATH[path_string]
         else
+            LOGGER.error "find_challenge(#{path_string}) failed"
+
             raise ChallengeNotFoundError, "No challenge with path #{path_string}"
+        end
+    end
+
+    def self.find_challenge_by_regex(regex)
+        Internals::BY_PATH.keys.select do |path|
+            regex =~ path
+        end.map do |path|
+            Internals::BY_PATH[path]
         end
     end
 
@@ -258,6 +278,8 @@ module Challenges
         if Internals::BY_ID.has_key? challenge_id
             Internals::BY_ID[challenge_id]
         else
+            LOGGER.error "find_challenge_by_id(#{challenge_id}) failed"
+
             raise ChallengeNotFoundError, "No challenge with id #{challenge_id}"
         end
     end
@@ -283,6 +305,8 @@ module Challenges
     end
 
     def self.reset
+        LOGGER.info "Resetting challenges"
+
         Internals::BY_PATH.clear
         Internals::BY_ID.clear
         Internals.load_all_challenges

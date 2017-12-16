@@ -94,6 +94,11 @@ module Judge
         Database.find_unscored_challenge_ids.each do |challenge_id|
             challenge = Challenges.find_challenge_by_id challenge_id
             challenge.recompute_scores
+
+            # Register that challenge has been scored
+            challenge_data = Database::Challenge.find(challenge_id)
+            challenge_data.dirty = false
+            challenge_data.save!
         end
     end
 

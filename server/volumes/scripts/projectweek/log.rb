@@ -1,5 +1,4 @@
 require 'projectweek/settings'
-require 'debugging'
 require 'logger'
 
 
@@ -7,12 +6,6 @@ module Log
     Settings::LOG_PATH.dirname.mkpath
 
     @@logger = Logger.new(Settings::LOG_PATH, Settings::LOG_GENERATIONS, Settings::LOG_MAX_SIZE)
-
-    def self.debug(message)
-        Debug.if_debug do
-            STDERR.puts message
-        end
-    end
 
     def self.log
         @@logger

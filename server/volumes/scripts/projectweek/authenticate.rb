@@ -1,0 +1,25 @@
+require 'net/ldap'
+
+require 'typecheck'
+
+
+def authenticate(id:, password:)
+  if Settings.development_mode?
+    password == 't'
+  else
+    # Append @ucll.be
+    ldap_id = "#{id}@ucll.be"
+
+    # Contact LDAP
+    ldap = Net::LDAP.new
+    ldap.host = 'ad.ucll.be'
+    ldap.port = 389
+    ldap.auth ldap_id, password
+    
+    if ldap.bind
+      true
+    else
+      false
+    end
+  end
+end

@@ -8,12 +8,12 @@ require 'json'
 require 'projectweek/challenges'
 require 'projectweek/settings'
 require 'projectweek/log'
-require 'projectweek/credentials'
+require 'projectweek/authenticate'
 
 
 set :bind, '0.0.0.0'
 set :server, :thin
-set :environment, :development # TODO development test production
+# set :environment, :development # TODO development test production
 enable :sessions
 
 
@@ -22,6 +22,14 @@ $serverlog = Log::ProgNamer.new(Log.log, "Server")
 module LoginHelpers
     def logged_in?
         session.has_key?(:student_id) and not session[:student_id].nil?
+    end
+
+    def rest_readable?
+        logged_in? or Settings.development_mode?
+    end
+
+    def rest_writeable?
+        logged_in?
     end
 
     def student_id
@@ -71,11 +79,7 @@ get '/' do
 end
 
 get '/login' do
-    # send_file((Settings::STATIC_RESOURCES_ROOT + 'index.html').to_s)
-
-    # TODO Remove!
-    login 'r0000000'
-    redirect '/challenges'
+    send_file((Settings::STATIC_RESOURCES_ROOT + 'index.html').to_s)
 end
 
 get '/login/:id' do |id|
@@ -86,13 +90,31 @@ end
 
 post '/login' do
     credentials = post_json
-    result = authenticate(id: credentials['login'], password: credentials['password'])
+    student_id = credentials['login']
+    password = credentials['password']
+    result = authenticate(id: student_id, password: password)
 
     if result
-        login credentials['login']
+        begin
+            # Fetch student name from DB
+            student_name = Database.find_student_name(student_id: student_id)
 
-        result['success'] = true
-        result.to_json
+            $serverlog.info "Student #{student_id} (#{student_name.first_name} #{student_name.last_name}) logging in"
+
+            # Tell Sinatra about the login
+            login student_id
+
+            {
+                success: true,
+                first_name: student_name.first_name,
+                last_name: student_name.last_name
+            }.to_json
+
+        rescue Database::UnknownStudentError
+            $serverlog.error "Rejected student #{student_id}"
+
+            halt 401
+        end
     else
         { success: false }.to_json
     end
@@ -156,7 +178,7 @@ end
 namespace '/api/v1' do
     # Get scores
     get '/scores' do
-        if not logged_in?
+        if not rest_readable?
             $serverlog.info "GET /scores refused for #{ip_address}"
 
             halt 401
@@ -169,7 +191,7 @@ namespace '/api/v1' do
 
     # Get challenge list
     get '/challenges' do
-        if not logged_in?
+        if not rest_readable?
             $serverlog.info "GET /challenges refused for #{ip_address}"
 
             halt 401
@@ -199,7 +221,7 @@ namespace '/api/v1' do
 
     # Get challenge-specific information
     get '/challenges/*' do |path_string|
-        if !logged_in?
+        if not rest_readable?
             $serverlog.info "GET /challenges/#{path_string} refused for #{ip_address}"
 
             halt 401
@@ -218,7 +240,7 @@ namespace '/api/v1' do
 
     # Challenge submission
     post '/challenges/*' do |path_string|
-        if not logged_in?
+        if not rest_writeable?
             halt 401
         else
             begin

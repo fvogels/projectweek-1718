@@ -1,4 +1,5 @@
 require 'pathname'
+require 'optparse'
 
 require 'dynamic'
 
@@ -14,4 +15,8 @@ module Settings
     LOG_GENERATIONS = 10
     LOG_MAX_SIZE = 4 * 1024 ** 2
     LOG_PATH = Pathname.new(ENV['PROJECTWEEK_LOGS']) + 'projectweek.log'
+
+    def self.development_mode?
+        Sinatra::Base.development?
+    end
 end

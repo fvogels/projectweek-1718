@@ -99,31 +99,55 @@ module Challenges
         def self.text(expected:, variable: 'text', case_sensitive: true)
             m = Module.new
 
-            source = <<-END
-                include Challenges::Judging::BoolJudgment
+            if String === expected
+                source = <<-END
+                    include Challenges::Judging::BoolJudgment
 
-                def inputs
-                    unless @inputs
-                        context = InputsContext.new
+                    def inputs
+                        unless @inputs
+                            context = InputsContext.new
 
-                        context.instance_eval do
-                            text :#{variable}
+                            context.instance_eval do
+                                text :#{variable}
+                            end
+
+                            @inputs = context.build
                         end
 
-                        @inputs = context.build
+                        @inputs
                     end
 
-                    @inputs
-                end
-
-                def judge(#{variable}:)
-                    if #{case_sensitive}
-                        #{variable} == "#{expected}"
-                    else
-                        #{variable}.downcase == "#{expected}".downcase
+                    def judge(#{variable}:)
+                        if #{case_sensitive}
+                            #{variable} == "#{expected}"
+                        else
+                            #{variable}.downcase == "#{expected}".downcase
+                        end
                     end
-                end
-            END
+                END
+            else
+                source = <<-END
+                    include Challenges::Judging::BoolJudgment
+                    
+                    def inputs
+                        unless @inputs
+                            context = InputsContext.new
+
+                            context.instance_eval do
+                                text :#{variable}
+                            end
+
+                            @inputs = context.build
+                        end
+
+                        @inputs
+                    end
+
+                    def judge(#{variable}:)
+                        #{expected.inspect} =~ #{variable}
+                    end
+                END
+            end
 
             m.module_eval source
 

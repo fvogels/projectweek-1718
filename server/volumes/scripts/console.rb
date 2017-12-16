@@ -6,11 +6,28 @@ require 'json'
 
 include Database
 
-def reset
+def reset(i_am_sure:)
     Submission.destroy_all
     Judgment.destroy_all
     Challenge.destroy_all
     Challenges.reset
+end
+
+def chall(*x)
+    if x.size > 1
+        Challenges.find_challenge(*x)
+    else
+        x = x[0]
+
+        case x
+        when Regexp
+        then Challenges.find_challenge_by_regex x
+        when Integer
+        then Challenges.find_challenge_by_id x
+        else
+            raise StandardError, 'Invalid argument'
+        end
+    end
 end
 
 def refresh(all = true)
@@ -18,9 +35,9 @@ def refresh(all = true)
 end
 
 def dummy
-    Database::add_student(id: 'r0000000', fname: 'Jef', lname: 'K', password: '', silent: true)
-    Database::add_student(id: 'r0000001', fname: 'Bert', lname: 'V', password: '', silent: true)
-    Database::add_student(id: 'r0000002', fname: 'Tom', lname: 'P', password: '', silent: true)
+    Database::add_student(id: 'r0000000', fname: 'Jef', lname: 'K', silent: true)
+    Database::add_student(id: 'r0000001', fname: 'Bert', lname: 'V', silent: true)
+    Database::add_student(id: 'r0000002', fname: 'Tom', lname: 'P', silent: true)
 
     c = Challenges.find_challenge('regex', 'create', '01-verbatim')
 

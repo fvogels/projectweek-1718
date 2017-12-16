@@ -26,6 +26,8 @@ module Database
 
     end
 
+    StudentName = Struct.new :first_name, :last_name
+
     class Submission < ActiveRecord::Base
         belongs_to :student
         belongs_to :challenge
@@ -61,7 +63,7 @@ module Database
         Digest::SHA2.hexdigest(password + salt)
     end
 
-    def self.add_student(id:, fname:, lname:, password:, silent: false)
+    def self.add_student(id:, fname:, lname:, silent: false)
         LOGGER.info "Adding student id='#{id}' fname='#{fname}' lname='#{lname}'"
 
         if Student.exists? id
@@ -71,36 +73,23 @@ module Database
                 raise StudentAlreadyExistsError
             end
         else
-            salt = SecureRandom.hex(8)
-            hash = hash_password password, salt
-
-            Student.create(student_id: id, first_name: fname, last_name: lname, password_hash: hash, password_salt: salt)
+            Student.create(student_id: id, first_name: fname, last_name: lname)
         end
     end
 
-    # Returns nil if authentication failed,
-    # or { first_name:, last_name: } in case of success.
-    def self.verify_password(id:, password:)
-        LOGGER.info "Verifying password for student #{id}"
+    def self.find_student_name(student_id:)
+        typecheck do
+            assert student_id: string
+        end
 
-        begin
-            student = Student.find(id)
-            password_hash = student.password_hash
-            password_salt = student.password_salt
+        if Student.exists? student_id
+            student = Student.find(student_id)
 
-            
-            # TODO!!
-            # result = hash_password(password, password_salt) == password_hash
-            result = password == 't'
+            StudentName.new(student.first_name, student.last_name)
+        else
+            LOGGER.error "Could not find student with id #{student_id}"
 
-            if result
-                { first_name: student.first_name, last_name: student.last_name }
-            else
-                nil
-            end
-
-        rescue ActiveRecord::RecordNotFound
-            raise UnknownStudentError
+            raise UnknownStudentError, student_id
         end
     end
 
@@ -150,6 +139,10 @@ module Database
         Challenge.where(dirty: true).map do |challenge|
             challenge.challenge_id
         end
+    end
+
+    def self.dirty_all_challenges
+        Challenge.update_all(dirty: true)
     end
 
     # Returns hash { student_id, first_name, last_name, total_score }
