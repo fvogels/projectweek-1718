@@ -1,3 +1,3 @@
-id 'liesbeth/getal3'
+id 'liesbeth/getal4'
 
 extend Challenges::Templates.integer(expected: 1897)
