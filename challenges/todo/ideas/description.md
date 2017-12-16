@@ -10,3 +10,5 @@
 * Ranking (group same scores in same ranking)
 * Bingo
 * Morse
+* Fixme: shared columns
+* Fixme: <= xs.size
