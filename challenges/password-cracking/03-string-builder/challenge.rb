@@ -1,3 +1,5 @@
+extend Challenges::Judging::BoolJudgment
+
 id 'crack-string-builder'
 
 inputs do
@@ -5,9 +7,5 @@ inputs do
 end
 
 def judge(password:)
-    if password.size == 20 && password == password.reverse
-        1
-    else
-        0
-    end
+    password.size == 20 && password == password.reverse
 end
