@@ -1,0 +1,22 @@
+\documentclass{standalone}
+\usepackage{tikz}
+\usepackage[T1]{fontenc}
+
+\usetikzlibrary{calc,math}
+
+\begin{document}
+
+\begin{tikzpicture}
+  \coordinate (A) at (0,0);
+  \coordinate (B) at ($ (A) + (0:6) $);
+  \coordinate (C) at ($ (B) + (60:3) $);
+  \coordinate (D) at ($ (C) + (120:3) $);
+  \coordinate (E) at ($ (D) + (180:4) $);
+  \coordinate (P) at ($ (E) + (240:3) $);
+  \coordinate (Q) at ($ (A) + (120:3) $);
+  \coordinate (F) at (intersection of E--P and A--Q);
+
+  \draw[ultra thick,fill=red!50] (A) -- (B) node[above,midway] {18} -- (C) node[above,midway,sloped] {7} -- (D) node [above,midway,sloped] {?} -- (E) node [above,midway] {10} -- (F) node [above,midway,sloped] {15} -- cycle node [above,midway,sloped] {4};
+\end{tikzpicture}
+
+\end{document}
