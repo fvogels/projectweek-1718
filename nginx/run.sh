@@ -2,6 +2,7 @@ CURRENT_PATH=`pwd`
 
 docker run \
        -d \
-       --name projectweek-server \
+       -p 443:443 \
+       --name projectweek-ssl \
        --link=projectweek-server:projectweek-server \
-       projectweek-ssl
+       fvogels/projectweek-ssl

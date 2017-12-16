@@ -25,6 +25,7 @@ GEM
     minitest (5.10.3)
     multi_json (1.12.2)
     mustermann (1.0.1)
+    net-ldap (0.16.1)
     openssl (2.0.6)
     pg (0.21.0)
     rack (2.0.3)
@@ -74,6 +75,7 @@ DEPENDENCIES
   activesupport
   icalendar
   json
+  net-ldap
   openssl
   pg
   rspec

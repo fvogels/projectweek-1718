@@ -13,7 +13,7 @@ class App
             int a = random.nextInt(2000000000);
             int b = random.nextInt(2000000000);
 
-            result ^= middle(x, y);
+            result ^= middle(a, b);
         }
 
         System.out.println(result);

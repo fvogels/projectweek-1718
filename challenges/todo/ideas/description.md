@@ -10,9 +10,6 @@
 * Ranking (group same scores in same ranking)
 * Bingo
 * Morse
-
-
-
 * Matrix
 * LOTR
 * Spectre/Casino Royale
@@ -20,4 +17,5 @@
 * X-files
 * American Beauty (roses)
 * Black Swan
-
+* Fixme: shared columns
+* Fixme: <= xs.size

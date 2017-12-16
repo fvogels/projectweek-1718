@@ -66,7 +66,7 @@ module Challenges
             m
         end
 
-        def self.numerical(expected:, variable: :number, epsilon: 0.0001)
+        def self.numerical(expected:, variable: :number, epsilon: 0.01)
             m = Module.new
 
             source = <<-END
