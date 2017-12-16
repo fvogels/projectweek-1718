@@ -29,7 +29,7 @@ export default class SubcategoryView extends React.Component<IProps, IState>
     {
         super(props);
 
-        this.state = { collapsed: false };
+        this.state = { collapsed: true };
     }
 
     render() : JSX.Element

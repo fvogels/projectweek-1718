@@ -89,7 +89,6 @@ export default class MainView extends React.Component<IProps, IState>
         function onLoggedIn(_studentId : string, firstName : string, lastName : string) : void
         {
             const studentName = `${firstName} ${lastName}`;
-            console.debug(studentName);
             self.setState( { studentName } );
 
             history.push('/challenges');

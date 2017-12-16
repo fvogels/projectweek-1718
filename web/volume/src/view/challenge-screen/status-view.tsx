@@ -35,7 +35,7 @@ export default class StatusView extends React.Component<IProps, IState>
                             <td>{this.props.score}</td>
                         </tr>
                         <tr>
-                            <th>Aantal Correcte Inzendingen</th>
+                            <th>Aantal Correcte Inzendingen:</th>
                             <td>{this.props.nSolved}</td>
                         </tr>
                     </tbody>
@@ -52,7 +52,7 @@ export default class StatusView extends React.Component<IProps, IState>
                             <td>{this.props.nextScore}</td>
                         </tr>
                         <tr>
-                            <th>Aantal Correcte Inzendingen</th>
+                            <th>Aantal Correcte Inzendingen:</th>
                             <td>{this.props.nSolved}</td>
                         </tr>
                     </tbody>

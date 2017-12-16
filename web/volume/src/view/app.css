@@ -221,6 +221,7 @@
 .challenge-screen .status {
     margin: 1em auto;
     padding: 0.5em;
+    border: solid 1px black;
 }
 
 .challenge-screen .status.correct {
@@ -303,6 +304,11 @@
     margin: 0px;
     padding: 0px;
     text-align: center;
+}
+
+.challenge-overview .subcategory {
+    border: solid #55F 1px;
+    margin: 1px;
 }
 
 .challenge-overview .subcategory > header {
