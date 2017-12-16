@@ -1,0 +1,36 @@
+\documentclass{standalone}
+\usepackage{tikz}
+\usepackage[T1]{fontenc}
+
+\usetikzlibrary{calc,math,intersections}
+
+\begin{document}
+
+\begin{tikzpicture}
+  \draw[thin,gray] (0,0) grid (4,4);
+
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (0,4);
+  \coordinate (C) at (4,4);
+  \coordinate (D) at (4,0);
+  \coordinate (Q) at (4,1);
+  \coordinate (P) at (intersection of B--D and A--Q);  
+
+  \path[fill=blue,opacity=.5] (A) -- (P) -- (B) -- cycle;
+
+  \draw[ultra thick] (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw[ultra thick] (A) -- (Q);
+  \draw[ultra thick] (B) -- (D);
+
+  \foreach \x in {A,B,C,D,Q,P} {
+    \draw[fill] (\x) circle[radius=0.1cm];
+  }
+
+  \node[anchor=north east] at (A) {A};
+  \node[anchor=south east] at (B) {B};
+  \node[anchor=south west] at (C) {C};
+  \node[anchor=north west] at (D) {D};
+  \node[anchor=south west] at (Q) {Q};
+\end{tikzpicture}
+
+\end{document}
