@@ -14,4 +14,4 @@ $$
 
 Wat is het getal A? 
 
-*Je krijgt maar één poging voor het antwoord op deze vraag.*
+*Je krijgt maar &eacute;&eacute;n poging voor het antwoord op deze vraag.*
