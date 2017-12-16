@@ -1,0 +1,20 @@
+\documentclass{standalone}
+\usepackage{tikz}
+\usepackage[T1]{fontenc}
+
+\usetikzlibrary{calc,math}
+
+\begin{document}
+
+\begin{tikzpicture}[circle/.style={ultra thick,fill=yellow}]
+  \draw[ultra thick,fill=orange] (-1,-1) rectangle (3,3);
+  \path[fill=green] (0,0) rectangle (2,2);
+
+  \foreach \x/\y/\z in {0/0/225,2/0/-45,2/2/45,0/2/135} {
+    \draw[circle] (\x,\y) circle[radius=1cm];
+    \draw[fill=black] (\x,\y) circle [radius=0.05cm];
+    \draw[thick] (\x,\y) -- ++(\z:1) node[above,midway,sloped] {1};
+  }
+\end{tikzpicture}
+
+\end{document}
