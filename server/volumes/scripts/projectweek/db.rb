@@ -55,19 +55,17 @@ module Database
     class StudentAlreadyExistsError < DatabaseError; end
 
 
-    def self.logger
-        Log.database_logger
-    end
-  
+    LOGGER = Log::ProgNamer.new(Log.log, "Database")
+
     def self.hash_password(password, salt)
         Digest::SHA2.hexdigest(password + salt)
     end
 
     def self.add_student(id:, fname:, lname:, password:, silent: false)
-        logger.info('Database') { "Adding student id='#{id}' fname='#{fname}' lname='#{lname}'" }
+        LOGGER.info "Adding student id='#{id}' fname='#{fname}' lname='#{lname}'"
 
         if Student.exists? id
-            logger.error('Database') { "Student with id #{id} already exists" }
+            LOGGER.error "Student with id #{id} already exists"
 
             unless silent
                 raise StudentAlreadyExistsError
@@ -83,7 +81,7 @@ module Database
     # Returns nil if authentication failed,
     # or { first_name:, last_name: } in case of success.
     def self.verify_password(id:, password:)
-        logger.info('Database') { "Verifying password for student #{id}" }
+        LOGGER.info "Verifying password for student #{id}"
 
         begin
             student = Student.find(id)
@@ -111,7 +109,7 @@ module Database
             assert student_id: string, challenge_id: integer, data: hash, ip_address: string, timestamp: of_class(DateTime)
         end
         
-        logger.info('Database') { "Adding submission for student #{student_id}, challenge #{challenge_id}, data #{data}, ip #{ip_address}" }
+        LOGGER.info "Adding submission for student #{student_id}, challenge #{challenge_id}, data #{data}, ip #{ip_address}"
 
         Submission.create(student_id: student_id, challenge_id: challenge_id, data: data, timestamp: timestamp, ip_address: ip_address, status: :unjudged)
     end
@@ -135,7 +133,7 @@ module Database
     def self.find_judgment(student_id:, challenge:)
         challenge_id = challenge.id
 
-        logger.info('Database') { "Fetching judgment for student #{student_id}, challenge #{challenge_id}" }
+        LOGGER.info "Fetching judgment for student #{student_id}, challenge #{challenge_id}"
 
         begin
             Judgment.create(student_id: student_id, challenge_id: challenge_id, data: challenge.default_data)
