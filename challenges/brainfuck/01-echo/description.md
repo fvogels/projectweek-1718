@@ -69,4 +69,7 @@ Schrijf een Brainfuck programma dat een getal inleest en het tweemaal afprint.
 Het programma mag maximaal 3 stappen uitvoeren.
 
 Je kan gebruik maken van deze [online Brainfuckinterpreter](https://fatiherikli.github.io/brainfuck-visualizer/)
-om je bij te staan in het schrijven van Brainfuckcode.
+om je bij te staan in het schrijven van Brainfuckcode. Merk wel op dat deze interpreter invoer lichtjes lastig maakt.
+Als je `0` intypt, zal de interpreter dit interpreteren als het invoeren van `48` (ASCII code voor `0`).
+Voor onze opgaves mag je ervan uitgaan dat de gebruiker rechtstreeks gehele getallen kan invoren, m.a.w.
+dat `,` een `int` inleest, geen `char`. Je hoeft dus geen strings te parsen naar integers.
