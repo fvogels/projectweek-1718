@@ -64,12 +64,6 @@ end
 
 def dummy
     Database::add_student(id: 'r0000000', fname: 'Boaty', lname: 'McBoatFace', silent: true)
-
-    c = Challenges.find_challenge('regex', 'create', '01-verbatim')
-
-    $s1 = Database.add_submission(student_id: 'r1234567', challenge_id: c.id, data: { 'regex': 'a' }, ip_address: '127.0.0.1' )
-    $s2 = Database.add_submission(student_id: 'r0000000', challenge_id: c.id, data: { 'regex': 'a' }, ip_address: '127.0.0.1' )
-    $s3 = Database.add_submission(student_id: 'r0000001', challenge_id: c.id, data: { 'regex': 'b' }, ip_address: '127.0.0.1' )
 end
 
 # refresh
