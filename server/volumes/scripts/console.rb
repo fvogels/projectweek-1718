@@ -6,10 +6,12 @@ require 'json'
 
 include Database
 
+
 def reset(i_am_sure:)
-    Submission.destroy_all
-    Judgment.destroy_all
-    Challenge.destroy_all
+    Database::Submission.destroy_all
+    Database::Judgment.destroy_all
+    Database::Challenge.destroy_all
+
     Challenges.reset
 end
 
@@ -44,10 +46,6 @@ def dummy
     $s1 = Database.add_submission(student_id: 'r1234567', challenge_id: c.id, data: { 'regex': 'a' }, ip_address: '127.0.0.1' )
     $s2 = Database.add_submission(student_id: 'r0000000', challenge_id: c.id, data: { 'regex': 'a' }, ip_address: '127.0.0.1' )
     $s3 = Database.add_submission(student_id: 'r0000001', challenge_id: c.id, data: { 'regex': 'b' }, ip_address: '127.0.0.1' )
-end
-
-def judge(s)
-    Judge.judge(s)
 end
 
 # refresh
