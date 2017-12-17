@@ -1,1 +1,1 @@
-docker start projectweek-server
+docker start projectweek-server-readonly
