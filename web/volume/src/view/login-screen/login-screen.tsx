@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-import { login } from 'rest';
+import { login, StudentInformation } from 'rest';
 
 
 interface IProps
@@ -53,13 +53,13 @@ export default class LoginScreen extends React.Component<IProps, IState>
     {
         const result = await login(this.state.login, this.state.password);
 
-        if ( result )
+        if ( result instanceof StudentInformation )
         {
             this.props.onLogin(this.state.login, result.firstName, result.lastName);
         }
         else
         {
-            alert("Verkeerde logingegevens");
+            alert(result);
         }
     }
 }

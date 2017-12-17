@@ -395,15 +395,15 @@ namespace Login
         success: boolean;
         first_name? : string;
         last_name? : string;
+        reason? : string;
     }
 
-    interface IStudentInformation
+    export class StudentInformation
     {
-        firstName : string;
-        lastName : string;
+        constructor(public firstName : string, public lastName : string) { }
     }
 
-    export async function login(login : string, password : string) : Promise<IStudentInformation | null>
+    export async function login(login : string, password : string) : Promise<StudentInformation | string>
     {
         const url = '/login';
         const method = 'POST';
@@ -418,11 +418,11 @@ namespace Login
      
         if ( response.success )
         {
-            return { firstName: response.first_name, lastName: response.last_name };
+            return new StudentInformation(response.first_name, response.last_name);
         }
         else
         {
-            return null;
+            return response.reason;
         }
     }
 }
@@ -438,6 +438,7 @@ export const getChallengeOverview = ChallengeOverview.getChallengeOverview;
 export const postChallenge = PostChallenge.postChallenge;
 export const getScoreOverview = ScoreOverview.getScoreOverview;
 export const login = Login.login;
+export const StudentInformation = Login.StudentInformation;
 
 export function getHtmlChallengeUrl(path : Immutable.List<string>) : string
 {

@@ -37,8 +37,6 @@ module LoginHelpers
     end
 
     def login(student_id)
-        $serverlog.info "Student #{student_id} logged in"
-
         session[:student_id] = student_id
     end
 
@@ -90,33 +88,51 @@ end
 
 post '/login' do
     credentials = post_json
-    student_id = credentials['login']
-    password = credentials['password']
-    result = authenticate(id: student_id, password: password)
 
-    if result
+    if not ['login', 'password'].all? { |key| credentials.has_key? key }
+        $serverlog.warn "POST /login: someone is doing something iffy from #{ip_address}; sent #{credentials.inspect}"
+
+        halt 400
+    else
+        student_id = credentials['login']
+        password = credentials['password']
+
         begin
             # Fetch student name from DB
             student_name = Database.find_student_name(student_id: student_id)
 
-            $serverlog.info "Student #{student_id} (#{student_name.first_name} #{student_name.last_name}) logging in"
+            $serverlog.info "Student #{student_id} (#{student_name.first_name} #{student_name.last_name}) trying to log in"
 
-            # Tell Sinatra about the login
-            login student_id
+            authenticated = authenticate(id: student_id, password: password)
 
-            {
-                success: true,
-                first_name: student_name.first_name,
-                last_name: student_name.last_name
-            }.to_json
+            if authenticated
+                # Tell Sinatra about the login
+                login student_id
+
+                $serverlog.info "Student #{student_id} (#{student_name.first_name} #{student_name.last_name}) successfully logged in"
+
+                {
+                    success: true,
+                    first_name: student_name.first_name,
+                    last_name: student_name.last_name
+                }.to_json
+
+            else
+                $serverlog.info "Student #{student_id} (#{student_name.first_name} #{student_name.last_name}) authentication failed"
+
+                { success: false, reason: "Authenticatie mislukt" }.to_json
+            end
 
         rescue Database::UnknownStudentError
-            $serverlog.error "Rejected student #{student_id}"
+            $serverlog.info "Rejected student #{student_id}"
 
-            halt 401
+            { success: false, reason: "Student met id #{student_id} zit niet in database" }.to_json
+
+        rescue StandardError
+            $serverlog.error "Unexpected exception while processing POST /login for #{student_id}: #{e.message}"
+
+            { success: false, reason: "Onverwachte fout" }.to_json
         end
-    else
-        { success: false }.to_json
     end
 end
 
