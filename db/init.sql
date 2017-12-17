@@ -11,8 +11,6 @@ CREATE TABLE students (
   student_id     CHAR(8) NOT NULL,
   first_name     TEXT NOT NULL,
   last_name      TEXT NOT NULL,
-  password_hash  CHAR(64),
-  password_salt  CHAR(16),
   PRIMARY KEY    (student_id)
 );
 
@@ -45,4 +43,4 @@ CREATE TABLE judgments (
   CONSTRAINT unique_judgment UNIQUE(student_id, challenge_id)
 );
 
-INSERT INTO students VALUES ('r1234567', 'Boaty', 'McBoatface', 'A', 'A');
+INSERT INTO students VALUES ('u0057764', 'Frederic', 'Vogels');
