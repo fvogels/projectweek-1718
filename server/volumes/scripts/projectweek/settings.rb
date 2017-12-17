@@ -17,6 +17,9 @@ module Settings
     LOG_PATH = Pathname.new(ENV['PROJECTWEEK_LOGS']) + 'projectweek.log'
 
     def self.development_mode?
-        Sinatra::Base.development?
+        # Does not seem to work
+        # Sinatra::Base.development?
+
+        ENV['PROJECTWEEK_ENVIRONMENT'] == 'development'
     end
 end

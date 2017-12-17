@@ -13,7 +13,13 @@ require 'projectweek/authenticate'
 
 set :bind, '0.0.0.0'
 set :server, :thin
-# set :environment, :development # TODO development test production
+
+if Settings.development_mode?
+    set :environment, :development # TODO development test production
+else
+    set :environment, :production # TODO development test production
+end
+
 enable :sessions
 
 
@@ -128,7 +134,7 @@ post '/login' do
 
             { success: false, reason: "Student met id #{student_id} zit niet in database" }.to_json
 
-        rescue StandardError
+        rescue StandardError => e
             $serverlog.error "Unexpected exception while processing POST /login for #{student_id}: #{e.message}"
 
             { success: false, reason: "Onverwachte fout" }.to_json
@@ -281,6 +287,12 @@ namespace '/api/v1' do
                 halt 400
             end
         end
+    end
+
+    get '/status' do
+        {
+            development_mode: Settings.development_mode?
+        }.to_json
     end
 end
 

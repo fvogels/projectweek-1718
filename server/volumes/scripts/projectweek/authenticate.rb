@@ -1,10 +1,11 @@
 require 'net/ldap'
 
 require 'typecheck'
+require 'projectweek/log'
 
 
 def authenticate(id:, password:)
-  if Settings.development_mode? or id.start_with 'q'
+  if Settings.development_mode? or id.start_with? 'q'
     password == '19801980'
   else
     # Append @ucll.be
