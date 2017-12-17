@@ -68,6 +68,15 @@ export default class ChallengeScreen extends React.Component<IProps, IState>
         this.setState({ description, inputs, pastSubmissions, status, score, nextScore, nSolved });
     }
 
+    private async updatePastSubmissions() : Promise<void>
+    {
+        const path = this.props.challengePath;
+        const challenge = await getChallenge(path);
+        const { pastSubmissions } = challenge;
+
+        this.setState({ pastSubmissions });
+    }
+
     render()
     {
         const description = this.state.description;
@@ -149,6 +158,7 @@ export default class ChallengeScreen extends React.Component<IProps, IState>
 
         const feedback = await postChallenge(this.props.challengePath, inputs);
         this.setState( { feedback } );
-        this.fetchData( this.props.challengePath );
+        //this.fetchData( this.props.challengePath );
+        this.updatePastSubmissions();
     }
 }
