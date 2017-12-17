@@ -63,9 +63,7 @@ def refresh(all = true)
 end
 
 def dummy
-    Database::add_student(id: 'r0000000', fname: 'Jef', lname: 'K', silent: true)
-    Database::add_student(id: 'r0000001', fname: 'Bert', lname: 'V', silent: true)
-    Database::add_student(id: 'r0000002', fname: 'Tom', lname: 'P', silent: true)
+    Database::add_student(id: 'r0000000', fname: 'Boaty', lname: 'McBoatFace', silent: true)
 
     c = Challenges.find_challenge('regex', 'create', '01-verbatim')
 
