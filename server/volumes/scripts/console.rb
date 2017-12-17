@@ -7,12 +7,21 @@ require 'json'
 include Database
 
 
+# REMOVES ALL SUBMISSIONS
 def reset(i_am_sure:)
     Database::Submission.destroy_all
     Database::Judgment.destroy_all
     Database::Challenge.destroy_all
-
     Challenges.reset
+    refresh
+end
+
+# Resets all judgments, keeps submissions
+def soft_reset(i_am_sure:)
+    Database.unjudge_all_submissions
+    Database::Judgment.destroy_all
+    Database::dirty_all_challenges
+    refresh
 end
 
 def challenge(*x)
