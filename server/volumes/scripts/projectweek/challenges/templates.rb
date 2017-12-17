@@ -125,7 +125,7 @@ module Challenges
                         end
                     end
                 END
-            else
+            elsif Regexp === expected
                 source = <<-END
                     include Challenges::Judging::BoolJudgment
                     
@@ -144,9 +144,15 @@ module Challenges
                     end
 
                     def judge(#{variable}:)
-                        #{expected.inspect} =~ #{variable}
+                        if #{expected.inspect} =~ #{variable}
+                            true
+                        else
+                            false
+                        end
                     end
                 END
+            else
+                raise "Invalid argument"
             end
 
             m.module_eval source
