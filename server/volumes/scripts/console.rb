@@ -15,7 +15,7 @@ def reset(i_am_sure:)
     Challenges.reset
 end
 
-def chall(*x)
+def challenge(*x)
     if x.size > 1
         Challenges.find_challenge(*x)
     else
@@ -30,6 +30,32 @@ def chall(*x)
             raise StandardError, 'Invalid argument'
         end
     end
+end
+
+def student(x)
+    case x
+    when String
+    then Database::find_student_by_id(x)
+    when Regexp
+    then
+        students = Database.find_students_matching(x)
+        if students.size == 0
+            raise StandardError, 'No matching student'
+        elsif students.size > 1
+            raise StandardError, "Multiple (#{students.size}) students matching"
+        else
+            students[0]
+        end
+    else
+        raise StandardError, 'Invalid argument'
+    end
+end
+
+def reset_student(student_id, i_am_sure:)
+    Database::Submission.where(student_id: student_id).destroy_all
+    Database::Judgment.where(student_id: student_id).destroy_all
+    Database::dirty_all_challenges
+    Judge.judge_and_score_all(include_judging: true)
 end
 
 def refresh(all = true)
