@@ -22,4 +22,8 @@ module Settings
 
         ENV['PROJECTWEEK_ENVIRONMENT'] == 'development'
     end
+
+    def self.readonly_mode?
+        ENV['PROJECTWEEK_MODE'] == 'readonly'
+    end
 end

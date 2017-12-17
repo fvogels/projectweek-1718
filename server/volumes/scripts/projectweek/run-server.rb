@@ -35,7 +35,7 @@ module LoginHelpers
     end
 
     def rest_writeable?
-        logged_in?
+        logged_in? && !Settings.readonly_mode?
     end
 
     def student_id
@@ -291,7 +291,8 @@ namespace '/api/v1' do
 
     get '/status' do
         {
-            development_mode: Settings.development_mode?
+            development_mode: Settings.development_mode?,
+            readonly_mode: Settings.readonly_mode?
         }.to_json
     end
 end

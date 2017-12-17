@@ -7,6 +7,8 @@ require 'projectweek/log'
 def authenticate(id:, password:)
   if Settings.development_mode? or id.start_with? 'q'
     password == '19801980'
+  elsif Settings.readonly_mode?
+    true
   else
     # Append @ucll.be
     ldap_id = "#{id}@ucll.be"
