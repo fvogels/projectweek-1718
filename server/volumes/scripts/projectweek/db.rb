@@ -23,7 +23,9 @@ module Database
     # ORM Classes
     #
     class Student < ActiveRecord::Base
-
+        def full_name
+            "#{self.first_name} #{self.last_name}"
+        end
     end
 
     StudentName = Struct.new :first_name, :last_name
@@ -90,6 +92,16 @@ module Database
             LOGGER.error "Could not find student with id #{student_id}"
 
             raise UnknownStudentError, student_id
+        end
+    end
+
+    def self.find_student_by_id(student_id:)
+        Student.find(student_id)
+    end
+
+    def self.find_students_matching(regex)
+        Database::Student.all.to_a.select do |student|
+            regex =~ student.full_name
         end
     end
 

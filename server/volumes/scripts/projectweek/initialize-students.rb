@@ -13,6 +13,7 @@ q0000000,Kim,Jong-un
 q0000001,Elliot,Alderson
 q0000002,Varys,the Spider
 q0000003,Martin,Bishop
+u0057764,Frederic,Vogels
 u0012047,Jan,Van Hee
 r0467223,Liesbeth,Vandevenne
 r0705890,Amber,Dupont

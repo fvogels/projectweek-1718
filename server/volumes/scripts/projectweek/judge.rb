@@ -92,6 +92,8 @@ module Judge
 
     def self.score_all
         Database.find_unscored_challenge_ids.each do |challenge_id|
+            LOGGER.info "Scoring challenge #{challenge_id}"
+
             challenge = Challenges.find_challenge_by_id challenge_id
             challenge.recompute_scores
 
