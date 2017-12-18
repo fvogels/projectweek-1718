@@ -1,3 +1,3 @@
 id 'regex-crosswords2'
 
-extend Challenges::Templates.text(expected: 'GEORGE RAYMOND RICHARD MARTIN', case_sensitive: false)
+extend Challenges::Templates.text(variable: :answer, expected: 'GEORGE RAYMOND RICHARD MARTIN', case_sensitive: false)
