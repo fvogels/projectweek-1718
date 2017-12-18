@@ -2,7 +2,7 @@ BITS_PER_BLOCK = 5
 N_BLOCKS = 4
 
 
-srand 241316
+srand 1646
 
 data = []
 sent = []
