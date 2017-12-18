@@ -44,7 +44,7 @@ end
 def student(x)
     case x
     when String
-    then Database::find_student_by_id(x)
+    then Database::find_student_by_id(student_id: x)
     when Regexp
     then
         students = Database.find_students_matching(x)
