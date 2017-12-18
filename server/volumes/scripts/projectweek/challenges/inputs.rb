@@ -96,7 +96,7 @@ module Challenges
         end
 
         class Regex < Base
-            def initialize(max_size: 20)
+            def initialize(max_size: 50)
                 @max_size = max_size
             end
     
