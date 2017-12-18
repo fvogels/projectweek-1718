@@ -73,7 +73,7 @@ module Judge
             end
 
         rescue StandardError => e
-            log_error e.backtrace.join("\n")
+            LOGGER.error(e.backtrace.join("\n"))
             raise e
         end
     end
