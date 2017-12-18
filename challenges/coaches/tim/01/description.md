@@ -6,4 +6,4 @@ Niet-Windows-gebruikers kunnen gebruik maken van de vdi omgeving die UCLL aanbie
 
 Het antwoord is de eerste zin, tot en met het uitroepteken.
 
-*Nota FV: Alle gebruikers kunnen best gebruik maken van de VDI omgeving. Slagen voor deze opdracht door op eigen laptop een onbekende .exe te runnen is falen voor beveiliging.*
+*Nota FV: Ook wel-Windows-gebruikers kunnen best gebruik maken van de VDI omgeving. Slagen voor deze opdracht door op eigen laptop een onbekende .exe te runnen is falen voor beveiliging.*
