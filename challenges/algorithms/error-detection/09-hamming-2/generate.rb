@@ -31,7 +31,7 @@ end
 
 def encode(numbers, error_rate: 0.1)
     numbers.map do |number|
-        bits = $codes[number]
+        bits = $codes[number].dup
         
         if rand < error_rate
             i = rand(bits.size)
