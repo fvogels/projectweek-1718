@@ -10,5 +10,5 @@ def md5(data)
     Digest::MD5.hexdigest(str)
 end
 
-puts(data.map { |x| x.to_s(16) }.join(''))
+puts(data.map { |x| x.to_s(16).rjust(2, '0') }.join(''))
 puts(md5(data))

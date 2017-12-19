@@ -89,7 +89,7 @@ is ontzettend klein: 1 kans op 340282366920938463463374607431768211456.
 Reken de MD5 hash uit van de volgende reeks bytes (geschreven in hexadecimaal):
 
 ```
-25b333eb1288ba67a9b
+25b333eb12088ba67a9b
 ```
 
 Schrijf het resultaat in het hexadecimaal.
