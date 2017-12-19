@@ -37,4 +37,4 @@ $$
 $$
 
 Er zijn hier dus 8 koppels in elkaar passende getallen. Hoeveel koppels kan je vinden
-met $0 \leq q \leq b \leq 100000$?
+met $0 \leq a \leq b \leq 100000$?
