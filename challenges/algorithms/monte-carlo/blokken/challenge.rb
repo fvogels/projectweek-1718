@@ -1,4 +1,4 @@
 id 'monte-carlo/blokken'
 
-extend Challenges::Templates.integer(expected: 18)
+extend Challenges::Templates.integer(expected: 8)
 

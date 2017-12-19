@@ -29,3 +29,5 @@ def simulate(n, f1, f2)
 
     1.0 * count / n
 end
+
+puts(simulate(1000000, 4.7, 4.75))

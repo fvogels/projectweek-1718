@@ -32,5 +32,6 @@ Reken de kans uit dat kandidaat 1 wint indien je weet dat
   valt altijd minimaal 1 seconde en maximaal 2 seconden nadat
   de kandidaten zijn beginnen drukken.
 
-Geef je antwoord in als een geheel getal tussen 0 en 100,
+Geef je antwoord in als een geheel getal tussen 0 en 100
 dat het percent kans voorstelt dat kandidaat 1 wint.
+En nee, het is niet 18 zoals de geruchten doen denken.
