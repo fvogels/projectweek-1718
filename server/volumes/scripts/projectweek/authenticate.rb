@@ -10,19 +10,23 @@ def authenticate(id:, password:)
   elsif Settings.readonly_mode?
     true
   else
-    # Append @ucll.be
-    ldap_id = "#{id}@ucll.be"
-
-    # Contact LDAP
-    ldap = Net::LDAP.new
-    ldap.host = 'ad.ucll.be'
-    ldap.port = 389
-    ldap.auth ldap_id, password
-    
-    if ldap.bind
-      true
-    else
+    if password.empty?
       false
+    else      
+      # Append @ucll.be
+      ldap_id = "#{id}@ucll.be"
+
+      # Contact LDAP
+      ldap = Net::LDAP.new
+      ldap.host = 'ad.ucll.be'
+      ldap.port = 389
+      ldap.auth ldap_id, password
+      
+      if ldap.bind
+        true
+      else
+        false
+      end
     end
   end
 end
