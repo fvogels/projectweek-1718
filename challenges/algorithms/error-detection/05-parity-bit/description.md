@@ -66,6 +66,7 @@ Stel dat de blokgrootte 5 is en dat je onderstaande bits ontvangt. Van welke
 blokken weet je dan zeker dat ze een foutieve bit bevatten?
 
 ```
+011110000110000100010100
 ```
 
 Als antwoord moet je de verzonden bits (m.a.w. de juiste bits) ingeven zonder parity bits.

@@ -12,7 +12,7 @@ module Settings
     STATIC_RESOURCES_ROOT = Pathname.new ENV['PROJECTWEEK_STATIC']
 
     # Log settings
-    LOG_GENERATIONS = 10
+    LOG_GENERATIONS = 100
     LOG_MAX_SIZE = 4 * 1024 ** 2
     LOG_PATH = Pathname.new(ENV['PROJECTWEEK_LOGS']) + 'projectweek.log'
 

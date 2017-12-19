@@ -243,7 +243,7 @@ module Challenges
             text(variable, regex_string: "^[-+<>.,\\[\\]]{1,#{max_size}}$")
         end
 
-        def regex(variable, max_size: 20)
+        def regex(variable, max_size: 50)
             validator = InputTypes::Regex.new(max_size: max_size)
             
             add_input( Input.new(variable, validator) )
