@@ -32,9 +32,17 @@ def challenge(*x)
 
         case x
         when Regexp
-        then Challenges.find_challenge_by_regex x
+        then
+            r = Challenges.find_challenge_by_regex x
+
+            if r.size != 1
+                raise StandardError, "#{r.size} matching challenges found"
+            else
+                r.first
+            end
         when Integer
-        then Challenges.find_challenge_by_id x
+        then 
+            Challenges.find_challenge_by_id x
         else
             raise StandardError, 'Invalid argument'
         end
