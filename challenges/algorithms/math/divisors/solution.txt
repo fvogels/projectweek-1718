@@ -2,5 +2,5 @@ factor[n_?IntegerQ]:=Association[(Rule@@#)&/@FactorInteger[n]];
 factor[ns_?ListQ]:=Merge[factor/@ns,Total]
 count[ns_]:=Times@@((#+1)&/@Values[factor[ns]])
 
-count[Range[1,45]]
-1639249920
+count[Range[2,45]]
+819624960
