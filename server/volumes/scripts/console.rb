@@ -79,8 +79,14 @@ def refresh(all = true)
     Judge.judge_and_score_all(include_judging: all)
 end
 
-def dummy
-    Database::add_student(id: 'r0000000', fname: 'Boaty', lname: 'McBoatFace', silent: true)
-end
+def reevaluate_challenge(challenge_id:)
+    typecheck do
+        assert challenge_id: integer
+    end
 
-# refresh
+    challenge_data = Database::Challenge.find(challenge_id)
+    c = Challenges.find_challenge_by_id challenge_id
+    Database::Submission.where(challenge_id: challenge_id).update_all(status: 'unjudged')
+    Database::Judgment.where(challenge_id: challenge_id).destroy_all
+    refresh
+end
