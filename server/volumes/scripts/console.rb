@@ -1,6 +1,7 @@
 require 'projectweek/db'
 require 'projectweek/challenges'
 require 'projectweek/judge'
+require 'projectweek/statistics'
 require 'json'
 
 
