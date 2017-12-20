@@ -43,12 +43,12 @@ Beschouw rotatie 1 en rotatie 4:
 $$
 \begin{array}{ccccccccc}
   \textbf{Rotatie} \\\\
-  \textbf{1} & \textbf{0} & 1 & \textbf{1} & 0 & 1 & 0 & \textbf{0} & 1 \\\\
-  \textbf{4} & \textbf{0} & 1 & \textbf{0} & 0 & 1 & 0 & \textbf{1} & 1 \\\\
+  \textbf{1} & 0 & 1 & \textbf{1} & 0 & 1 & 0 & \textbf{0} & 1 \\\\
+  \textbf{4} & 0 & 1 & \textbf{0} & 0 & 1 & 0 & \textbf{1} & 1 \\\\
 \end{array}
 $$
 
-De Hammingafstand tussen deze twee rotaties is 4. We kunnen zo alle paren rotaties afgaan op zoek naar de meest "uiteenliggende".
+De Hammingafstand tussen deze twee rotaties is 2. We kunnen zo alle paren rotaties afgaan op zoek naar de meest "uiteenliggende".
 In ons geval is de grootst mogelijke Hammingafstand 8 dat je o.a. kan vinden tussen rotaties 2 en 6.
 
 ## Opgave
