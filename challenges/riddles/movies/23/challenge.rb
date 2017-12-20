@@ -1,3 +1,3 @@
-id 'movie-sophie'
+id 'movie-centipede'
 
-extend Challenges::Templates.text(expected: "Sophie's Choice", case_sensitive: false)
+extend Challenges::Templates.text(expected: "The Human Centipede (First Sequence)", case_sensitive: false)
