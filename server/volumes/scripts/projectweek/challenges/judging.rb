@@ -94,10 +94,7 @@ module Challenges
 
                         @success = (actual == expected_output)
 
-                    rescue Brainfuck::NoDataLeftError
-                        @success = false
-
-                    rescue Brainfuck::MaxStepsExceededError
+                    rescue Brainfuck::BrainfuckError
                         @success = false
                     end
                 end
