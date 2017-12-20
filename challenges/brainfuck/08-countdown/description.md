@@ -1,4 +1,4 @@
 # Brainfuck
 
-Schrijf een Brainfuck programma dat twee getallen `a` en `b` inleest en
-`1` afprint indien `a` kleiner is dan `b`, of `0` in het andere geval.
+Schrijf een programma dat een getal inleest en vervolgens aftelt tot en met 0.
+Bijvoorbeeld, indien 5 ingevoerd wordt, moet het programma `5 4 3 2 1 0` afprinten.
