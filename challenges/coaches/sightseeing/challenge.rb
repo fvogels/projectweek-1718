@@ -1,3 +1,3 @@
 id 'sightseeing'
 
-extend Challenges::Templates.text(expected: 'D21', case_sensitive: false)
+extend Challenges::Templates.text(expected: 'vier een mooi nieuw 2o18', case_sensitive: false)
