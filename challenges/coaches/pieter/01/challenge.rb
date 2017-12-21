@@ -1,3 +1,3 @@
 id 'pieter'
 
-extend Challenges::Templates.integer(expected: 749204)
+extend Challenges::Templates.integer(expected: 666916)
