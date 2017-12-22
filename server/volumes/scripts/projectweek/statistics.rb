@@ -44,9 +44,13 @@ module Statistics
         def after?(time)
             time < @from
         end
+
+        def <=>(other)
+            @from <=> other.from 
+        end
     end
 
-    def to_time_bins(xs, interval, n)
+    def self.to_time_bins(xs, interval, n)
         typecheck do
             assert xs: array(any), interval: of_class(TimeInterval), n: integer
         end
@@ -77,21 +81,15 @@ module Statistics
         end ]
     end
 
-    def submission_bins(submissions, interval, n)
-        typecheck do
-            assert submissions: array(any), interval: of_class(TimeInterval), n: integer
+    def self.counts_by_hour(student_id)
+        a = DateTime.new(2017,12,18)
+        b = DateTime.new(2017,12,23)
+        ti = TimeInterval.new a, b
+        ss = Database::Submission.where(student_id: student_id).to_a
+        bins = to_time_bins(ss, ti, 24 * 5) { |x| x.timestamp.to_datetime }
+    
+        bins.keys.sort.map do |key|
+            bins[key].size
         end
-
-
     end
-end
-
-include Statistics
-$a = DateTime.now.yesterday.beginning_of_day
-$b = DateTime.now.tomorrow.end_of_day
-$ti = TimeInterval.new $a, $b
-$ss = Database::Submission.all.to_a
-
-def test
-    to_time_bins($ss, $ti, 10) { |x| x.timestamp.to_datetime }
 end

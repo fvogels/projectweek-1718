@@ -91,3 +91,13 @@ def reevaluate_challenge(challenge_id:)
     Database::Judgment.where(challenge_id: challenge_id).destroy_all
     refresh
 end
+
+def write_student_statistics(filename)
+    File.open(filename, "w") do |out|
+        Database::Student.all.to_a.sort { |x, y| [x.last_name, x.first_name] <=> [y.last_name, y.first_name] }. each do |student|
+            counts = Statistics.counts_by_hour(student.student_id)
+
+            out.puts "#{student.full_name},#{counts.map(&:to_s).join(',')}"
+        end
+    end
+end
